@@ -1,251 +1,288 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Bilal Khafifi Azzaoui | Data Analyst</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilal Khafifi Azzaoui — Vision, Software &amp; Cosmetics</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%23F4F3EF' stroke='%23B83A28' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23B83A28'%3EB%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Bilal Khafifi Azzaoui. M1 Vision &amp; Intelligent Machines in Paris. C++, Python, AI, Computer Vision, and Cosmetics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-container">
-            <div class="logo">Bilal</div>
-            <div class="nav-links">
-                <a href="#experience">Expérience</a>
-                <a href="#projets">Projets</a>
-                <a href="#competences">Compétences</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </div>
-    </nav>
+  <!-- Custom Editorial Cursor (Desktop pointer devices only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <p class="hero-tag">Data Analyst • Python • R • SQL</p>
-                <h1 class="hero-title">Transformons vos données en insights précieux.</h1>
-                <p class="hero-description">
-                    Étudiant en BUT Science des Données à Paris. Passionné par l'analyse et la visualisation de données, 
-                    je transforme des ensembles complexes en décisions stratégiques et insights actionnables.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-                    <a href="CV_KHAFIFIAZZAOUI_Bilal.pdf" class="btn btn-secondary" download>Télécharger CV</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="images/profil.png" alt="Photo de profil">
-            </div>
+  <!-- Vertical Editorial Masthead -->
+  <div class="vertical-mark" aria-hidden="true">
+    <span>BILAL KHAFIFI AZZAOUI ©26</span>
+    <span>파리 · 서울</span>
+  </div>
+
+  <!-- Minimal Top Header -->
+  <header class="header">
+    <a href="#hero" class="monogram" aria-label="Home" data-cursor="TOP">
+      <span class="seal" aria-hidden="true">비</span>
+      <span class="monogram__name">Bilal</span>
+    </a>
+
+    <div class="clocks" id="dual-clock" aria-label="Local time in Paris and Seoul">
+      Paris --:-- &nbsp;/&nbsp; Seoul --:--
+    </div>
+
+    <div class="header__right">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="ko">한</button>
+        <button type="button" class="lang-btn" data-lang="ja">日</button>
+        <button type="button" class="lang-btn" data-lang="zh">中</button>
+      </div>
+
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" data-cursor="THEME">
+        <span id="theme-icon">◐</span>
+      </button>
+
+      <nav class="nav" aria-label="Primary">
+        <button type="button" class="nav__canvas-btn" id="open-canvas-btn" data-i18n="navCanvas" data-cursor="2D">Canvas</button>
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#elsewhere" data-i18n="navContact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- 1. FULL-VIEWPORT GALLERY HERO -->
+    <section id="hero" class="hero">
+      <canvas id="sculpture-canvas" aria-label="Interactive 3D liquid chrome sculpture" data-cursor="SHIFT"></canvas>
+
+      <div class="hero__top-spacer"></div>
+
+      <div class="hero__headline" aria-hidden="true">
+        <span class="hl-sans" id="hl-left" data-i18n="heroLeft">Vision &amp; AI</span>
+        <span class="hl-serif" id="hl-right" data-i18n="heroRight">Cosmetics</span>
+      </div>
+
+      <div class="hero__bottom">
+        <p class="hero__statement" data-i18n-html="heroStatement">
+          <strong>Bilal Khafifi Azzaoui.</strong> Master's student in Vision &amp; Intelligent Machines in Paris.
+          Focused on OOP (C++, Python), AI and computer vision applied to cosmetics.
+          Heading to South Korea in 2028.
+        </p>
+
+        <div class="hero__controls">
+          <button type="button" class="sculpture-hint" id="cycle-material-btn" data-cursor="SHIFT">
+            <span class="dot"></span>
+            <span id="material-name">Liquid Chrome</span> · <span data-i18n="clickShift">click to shift</span>
+          </button>
+          <a href="#work" class="scroll-cue">01 / 08 ↓</a>
         </div>
+      </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag">Parcours</p>
-                <h2>Expérience professionnelle</h2>
-            </div>
-
-            <div class="experience-list">
-                <!-- Experience 1 -->
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div class="experience-info">
-                            <div class="experience-title-with-logo">
-                                <img src="images/gr.png" alt="Groupe Rocher" class="company-logo">
-                                <div>
-                                    <h3>Assistant Market Intelligence</h3>
-                                    <p class="company">Groupe Rocher - Issy-les-Moulineaux</p>
-                                </div>
-                            </div>
-                        </div>
-                        <span class="date">Avril - Juillet 2025</span>
-                    </div>
-                    <div class="experience-content">
-                        <p>Stage au sein du département marketing du leader mondial des cosmétiques naturels.</p>
-                        <ul>
-                            <li>Analyse de données marché pour soutenir les équipes marketing</li>
-                            <li>Veille concurrentielle et synthèses sur les tendances du secteur cosmétique</li>
-                            <li>Traitement et structuration de données avec Excel (tableaux croisés, formules avancées)</li>
-                            <li>Élaboration de rapports et présentations PowerPoint</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Formation -->
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div class="experience-info">
-                            <h3>BUT Science des Données</h3>
-                            <p class="company">IUT Paris - Rives de Seine | Université Paris Cité</p>
-                        </div>
-                        <span class="date">2023 - 2026</span>
-                    </div>
-                    <div class="experience-content">
-                        <p>Formation spécialisée en analyse et science des données avec approche pratique et projets réels.</p>
-                        <ul>
-                            <li>Modules : Programmation Python/R, Bases de données SQL, Statistiques, Machine Learning</li>
-                            <li>Projets intégrés en équipe avec données réelles (portefeuilles bancaires, datasets publics)</li>
-                            <li>Développement de dashboards interactifs et outils d'aide à la décision</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+    <!-- 2. WORK: 3D Fanned Coverflow Stage (huyml.co × bartocieczek.com) + iOS Folders (bymayo.co.uk) -->
+    <section id="work" class="work reveal">
+      <div class="work__header">
+        <div class="work__title-wrap">
+          <span class="mono-label" data-i18n="workLabel">SELECTED WORK &amp; ARCHIVE · 08</span>
+          <h2 class="work__heading" data-i18n-html="workHeading">Projects &amp; <em>Cosmetics Lab</em></h2>
         </div>
+
+        <!-- Mini 3D Sculptural Cosmetics Serum Flacon -->
+        <div class="serum-3d-wrap" aria-hidden="true">
+          <canvas id="serum-3d-canvas"></canvas>
+          <span class="mono-label serum-3d-label">SERUM · 3D</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Bar + 2D Canvas Button -->
+      <div class="work__controls">
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Project categories">
+          <button type="button" class="filter-tab is-active" data-filter="all" data-i18n="filterAll">All (8)</button>
+          <button type="button" class="filter-tab" data-filter="ai" data-i18n="filterAi">AI &amp; OOP (2)</button>
+          <button type="button" class="filter-tab" data-filter="beauty" data-i18n="filterBeauty">Beauty Lab (2)</button>
+          <button type="button" class="filter-tab" data-filter="data" data-i18n="filterData">Data Science (4)</button>
+        </div>
+
+        <button type="button" class="text-action" id="open-canvas-btn-2" data-i18n="openCanvas" data-cursor="2D">Open 2D Canvas ↗</button>
+      </div>
+
+      <!-- 3D Perspective Fanned Stage -->
+      <div class="coverflow" id="coverflow">
+        <div class="coverflow__stage-wrap">
+          <button type="button" class="cf-side-arrow cf-side-arrow--left" id="cf-prev" aria-label="Previous project" data-cursor="PREV">‹</button>
+          <div class="coverflow__stage" id="coverflow-stage">
+            <!-- Persistent 3D cards animated smoothly via class updates -->
+          </div>
+          <button type="button" class="cf-side-arrow cf-side-arrow--right" id="cf-next" aria-label="Next project" data-cursor="NEXT">›</button>
+        </div>
+
+        <div class="cf-dots" id="cf-dots" aria-label="Project slide indicators"></div>
+
+        <div class="coverflow__bar">
+          <div class="cf-info">
+            <div class="cf-info__top">
+              <span class="cf-num" id="cf-num">01 / 08</span>
+              <span class="cf-dot">·</span>
+              <span class="mono-label" id="cf-cat">OOP · C++</span>
+              <span class="cf-dot">·</span>
+              <span class="cf-status" id="cf-status">Shipped · 2026</span>
+            </div>
+            <h3 class="cf-title" id="cf-title">Pattern Recognition Engine</h3>
+            <p class="cf-blurb" id="cf-blurb"></p>
+            <div class="cf-meta-row">
+              <div class="cf-swatches" id="cf-swatches"></div>
+              <button type="button" class="text-action" id="cf-open-btn" data-i18n="openNotes" data-cursor="OPEN">Open notes ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ByMayo-Inspired Interactive Collections / Folders -->
+      <div class="collections">
+        <div class="collections__head">
+          <span class="mono-label" data-i18n="collectionsLabel">COLLECTIONS · CLICK A FOLDER TO BROWSE</span>
+        </div>
+        <div class="folders-grid" id="folders-grid">
+          <!-- 3 glossy iOS-style folders rendered by script.js -->
+        </div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projets" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag">Réalisations</p>
-                <h2>Projets qui donnent vie aux données</h2>
-            </div>
-
-            <div class="projects-carousel">
-                <!-- Project 1 - Crédit Auto -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/streamlit.png" alt="Dashboard Risque Bancaire">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-type">Python • Streamlit • Data Quality</span>
-                        <h3>Analyse de risque : Portefeuille crédits auto</h3>
-                        <p><strong>102 443 demandes analysées</strong> — Dashboard interactif pour piloter l'activité commerciale et la politique de risque. Nettoyage rigoureux, KPIs (taux d'octroi 89%, endettement 30.9%), visualisations géographiques et temporelles.</p>
-                        <a href="RapportRisqueBancaire_KHAFIFIAZZAOUI_SUBRAMANIAM_UZAN.pdf" class="project-link" target="_blank">Voir le rapport →</a>
-                    </div>
-                </div>
-
-                <!-- Project 2 - Pokémon -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/pokemon.png" alt="Analyse Pokémon">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-type">Data Science • R • ggplot2</span>
-                        <h3>Analyse complète de 800+ Pokémon</h3>
-                        <p>Exploration statistique approfondie des types, statistiques de combat (HP, attaque, défense) et comparaison légendaires vs non-légendaires. Visualisations interactives avec R, dplyr et ggplot2.</p>
-                        <a href="rapport.pdf" class="project-link" target="_blank">Voir le projet →</a>
-                    </div>
-                </div>
-
-                <!-- Project 3 - German Credit -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/python.png" alt="German Credit Data">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-type">Python • Pandas • Seaborn</span>
-                        <h3>Analyse German Credit Data</h3>
-                        <p>Analyse exploratoire complète pour identifier les facteurs influençant la classification des clients. Préparation, segmentation et visualisations statistiques (corrélations, distributions) avec Matplotlib et Seaborn.</p>
-                        <a href="Projet_prog_python_25.html" class="project-link">Voir le projet →</a>
-                    </div>
-                </div>
-
-                <!-- Project 4 - Migration SQL vers NoSQL -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/mongodb.png" alt="Migration SQL NoSQL">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-type">SQL • MongoDB • Python</span>
-                        <h3>Migration SQLite vers MongoDB</h3>
-                        <p>Migration automatisée de la base ClassicModels (SQLite) vers MongoDB. Repenser la modélisation (3 collections : customers, orders, employees) et réécriture de 10 requêtes SQL en aggregation pipelines MongoDB.</p>
-                        <a href="fichier_migration_0501.html" class="project-link" target="_blank">Voir la migration →</a>
-                    </div>
-                </div>
-            </div>
+    <!-- 3. ABOUT & COSMETICS EXPERIENCE + MINI 3D PRISM -->
+    <section id="about" class="about reveal">
+      <div class="about__grid">
+        <div class="about__left">
+          <span class="mono-label" data-i18n="bgLabel">BACKGROUND</span>
+          <h2 class="about__title" data-i18n-html="aboutTitle">
+            Software craft meets <em>beauty tech.</em>
+          </h2>
+          <div class="mini-3d-wrap" aria-hidden="true">
+            <canvas id="mini-prism-canvas"></canvas>
+            <span class="mono-label mini-3d-caption">PRISM · 3D</span>
+          </div>
         </div>
+
+        <div class="about__right">
+          <p class="about__intro" data-i18n="aboutIntro">
+            After a Bachelor in Data Science and two internships inside French cosmetics companies,
+            I joined the M1 Vision &amp; Intelligent Machines (VMI) program at Université Paris Cité.
+            I care about clean object-oriented architecture, readable code, and building computer vision
+            tools that respect the nuance of real skin and cosmetic formulation.
+          </p>
+
+          <div class="ledger">
+            <div class="ledger__row">
+              <span class="ledger__year">2026</span>
+              <div class="ledger__info">
+                <h3>Fleurance Nature</h3>
+                <p data-i18n="expFleurance">Data &amp; Power BI Intern · Organic cosmetics. Migrated commercial reporting from Excel to Power BI on top of Sage X3 ERP, audited star-schema reliability and built DAX KPIs.</p>
+              </div>
+            </div>
+
+            <div class="ledger__row">
+              <span class="ledger__year">2025</span>
+              <div class="ledger__info">
+                <h3>Groupe Rocher</h3>
+                <p data-i18n="expRocher">Market Intelligence Intern · Global cosmetics. Analyzed cosmetic market data and produced competitive trend syntheses for marketing teams.</p>
+              </div>
+            </div>
+
+            <div class="ledger__row">
+              <span class="ledger__year">2026–28</span>
+              <div class="ledger__info">
+                <h3>Université Paris Cité · M1 VMI</h3>
+                <p data-i18n="expVmi">Computer Vision, Pattern Recognition, Signal &amp; Image Processing, OOP in C++ &amp; Python. Preparing M2 exchange and a 2028 internship in South Korea.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-line">
+            <span class="mono-label" data-i18n="stackLabel">STACK</span>
+            <p>C++ · Python · C · TensorFlow / Keras · SQL · MongoDB · R · Power BI · Streamlit · Git · Linux</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="competences" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag">Expertise</p>
-                <h2>Compétences techniques</h2>
-            </div>
-
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <img src="images/python.png" alt="Python" class="skill-icon">
-                    <h3>Python</h3>
-                    <p>Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</p>
-                </div>
-
-                <div class="skill-card">
-                    <img src="images/rstudio.png" alt="R Studio" class="skill-icon">
-                    <h3>R & RStudio</h3>
-                    <p>ggplot2, dplyr, tidyr, analyse statistique</p>
-                </div>
-
-                <div class="skill-card">
-                    <img src="images/sql.png" alt="SQL" class="skill-icon">
-                    <h3>SQL</h3>
-                    <p>SQLite, MySQL, requêtes complexes, optimisation</p>
-                </div>
-
-                <div class="skill-card">
-                    <img src="images/mongodb.png" alt="MongoDB" class="skill-icon">
-                    <h3>MongoDB</h3>
-                    <p>NoSQL, aggregation pipelines, pymongo</p>
-                </div>
-
-                <div class="skill-card">
-                    <img src="images/excel.png" alt="Excel" class="skill-icon">
-                    <h3>Excel</h3>
-                    <p>Tableaux croisés, macros VBA, formules avancées</p>
-                </div>
-
-                <div class="skill-card">
-                    <img src="images/streamlit.png" alt="Streamlit" class="skill-icon">
-                    <h3>Streamlit</h3>
-                    <p>Applications web interactives, dashboards Python</p>
-                </div>
-            </div>
+    <!-- 4. ELSEWHERE + MINI 3D HALO RING -->
+    <section id="elsewhere" class="elsewhere reveal">
+      <div class="elsewhere__inner">
+        <div class="elsewhere__brand">
+          <canvas id="halo-3d-canvas" aria-hidden="true"></canvas>
+          <span class="mono-label" data-i18n="elsewhereLabel">ELSEWHERE</span>
         </div>
+        <div class="elsewhere__links">
+          <a href="https://github.com/bilalkhajob-ai" target="_blank" rel="noopener" data-cursor="↗">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/bilal-khafifi-azzaoui-80a462335/" target="_blank" rel="noopener" data-cursor="↗">LinkedIn ↗</a>
+          <button type="button" id="copy-email" data-email="bilalkhajob@gmail.com" data-cursor="COPY">bilalkhajob@gmail.com</button>
+          <a href="assets/CV_Bilal_Khafifi_Azzaoui.pdf" target="_blank" rel="noopener" data-i18n="resumeLink" data-cursor="PDF">Resume (PDF) ↗</a>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span data-i18n="footerLeft">Bilal Khafifi Azzaoui · Paris</span>
+        <span data-i18n="footerRight">Open to 2028 internships in South Korea</span>
+      </footer>
     </section>
+  </main>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="contact-content">
-                <div class="contact-text">
-                    <p class="section-tag">Discutons</p>
-                    <h2>Prêt à collaborer ?</h2>
-                    <p>Recherche active d'un stage alterné de 4 à 6 mois dans le domaine de la data (janvier à août 2026). Ouvert aux opportunités CDI post-diplôme.</p>
-                    <div class="contact-links">
-                        <a href="https://www.linkedin.com/in/bilal-khafifi-azzaoui-80a462335/" target="_blank" class="btn btn-outline">LinkedIn</a>
-                        <a href="mailto:bilalkhajob@gmail.com" class="btn btn-outline">Email</a>
-                    </div>
-                </div>
+  <!-- DRAGGABLE 2D SPATIAL CANVAS -->
+  <div class="spatial-overlay" id="spatial-overlay" aria-hidden="true">
+    <div class="spatial-hud">
+      <span class="mono-label" data-i18n="dragHint">DRAG TO EXPLORE · CLICK ANY PIECE</span>
+      <button type="button" class="spatial-close" id="close-canvas-btn" aria-label="Close 2D canvas">✕</button>
+    </div>
+    <div class="spatial-stage" id="spatial-stage" data-cursor="DRAG">
+      <div class="spatial-world" id="spatial-world"></div>
+    </div>
+  </div>
 
-                <form class="contact-form">
-                    <div class="form-group">
-                        <input type="text" placeholder="Votre nom" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" placeholder="Votre email" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea placeholder="Votre message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Envoyer le message</button>
-                </form>
-            </div>
-        </div>
-    </section>
+  <!-- BYMAYO-STYLE FOLDER MODAL -->
+  <div class="sheet-backdrop" id="folder-backdrop" aria-hidden="true">
+    <div class="sheet sheet--folder" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+      <div class="sheet__top">
+        <span class="mono-label" id="folder-modal-sub">COLLECTION</span>
+        <button type="button" class="sheet__close" id="folder-close" aria-label="Close folder">✕</button>
+      </div>
+      <h3 class="sheet__title" id="folder-modal-title"></h3>
+      <div class="folder-list" id="folder-list"></div>
+    </div>
+  </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>© 2026 Bilal Khafifi Azzaoui. Étudiant BUT Science des Données | Paris</p>
-        </div>
-    </footer>
+  <!-- MINIMAL PROJECT DETAIL SHEET -->
+  <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet__top">
+        <span class="mono-label" id="sheet-meta-top"></span>
+        <button type="button" class="sheet__close" id="sheet-close" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet__art" id="sheet-art"></div>
+      <h3 class="sheet__title" id="sheet-title"></h3>
+      <p class="sheet__desc" id="sheet-desc"></p>
+      <div class="sheet__details" id="sheet-details"></div>
+      <div class="sheet__footer" id="sheet-footer"></div>
+    </div>
+  </div>
 
-    <script src="script.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
