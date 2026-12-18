@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bilal Khafifi Azzaoui — Vision, Software &amp; Cosmetics</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%23F4F3EF' stroke='%23B83A28' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23B83A28'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%23F2EFE9' stroke='%23A9302B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23A9302B'%3EB%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Bilal Khafifi Azzaoui. M1 Vision &amp; Intelligent Machines in Paris. C++, Python, AI, Computer Vision, and Cosmetics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
   <script type="importmap">
     {
       "imports": {
@@ -20,11 +23,8 @@
   </script>
 </head>
 <body>
-  <!-- Custom Editorial Cursor (Desktop pointer devices only) -->
+  <!-- Instant Zero-Delay Single-Dot Cursor (Desktop pointer devices only) -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
-    <span class="cursor-label" id="cursor-label"></span>
-  </div>
 
   <!-- Vertical Editorial Masthead -->
   <div class="vertical-mark" aria-hidden="true">
@@ -49,7 +49,7 @@
         <button type="button" class="lang-btn" data-lang="fr">FR</button>
         <button type="button" class="lang-btn" data-lang="ko">한</button>
         <button type="button" class="lang-btn" data-lang="ja">日</button>
-        <button type="button" class="lang-btn" data-lang="zh">中</button>
+        <button type="button" class="lang-btn" data-lang="zh-Hans">中</button>
       </div>
 
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" data-cursor="THEME">
@@ -70,7 +70,14 @@
   <main>
     <!-- 1. FULL-VIEWPORT GALLERY HERO -->
     <section id="hero" class="hero">
-      <canvas id="sculpture-canvas" aria-label="Interactive 3D liquid chrome sculpture" data-cursor="SHIFT"></canvas>
+      <canvas id="sculpture-canvas" aria-label="Interactive 3D sculpture"></canvas>
+      <canvas id="sculpture-fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- Hairline Telemetry HUD (@yourpavannn inspired) -->
+      <div class="hero-hud" id="hero-hud" aria-hidden="true">X 0.500 · Y 0.500</div>
+
+      <!-- Interactive Character Wind-Chime Strands (@marina_uiux Chimes inspired) -->
+      <div class="chime-curtain" id="chime-curtain" aria-hidden="true"></div>
 
       <div class="hero__top-spacer"></div>
 
@@ -87,10 +94,17 @@
         </p>
 
         <div class="hero__controls">
-          <button type="button" class="sculpture-hint" id="cycle-material-btn" data-cursor="SHIFT">
-            <span class="dot"></span>
-            <span id="material-name">Liquid Chrome</span> · <span data-i18n="clickShift">click to shift</span>
-          </button>
+          <div class="sculpture-modes" role="group" aria-label="3D render mode">
+            <button type="button" class="smode-btn is-active" data-finish="0">Chrome</button>
+            <span class="smode-sep" aria-hidden="true">/</span>
+            <button type="button" class="smode-btn" data-finish="1">ASCII</button>
+            <span class="smode-sep" aria-hidden="true">/</span>
+            <button type="button" class="smode-btn" data-finish="2">Pixel</button>
+            <span class="smode-sep" aria-hidden="true">/</span>
+            <button type="button" class="smode-btn" data-finish="3">Camellia</button>
+            <span class="smode-sep" aria-hidden="true">/</span>
+            <button type="button" class="smode-btn" data-finish="4">Mesh</button>
+          </div>
           <a href="#work" class="scroll-cue">01 / 08 ↓</a>
         </div>
       </div>
@@ -157,10 +171,46 @@
       <!-- ByMayo-Inspired Interactive Collections / Folders -->
       <div class="collections">
         <div class="collections__head">
-          <span class="mono-label" data-i18n="collectionsLabel">COLLECTIONS · CLICK A FOLDER TO BROWSE</span>
+          <span class="mono-label" data-i18n="collectionsLabel">Collections · click a folder to browse</span>
         </div>
         <div class="folders-grid" id="folders-grid">
           <!-- 3 glossy iOS-style folders rendered by script.js -->
+        </div>
+      </div>
+
+      <!-- Compact Real Apache ECharts Lab Specimen (Fashion-MNIST Verified Metrics) -->
+      <div class="bench-block">
+        <div class="bench-block__head">
+          <div>
+            <span class="mono-label code-tag"><span class="code-dot"></span>fashion-mnist.py · <span data-i18n="benchLabel">Live data</span></span>
+            <h3 class="bench-block__title" id="chart-title">Test accuracy by architecture</h3>
+          </div>
+          <div class="bench-tabs" role="tablist" aria-label="Benchmark chart view">
+            <button type="button" class="bench-tab is-active" data-chart="models" data-i18n="tabModels">Models</button>
+            <button type="button" class="bench-tab" data-chart="dropout" data-i18n="tabDropout">Dropout</button>
+            <button type="button" class="bench-tab" data-chart="lr" data-i18n="tabLr">Learning rate</button>
+            <button type="button" class="bench-tab" data-chart="batch" data-i18n="tabBatch">Batch size</button>
+          </div>
+        </div>
+        <div class="bench-block__body">
+          <div id="benchmark-chart" class="bench-canvas" role="img" aria-label="Apache ECharts Fashion-MNIST accuracy benchmark"></div>
+          <div class="bench-facts">
+            <div class="bench-fact">
+              <span class="mono-label" data-i18n="statBestLabel">Best accuracy</span>
+              <strong>89.20%</strong>
+              <span class="bench-fact__sub" data-i18n="statBestDelta">+4.52 pts vs Softmax</span>
+            </div>
+            <div class="bench-fact">
+              <span class="mono-label" data-i18n="statParamsLabel">CNN params</span>
+              <strong>225,034</strong>
+              <span class="bench-fact__sub" data-i18n="statParamsDelta">10,112 fewer than MLP B</span>
+            </div>
+            <div class="bench-fact">
+              <span class="mono-label" data-i18n="statDatasetLabel">Test split</span>
+              <strong>10,000</strong>
+              <span class="bench-fact__sub">28×28 grayscale · Keras</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -218,6 +268,15 @@
             <p>C++ · Python · C · TensorFlow / Keras · SQL · MongoDB · R · Power BI · Streamlit · Git · Linux</p>
           </div>
         </div>
+      </div>
+
+      <!-- Interactive Living Colored ASCII Koi Pond (@lucentride.studio living-pond.js inspired) -->
+      <div class="pond-specimen">
+        <div class="pond-specimen__bar">
+          <span class="mono-label code-tag"><span class="code-dot"></span>camellia-pond.js</span>
+          <span class="mono-label pond-hint" data-i18n="pondHint">Move or click to ripple</span>
+        </div>
+        <canvas id="ascii-pond-canvas" aria-label="Interactive generative ASCII koi pond"></canvas>
       </div>
     </section>
 

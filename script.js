@@ -23,7 +23,19 @@ const I18N = {
     filterData: 'Data Science (4)',
     openCanvas: 'Open 2D Canvas ↗',
     openNotes: 'Open notes ↗',
-    collectionsLabel: 'COLLECTIONS · CLICK A FOLDER TO BROWSE',
+    collectionsLabel: 'Collections · click a folder to browse',
+    benchLabel: 'Live data',
+    pondHint: 'Move or click to ripple',
+    tabModels: 'Models',
+    tabDropout: 'Dropout',
+    tabLr: 'Learning rate',
+    tabBatch: 'Batch size',
+    statBestLabel: 'Best accuracy',
+    statBestDelta: '+4.52 pts vs Softmax',
+    statParamsLabel: 'CNN params',
+    statParamsDelta: '10,112 fewer than MLP B',
+    statDatasetLabel: 'Test split',
+    chartTitles: { models: 'Test accuracy by architecture', dropout: 'Test accuracy by dropout rate', lr: 'Test accuracy by learning rate', batch: 'Test accuracy by batch size' },
     folders: [
       { key: 'ai', title: 'AI, Vision & OOP', count: '2 projects · C++ & Deep Learning' },
       { key: 'beauty', title: 'Cosmetics Lab', count: '2 concepts · Beauty Tech CV' },
@@ -77,7 +89,19 @@ const I18N = {
     filterData: 'Data Science (4)',
     openCanvas: 'Ouvrir le Canvas 2D ↗',
     openNotes: 'Voir la fiche ↗',
-    collectionsLabel: 'COLLECTIONS · CLIQUER SUR UN DOSSIER',
+    collectionsLabel: 'Collections · cliquer sur un dossier',
+    benchLabel: 'Données réelles',
+    pondHint: 'Survoler ou cliquer pour créer des ondes',
+    tabModels: 'Modèles',
+    tabDropout: 'Dropout',
+    tabLr: 'Learning rate',
+    tabBatch: 'Batch size',
+    statBestLabel: 'Meilleure précision',
+    statBestDelta: '+4,52 pts vs Softmax',
+    statParamsLabel: 'Paramètres CNN',
+    statParamsDelta: '10 112 de moins que MLP B',
+    statDatasetLabel: 'Jeu de test',
+    chartTitles: { models: 'Précision test par architecture', dropout: 'Précision test par taux de dropout', lr: 'Précision test par learning rate', batch: 'Précision test par taille de batch' },
     folders: [
       { key: 'ai', title: 'IA, Vision & POO', count: '2 projets · C++ & Deep Learning' },
       { key: 'beauty', title: 'Labo Cosmétique', count: '2 concepts · Vision Beauté' },
@@ -132,6 +156,18 @@ const I18N = {
     openCanvas: '2D 캔버스 열기 ↗',
     openNotes: '자세히 보기 ↗',
     collectionsLabel: '컬렉션 · 폴더를 클릭해 탐색하세요',
+    benchLabel: '실제 데이터',
+    pondHint: '마우스를 움직이거나 클릭해 물결 만들기',
+    tabModels: '모델',
+    tabDropout: 'Dropout',
+    tabLr: '학습률',
+    tabBatch: '배치 크기',
+    statBestLabel: '최고 정확도',
+    statBestDelta: 'Softmax 대비 +4.52%p',
+    statParamsLabel: 'CNN 파라미터',
+    statParamsDelta: 'MLP B보다 10,112 적음',
+    statDatasetLabel: '테스트셋',
+    chartTitles: { models: '모델별 테스트 정확도', dropout: 'Dropout 비율별 정확도', lr: '학습률별 정확도', batch: '배치 크기별 정확도' },
     folders: [
       { key: 'ai', title: 'AI, 비전 & OOP', count: '2개 프로젝트 · C++ & 딥러닝' },
       { key: 'beauty', title: '코스메틱 랩', count: '2개 콘셉트 · 뷰티테크 CV' },
@@ -183,6 +219,18 @@ const I18N = {
     openCanvas: '2Dキャンバスを開く ↗',
     openNotes: '詳細を見る ↗',
     collectionsLabel: 'コレクション · フォルダをクリックして閲覧',
+    benchLabel: '実測データ',
+    pondHint: 'カーソルやクリックで波紋をつくる',
+    tabModels: 'モデル',
+    tabDropout: 'Dropout',
+    tabLr: '学習率',
+    tabBatch: 'バッチサイズ',
+    statBestLabel: '最高精度',
+    statBestDelta: 'Softmax比 +4.52pt',
+    statParamsLabel: 'CNNパラメータ',
+    statParamsDelta: 'MLP Bより10,112少ない',
+    statDatasetLabel: 'テスト画像',
+    chartTitles: { models: 'モデル別テスト精度', dropout: 'Dropout率別テスト精度', lr: '学習率別テスト精度', batch: 'バッチサイズ別テスト精度' },
     folders: [
       { key: 'ai', title: 'AI・ビジョン & OOP', count: '2件 · C++ & Deep Learning' },
       { key: 'beauty', title: 'コスメティック・ラボ', count: '2件 · Beauty Tech CV' },
@@ -215,7 +263,7 @@ const I18N = {
       { title: 'ポケモン800+統計分析', status: '公開済 · 2025', blurb: 'Rとggplot2による800種以上のポケモン能力値・タイプ分布の統計探索。', longDesc: 'R、dplyr、ggplot2を用いて戦闘ステータスや伝説ポケモンの特徴を可視化。' },
     ],
   },
-  zh: {
+  'zh-Hans': {
     navCanvas: '画布',
     navWork: '项目',
     navAbout: '背景',
@@ -234,6 +282,18 @@ const I18N = {
     openCanvas: '打开 2D 画布 ↗',
     openNotes: '查看详情 ↗',
     collectionsLabel: '项目合集 · 点击文件夹浏览',
+    benchLabel: '真实数据',
+    pondHint: '移动或点击激起涟漪',
+    tabModels: '模型',
+    tabDropout: 'Dropout',
+    tabLr: '学习率',
+    tabBatch: '批大小',
+    statBestLabel: '最高准确率',
+    statBestDelta: '较 Softmax +4.52pt',
+    statParamsLabel: 'CNN 参数',
+    statParamsDelta: '比 MLP B 少 10,112',
+    statDatasetLabel: '测试集',
+    chartTitles: { models: '各模型架构测试准确率', dropout: '不同 Dropout 比率准确率', lr: '不同学习率测试准确率', batch: '不同批大小测试准确率' },
     folders: [
       { key: 'ai', title: 'AI、视觉与 OOP', count: '2 个项目 · C++ 与深度学习' },
       { key: 'beauty', title: '美妆科技实验室', count: '2 个概念 · Beauty Tech CV' },
@@ -303,8 +363,8 @@ const PROJECT_BASE = [
     shortTag: 'C++',
     details: ['STACK: C++, Make, Pattern Recognition', 'REPO: github.com/bilalkhajob-ai/projet-rf-sharvit'],
     url: 'https://github.com/bilalkhajob-ai/projet-rf-sharvit',
-    swatches: ['#151514', '#7C7A74', '#E6E3DA'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#161615"/><g stroke="#F4F3EF" stroke-opacity="0.16" stroke-width="1"><line x1="95" y1="120" x2="210" y2="195"/><line x1="210" y1="195" x2="325" y2="140"/><line x1="210" y1="195" x2="170" y2="320"/><line x1="210" y1="195" x2="310" y2="290"/><line x1="95" y1="120" x2="170" y2="320"/><line x1="325" y1="140" x2="310" y2="290"/><circle cx="210" cy="195" r="88" fill="none" stroke-dasharray="3 5"/><circle cx="210" cy="195" r="145" fill="none" stroke-opacity="0.08"/></g><circle cx="210" cy="195" r="10" fill="#B83A28"/><circle cx="95" cy="120" r="5" fill="#F4F3EF"/><circle cx="325" cy="140" r="5" fill="#F4F3EF"/><circle cx="170" cy="320" r="5" fill="#F4F3EF"/><circle cx="310" cy="290" r="5" fill="#F4F3EF"/><text x="28" y="408" fill="#F4F3EF" fill-opacity="0.45" font-family="IBM Plex Mono, monospace" font-size="11">k-NN / K-MEANS · C++</text></svg>`,
+    swatches: ['#2D3F2D', '#7F7B6E', '#BCB8B0'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#1D261D"/><g stroke="#EDEAE3" stroke-opacity="0.16" stroke-width="1"><line x1="95" y1="120" x2="210" y2="195"/><line x1="210" y1="195" x2="325" y2="140"/><line x1="210" y1="195" x2="170" y2="320"/><line x1="210" y1="195" x2="310" y2="290"/><line x1="95" y1="120" x2="170" y2="320"/><line x1="325" y1="140" x2="310" y2="290"/><circle cx="210" cy="195" r="88" fill="none" stroke-dasharray="3 5"/><circle cx="210" cy="195" r="145" fill="none" stroke-opacity="0.08"/></g><rect x="202" y="187" width="16" height="16" fill="#A9302B"/><rect x="90" y="115" width="10" height="10" fill="#EDEAE3"/><rect x="320" y="135" width="10" height="10" fill="#EDEAE3"/><rect x="165" y="315" width="10" height="10" fill="#B16153"/><rect x="305" y="285" width="10" height="10" fill="#EDEAE3"/><text x="28" y="408" fill="#EDEAE3" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="11">k-NN / K-MEANS · C++</text></svg>`,
   },
   {
     id: 1,
@@ -315,8 +375,8 @@ const PROJECT_BASE = [
     shortTag: '89.2%',
     details: ['RESULT: 89.20% Test Accuracy (CNN, 225k params)', 'STACK: Python, TensorFlow / Keras, Matplotlib, Seaborn'],
     url: 'https://github.com/bilalkhajob-ai/fashion-mnist-cnn-benchmark',
-    swatches: ['#B83A28', '#D8B4AB', '#F1ECE8'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#EAE4DD"/><g transform="translate(70, 75)"><rect x="0" y="0" width="280" height="260" rx="22" fill="#F7F4F0" stroke="#121211" stroke-opacity="0.08"/><circle cx="140" cy="130" r="82" fill="url(#cnnGlow)"/><g stroke="#121211" stroke-opacity="0.12" stroke-width="1"><line x1="0" y1="65" x2="280" y2="65"/><line x1="0" y1="130" x2="280" y2="130"/><line x1="0" y1="195" x2="280" y2="195"/><line x1="70" y1="0" x2="70" y2="260"/><line x1="140" y1="0" x2="140" y2="260"/><line x1="210" y1="0" x2="210" y2="260"/></g><rect x="70" y="65" width="70" height="65" fill="#B83A28" fill-opacity="0.16" stroke="#B83A28" stroke-width="1.2"/></g><defs><radialGradient id="cnnGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D9A197" stop-opacity="0.55"/><stop offset="100%" stop-color="#D9A197" stop-opacity="0"/></radialGradient></defs><text x="28" y="408" fill="#121211" fill-opacity="0.48" font-family="IBM Plex Mono, monospace" font-size="11">CONV2D · 89.20% TEST</text></svg>`,
+    swatches: ['#A9302B', '#B16153', '#BCB8B0'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#EAE5DD"/><g transform="translate(70, 75)"><rect x="0" y="0" width="280" height="260" rx="22" fill="#F7F4EE" stroke="#2D3F2D" stroke-opacity="0.10"/><circle cx="140" cy="130" r="82" fill="url(#cnnGlow)"/><g stroke="#2D3F2D" stroke-opacity="0.14" stroke-width="1"><line x1="0" y1="65" x2="280" y2="65"/><line x1="0" y1="130" x2="280" y2="130"/><line x1="0" y1="195" x2="280" y2="195"/><line x1="70" y1="0" x2="70" y2="260"/><line x1="140" y1="0" x2="140" y2="260"/><line x1="210" y1="0" x2="210" y2="260"/></g><rect x="70" y="65" width="70" height="65" fill="#A9302B" fill-opacity="0.18" stroke="#A9302B" stroke-width="1.4"/></g><defs><radialGradient id="cnnGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B16153" stop-opacity="0.52"/><stop offset="100%" stop-color="#B16153" stop-opacity="0"/></radialGradient></defs><text x="28" y="408" fill="#2D3F2D" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">CONV2D · 89.20% TEST</text></svg>`,
   },
   {
     id: 2,
@@ -339,8 +399,8 @@ const PROJECT_BASE = [
     shortTag: 'CONCEPT',
     details: ['STATUS: Planned roadmap concept', 'FOCUS: OCR, NLP, K-Beauty ingredient intelligence'],
     url: null,
-    swatches: ['#8FA695', '#CDD9D0', '#F3F6F3'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#E3EAE4"/><rect x="96" y="72" width="228" height="278" rx="114" fill="#F5F7F5" stroke="#121211" stroke-opacity="0.12"/><line x1="140" y1="168" x2="280" y2="168" stroke="#121211" stroke-opacity="0.22"/><line x1="156" y1="194" x2="264" y2="194" stroke="#121211" stroke-opacity="0.14"/><line x1="170" y1="220" x2="250" y2="220" stroke="#121211" stroke-opacity="0.14"/><circle cx="210" cy="272" r="18" fill="#8FA695" fill-opacity="0.55"/><text x="28" y="408" fill="#121211" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="11">INCI · OCR · K-BEAUTY</text></svg>`,
+    swatches: ['#2D3F2D', '#7F7B6E', '#BCB8B0'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#E1E6E0"/><rect x="96" y="72" width="228" height="278" rx="114" fill="#F5F3EE" stroke="#2D3F2D" stroke-opacity="0.16"/><line x1="140" y1="168" x2="280" y2="168" stroke="#2D3F2D" stroke-opacity="0.28"/><line x1="156" y1="194" x2="264" y2="194" stroke="#2D3F2D" stroke-opacity="0.18"/><line x1="170" y1="220" x2="250" y2="220" stroke="#2D3F2D" stroke-opacity="0.18"/><rect x="194" y="256" width="32" height="32" fill="#A9302B" fill-opacity="0.82"/><text x="28" y="408" fill="#2D3F2D" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">INCI · OCR · K-BEAUTY</text></svg>`,
   },
   {
     id: 4,
@@ -351,8 +411,8 @@ const PROJECT_BASE = [
     shortTag: '102K ROWS',
     details: ['SCALE: 102,443 real banking credit applications', 'KPI: 89% approval rate · 30.9% avg debt ratio'],
     url: 'https://bilalkhajob-ai.github.io/Website-Resume/RapportRisqueBancaire_KHAFIFIAZZAOUI_SUBRAMANIAM_UZAN.pdf',
-    swatches: ['#1F2937', '#64748B', '#E5E7EB'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#E6E8EC"/><g transform="translate(64, 96)"><rect x="0" y="128" width="44" height="112" rx="10" fill="#1F2937" fill-opacity="0.2"/><rect x="62" y="84" width="44" height="156" rx="10" fill="#1F2937" fill-opacity="0.45"/><rect x="124" y="40" width="44" height="200" rx="10" fill="#1F2937"/><rect x="186" y="72" width="44" height="168" rx="10" fill="#B83A28" fill-opacity="0.82"/><rect x="248" y="106" width="44" height="134" rx="10" fill="#1F2937" fill-opacity="0.3"/></g><text x="28" y="408" fill="#121211" fill-opacity="0.52" font-family="IBM Plex Mono, monospace" font-size="11">102,443 DOSSIERS · STREAMLIT</text></svg>`,
+    swatches: ['#2D3F2D', '#A9302B', '#BCB8B0'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#E6E3DC"/><g transform="translate(64, 96)"><rect x="0" y="128" width="44" height="112" rx="10" fill="#7F7B6E" fill-opacity="0.35"/><rect x="62" y="84" width="44" height="156" rx="10" fill="#7F7B6E" fill-opacity="0.6"/><rect x="124" y="40" width="44" height="200" rx="10" fill="#2D3F2D"/><rect x="186" y="72" width="44" height="168" rx="10" fill="#A9302B"/><rect x="248" y="106" width="44" height="134" rx="10" fill="#B16153" fill-opacity="0.65"/></g><text x="28" y="408" fill="#2D3F2D" fill-opacity="0.56" font-family="IBM Plex Mono, monospace" font-size="11">102,443 DOSSIERS · STREAMLIT</text></svg>`,
   },
   {
     id: 5,
@@ -524,6 +584,16 @@ function updateCoverflowPositions() {
   cfSwatches.innerHTML = p.swatches
     .map((c) => `<span class="swatch" style="background:${c}"></span>`)
     .join('');
+
+  if (typeof window.anime === 'function') {
+    window.anime({
+      targets: [cfTitle, cfBlurb],
+      opacity: [0.25, 1],
+      translateY: [6, 0],
+      duration: 320,
+      easing: 'cubicBezier(0.22, 1, 0.36, 1)',
+    });
+  }
 }
 
 cfPrev?.addEventListener('click', () => {
@@ -658,6 +728,7 @@ function applyLanguage(lang) {
   mountCoverflow();
   renderFolders();
   renderSpatialWorld();
+  if (echartInstance) renderBenchmarkChart(activeChartKey);
 }
 
 document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -667,13 +738,16 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
 /* Dark / Light Theme Switcher */
 const themeBtn = document.getElementById('theme-toggle');
 let wireMeshMaterialRef = null;
+let echartInstance = null;
+let activeChartKey = 'models';
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try { localStorage.setItem('bilal-theme', theme); } catch {}
   if (wireMeshMaterialRef) {
-    wireMeshMaterialRef.color.setHex(theme === 'dark' ? 0xf2f1ec : 0x161615);
+    wireMeshMaterialRef.color.setHex(theme === 'dark' ? 0xedeae3 : 0x2d3f2d);
   }
+  if (echartInstance) renderBenchmarkChart(activeChartKey);
 }
 
 const savedTheme = (() => {
@@ -698,6 +772,8 @@ const folderClose = document.getElementById('folder-close');
 const folderModalTitle = document.getElementById('folder-modal-title');
 const folderModalSub = document.getElementById('folder-modal-sub');
 const folderList = document.getElementById('folder-list');
+
+let lenis = null;
 
 function openFolderModal(key) {
   const fDef = I18N[currentLang].folders.find((f) => f.key === key);
@@ -729,12 +805,14 @@ function openFolderModal(key) {
   folderBackdrop.classList.add('is-open');
   folderBackdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  lenis?.stop();
 }
 
 function closeFolderModal() {
   folderBackdrop.classList.remove('is-open');
   folderBackdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  lenis?.start();
 }
 
 folderClose?.addEventListener('click', closeFolderModal);
@@ -764,12 +842,14 @@ function openSheet(p) {
   sheetBackdrop.classList.add('is-open');
   sheetBackdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  lenis?.stop();
 }
 
 function closeSheet() {
   sheetBackdrop.classList.remove('is-open');
   sheetBackdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  lenis?.start();
 }
 
 sheetClose?.addEventListener('click', closeSheet);
@@ -818,12 +898,17 @@ function openSpatial() {
   spatialOverlay.classList.add('is-open');
   spatialOverlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  lenis?.stop();
 }
 
 function closeSpatial() {
+  if (document.activeElement instanceof HTMLElement && spatialOverlay.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
   spatialOverlay.classList.remove('is-open');
   spatialOverlay.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  lenis?.start();
 }
 
 openCanvasBtns.forEach((b) => b?.addEventListener('click', openSpatial));
@@ -859,44 +944,26 @@ copyEmail?.addEventListener('click', async () => {
 function initCustomCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const dot = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  const label = document.getElementById('cursor-label');
-  if (!dot || !ring) return;
+  if (!dot) return;
 
-  document.body.classList.add('has-custom-cursor');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-
+  let active = false;
   window.addEventListener('pointermove', (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-
-    const target = e.target.closest('[data-cursor], a, button');
-    if (target) {
-      const customLabel = target.dataset.cursor;
-      if (customLabel) {
-        label.textContent = customLabel;
-        ring.classList.add('is-labeled');
-        ring.classList.remove('is-hover');
-        dot.style.opacity = '0';
-      } else {
-        ring.classList.remove('is-labeled');
-        ring.classList.add('is-hover');
-        dot.style.opacity = '1';
-      }
-    } else {
-      ring.classList.remove('is-labeled', 'is-hover');
-      dot.style.opacity = '1';
+    if (!active) {
+      active = true;
+      document.body.classList.add('has-custom-cursor');
     }
-  });
+    dot.style.opacity = '1';
+    dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    const interactive = Boolean(e.target.closest('a, button, canvas'));
+    dot.classList.toggle('is-hover', interactive);
+  }, { passive: true });
 
-  function loop() {
-    rx += (mx - rx) * 0.16;
-    ry += (my - ry) * 0.16;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    requestAnimationFrame(loop);
-  }
-  loop();
+  document.addEventListener('mouseleave', () => {
+    dot.style.opacity = '0';
+  });
+  document.addEventListener('mouseenter', () => {
+    if (active) dot.style.opacity = '1';
+  });
 }
 initCustomCursor();
 
@@ -961,6 +1028,7 @@ function makeStudioRenderer(canvas, w, h) {
 
 function initHeroSculpture() {
   const canvas = document.getElementById('sculpture-canvas');
+  const fxCanvas = document.getElementById('sculpture-fx-canvas');
   const hero = document.getElementById('hero');
   if (!canvas || !hero) return;
   const ctx = makeStudioRenderer(canvas);
@@ -969,33 +1037,153 @@ function initHeroSculpture() {
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   const geometry = new THREE.TorusKnotGeometry(0.95, 0.29, 180, 32, 2, 3);
+
+  const chromeMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe6e2da,
+    metalness: 1.0,
+    roughness: 0.07,
+    iridescence: 0.85,
+    iridescenceIOR: 1.32,
+    iridescenceThicknessRange: [120, 420],
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+  });
+  const camelliaMat = new THREE.MeshPhysicalMaterial({
+    color: 0xa9302b,
+    metalness: 0.35,
+    roughness: 0.1,
+    iridescence: 0.9,
+    iridescenceIOR: 1.38,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+  });
+  const meshMat = new THREE.MeshBasicMaterial({
+    color: document.documentElement.getAttribute('data-theme') === 'dark' ? 0xedeae3 : 0x2d3f2d,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.34,
+  });
+  wireMeshMaterialRef = meshMat;
+
+  // 0: Chrome, 1: Live 3D ASCII, 2: Live 3D Pixel, 3: Camellia Lacquer, 4: Forest Mesh
   const finishes = [
-    { name: 'Liquid Chrome', mat: new THREE.MeshPhysicalMaterial({ color: 0xeae8e4, metalness: 1.0, roughness: 0.07, iridescence: 0.85, iridescenceIOR: 1.32, iridescenceThicknessRange: [120, 420], clearcoat: 1.0, clearcoatRoughness: 0.05 }) },
-    { name: 'Pearl Glass', mat: new THREE.MeshPhysicalMaterial({ color: 0xf7ebe6, metalness: 0.18, roughness: 0.08, iridescence: 1.0, iridescenceIOR: 1.4, iridescenceThicknessRange: [180, 520], clearcoat: 1.0, clearcoatRoughness: 0.04 }) },
-    { name: 'Obsidian Ink', mat: new THREE.MeshPhysicalMaterial({ color: 0x161617, metalness: 0.92, roughness: 0.12, iridescence: 0.45, clearcoat: 1.0, clearcoatRoughness: 0.08 }) },
-    { name: 'Vision Mesh', mat: new THREE.MeshBasicMaterial({ color: document.documentElement.getAttribute('data-theme') === 'dark' ? 0xf2f1ec : 0x161615, wireframe: true, transparent: true, opacity: 0.28 }) },
+    { mode: '3d', mat: chromeMat },
+    { mode: 'ascii', mat: camelliaMat },
+    { mode: 'pixel', mat: camelliaMat },
+    { mode: '3d', mat: camelliaMat },
+    { mode: '3d', mat: meshMat },
   ];
-  wireMeshMaterialRef = finishes[3].mat;
 
   let finishIdx = 0;
   const sculpture = new THREE.Mesh(geometry, finishes[0].mat);
   scene.add(sculpture);
 
-  const materialNameEl = document.getElementById('material-name');
-  function cycleFinish() {
-    finishIdx = (finishIdx + 1) % finishes.length;
-    sculpture.material = finishes[finishIdx].mat;
-    if (materialNameEl) materialNameEl.textContent = finishes[finishIdx].name;
+  const modeButtons = document.querySelectorAll('.smode-btn[data-finish]');
+  function setFinish(idx) {
+    finishIdx = ((idx % finishes.length) + finishes.length) % finishes.length;
+    const f = finishes[finishIdx];
+    sculpture.material = f.mat;
+    const useFx = f.mode === 'ascii' || f.mode === 'pixel';
+    canvas.classList.toggle('is-hidden-for-fx', useFx);
+    fxCanvas?.classList.toggle('is-active', useFx);
+    modeButtons.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.finish) === finishIdx));
   }
-  canvas.addEventListener('click', cycleFinish);
-  document.getElementById('cycle-material-btn')?.addEventListener('click', cycleFinish);
+
+  canvas.addEventListener('click', () => setFinish(finishIdx + 1));
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setFinish(Number(btn.dataset.finish));
+    });
+  });
+
+  // Fast offscreen sampler for live 3D ASCII & 3D Pixel rendering (zero lag!)
+  const sampleCanvas = document.createElement('canvas');
+  const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+  const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+  const ASCII_RAMP = ' .:-=+*#%@';
+  const TSUBAKI_RGB = [
+    [45, 63, 45],    // #2D3F2D
+    [127, 123, 110], // #7F7B6E
+    [177, 97, 83],   // #B16153
+    [188, 184, 176], // #BCB8B0
+    [169, 48, 43],   // #A9302B
+  ];
+
+  function render3DFx(mode) {
+    if (!fxCanvas || !fxCtx) return;
+    const isMobile = window.innerWidth <= 820;
+    if (isMobile) return;
+    const W = fxCanvas.width;
+    const H = fxCanvas.height;
+    const cols = mode === 'ascii' ? 132 : 76;
+    const rows = Math.max(28, Math.round(cols * (H / W)));
+    if (sampleCanvas.width !== cols || sampleCanvas.height !== rows) {
+      sampleCanvas.width = cols;
+      sampleCanvas.height = rows;
+    }
+    sampleCtx.clearRect(0, 0, cols, rows);
+    sampleCtx.drawImage(renderer.domElement, 0, 0, cols, rows);
+    const data = sampleCtx.getImageData(0, 0, cols, rows).data;
+
+    fxCtx.clearRect(0, 0, W, H);
+    const cw = W / cols;
+    const ch = H / rows;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    if (mode === 'ascii') {
+      fxCtx.font = `500 ${Math.max(8, Math.round(ch * 1.15))}px "IBM Plex Mono", monospace`;
+      fxCtx.textAlign = 'center';
+      fxCtx.textBaseline = 'middle';
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = (y * cols + x) * 4;
+          const a = data[i + 3];
+          if (a < 28) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+          const chIdx = Math.min(ASCII_RAMP.length - 1, Math.max(1, Math.floor(lum * ASCII_RAMP.length)));
+          if (lum > 0.62) fxCtx.fillStyle = isDark ? '#EDEAE3' : '#A9302B';
+          else if (lum > 0.36) fxCtx.fillStyle = '#B16153';
+          else fxCtx.fillStyle = isDark ? '#7F9F7F' : '#2D3F2D';
+          fxCtx.fillText(ASCII_RAMP[chIdx], x * cw + cw / 2, y * ch + ch / 2);
+        }
+      }
+    } else if (mode === 'pixel') {
+      for (let y = 0; y < rows; y++) {
+        const y0 = Math.round(y * ch);
+        const y1 = Math.round((y + 1) * ch);
+        const ph = Math.max(1, y1 - y0 - 1);
+        for (let x = 0; x < cols; x++) {
+          const i = (y * cols + x) * 4;
+          if (data[i + 3] < 36) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          let best = TSUBAKI_RGB[0], bestD = Infinity;
+          for (const c of TSUBAKI_RGB) {
+            const d = (r - c[0]) ** 2 + (g - c[1]) ** 2 + (b - c[2]) ** 2;
+            if (d < bestD) { bestD = d; best = c; }
+          }
+          const x0 = Math.round(x * cw);
+          const x1 = Math.round((x + 1) * cw);
+          const pw = Math.max(1, x1 - x0 - 1);
+          fxCtx.fillStyle = `rgb(${best[0]},${best[1]},${best[2]})`;
+          fxCtx.fillRect(x0, y0, pw, ph);
+        }
+      }
+    }
+  }
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(rect.width, 1);
     const h = Math.max(rect.height, 1);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
+    if (fxCanvas) {
+      fxCanvas.width = Math.round(w * dpr);
+      fxCanvas.height = Math.round(h * dpr);
+    }
     camera.aspect = w / h;
     const isMobile = window.innerWidth <= 820;
     camera.position.z = isMobile ? 6.2 : 7.8;
@@ -1006,10 +1194,16 @@ function initHeroSculpture() {
   window.addEventListener('resize', resize, { passive: true });
 
   let mouseX = 0, mouseY = 0;
+  const hudEl = document.getElementById('hero-hud');
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect();
-    mouseX = ((e.clientX - r.left) / r.width - 0.5) * 0.9;
-    mouseY = ((e.clientY - r.top) / r.height - 0.5) * 0.9;
+    const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    mouseX = (nx - 0.5) * 0.9;
+    mouseY = (ny - 0.5) * 0.9;
+    if (hudEl) {
+      hudEl.textContent = `X ${nx.toFixed(3)} · Y ${ny.toFixed(3)}`;
+    }
   }, { passive: true });
 
   let visible = true;
@@ -1017,6 +1211,7 @@ function initHeroSculpture() {
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let baseRotY = 0;
+  let frameCount = 0;
   function animate() {
     requestAnimationFrame(animate);
     if (!visible) return;
@@ -1025,6 +1220,12 @@ function initHeroSculpture() {
     sculpture.rotation.x += (mouseY * 0.65 - sculpture.rotation.x) * 0.04;
     sculpture.rotation.z += (-mouseX * 0.45 - sculpture.rotation.z) * 0.04;
     renderer.render(scene, camera);
+
+    const activeMode = finishes[finishIdx].mode;
+    if (activeMode === 'ascii' || activeMode === 'pixel') {
+      frameCount++;
+      if (frameCount % 2 === 0) render3DFx(activeMode);
+    }
   }
   animate();
 }
@@ -1069,7 +1270,7 @@ function initSerumBottle() {
   group.add(cap);
 
   const bulbGeo = new THREE.CapsuleGeometry(0.14, 0.24, 8, 20);
-  const bulbMat = new THREE.MeshPhysicalMaterial({ color: 0xb83a28, metalness: 0.2, roughness: 0.25, clearcoat: 0.8 });
+  const bulbMat = new THREE.MeshPhysicalMaterial({ color: 0xa9302b, metalness: 0.2, roughness: 0.25, clearcoat: 0.8 });
   const bulb = new THREE.Mesh(bulbGeo, bulbMat);
   bulb.position.y = 1.06;
   group.add(bulb);
@@ -1106,7 +1307,7 @@ function initMiniPrism() {
 
   const wire = new THREE.Mesh(
     new THREE.OctahedronGeometry(1.18, 0),
-    new THREE.MeshBasicMaterial({ color: 0xb83a28, wireframe: true, transparent: true, opacity: 0.25 })
+    new THREE.MeshBasicMaterial({ color: 0xa9302b, wireframe: true, transparent: true, opacity: 0.28 })
   );
   scene.add(wire);
 
@@ -1156,3 +1357,406 @@ initHeroSculpture();
 initSerumBottle();
 initMiniPrism();
 initHaloRing();
+
+/* =========================================================
+   9. Apache ECharts + Lenis + Wind Chimes + ASCII Koi Pond
+   ========================================================= */
+
+const BENCH_DATA = {
+  models: { labels: ['Softmax', 'MLP A (128)', 'MLP B (256+128)', 'CNN'], values: [84.68, 87.84, 87.74, 89.20], min: 80, max: 92, interval: 2, winner: 3 },
+  dropout: { labels: ['0.0', '0.2', '0.3', '0.5'], values: [87.30, 88.76, 88.38, 88.09], min: 86, max: 90, interval: 1, winner: 1 },
+  lr: { labels: ['0.1', '0.01', '0.001', '0.0001'], values: [71.97, 86.61, 87.87, 86.33], min: 68, max: 92, interval: 4, winner: 2 },
+  batch: { labels: ['32', '64', '128', '256', '512'], values: [87.13, 87.51, 87.52, 88.17, 88.34], min: 86, max: 90, interval: 1, winner: 4 },
+};
+
+function renderBenchmarkChart(key) {
+  const el = document.getElementById('benchmark-chart');
+  if (!el || typeof window.echarts === 'undefined') return;
+  if (!echartInstance) echartInstance = window.echarts.init(el);
+
+  const ds = BENCH_DATA[key];
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const muted = isDark ? '#989488' : '#6C695F';
+  const ink = isDark ? '#EDEAE3' : '#1B221B';
+  const grid = isDark ? 'rgba(237,234,227,0.08)' : 'rgba(45,63,45,0.09)';
+  const neutralBar = isDark ? '#3B443B' : '#BCB8B0';
+  const accent = isDark ? '#C94A41' : '#A9302B';
+
+  const tEl = document.getElementById('chart-title');
+  const translatedTitle = I18N[currentLang]?.chartTitles?.[key];
+  if (tEl && translatedTitle) tEl.textContent = translatedTitle;
+
+  echartInstance.setOption({
+    animationDuration: 420,
+    animationEasing: 'cubicOut',
+    grid: { top: 26, right: 12, bottom: 28, left: 42 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'none' },
+      backgroundColor: isDark ? '#1A201A' : '#FAF8F4',
+      borderColor: grid,
+      textStyle: { color: ink, fontFamily: 'IBM Plex Mono, monospace', fontSize: 12 },
+      formatter: (p) => `${p[0].name}: <strong>${p[0].value.toFixed(2)}%</strong>`,
+    },
+    xAxis: {
+      type: 'category',
+      data: ds.labels,
+      axisLine: { lineStyle: { color: grid } },
+      axisTick: { show: false },
+      axisLabel: { color: muted, fontFamily: 'IBM Plex Mono, monospace', fontSize: 11 },
+    },
+    yAxis: {
+      type: 'value',
+      min: ds.min,
+      max: ds.max,
+      interval: ds.interval,
+      splitLine: { lineStyle: { color: grid, type: 'dashed' } },
+      axisLabel: { color: muted, fontFamily: 'IBM Plex Mono, monospace', fontSize: 10.5, formatter: '{value}%' },
+    },
+    series: [{
+      type: 'bar',
+      barMaxWidth: 48,
+      data: ds.values.map((v, i) => ({
+        value: v,
+        itemStyle: { color: i === ds.winner ? accent : neutralBar, borderRadius: [6, 6, 0, 0] },
+      })),
+      label: { show: true, position: 'top', formatter: (p) => `${p.value.toFixed(2)}%`, color: ink, fontFamily: 'IBM Plex Mono, monospace', fontSize: 11 },
+    }],
+  });
+}
+
+document.querySelectorAll('.bench-tab[data-chart]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.bench-tab[data-chart]').forEach((t) => t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    activeChartKey = tab.dataset.chart;
+    renderBenchmarkChart(activeChartKey);
+  });
+});
+
+window.addEventListener('resize', () => { echartInstance?.resize(); }, { passive: true });
+
+function initLenis() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const start = () => {
+    if (typeof window.Lenis === 'undefined') {
+      setTimeout(start, 80);
+      return;
+    }
+    lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -60 });
+        }
+      });
+    });
+  };
+  start();
+}
+
+function initChimeCurtain() {
+  const curtain = document.getElementById('chime-curtain');
+  const hero = document.getElementById('hero');
+  if (!curtain || !hero || window.innerWidth <= 820) return;
+
+  const specs = [
+    { char: '視', len: 74 },
+    { char: '빛', len: 108 },
+    { char: '肌', len: 62 },
+    { char: '美', len: 118 },
+    { char: '結', len: 86 },
+  ];
+
+  const strands = specs.map((s) => {
+    const el = document.createElement('div');
+    el.className = 'chime-strand';
+    const thread = document.createElement('span');
+    thread.className = 'chime-thread';
+    thread.style.height = `${s.len}px`;
+    const glyph = document.createElement('span');
+    glyph.className = 'chime-glyph';
+    glyph.textContent = s.char;
+    el.appendChild(thread);
+    el.appendChild(glyph);
+    curtain.appendChild(el);
+    return { el, angle: 0, vel: 0, phase: Math.random() * Math.PI * 2, len: s.len };
+  });
+
+  let lastCursorX = null;
+  let lastCursorY = null;
+  hero.addEventListener('pointermove', (e) => {
+    const dx = lastCursorX === null ? 0 : e.clientX - lastCursorX;
+    lastCursorX = e.clientX;
+    lastCursorY = e.clientY;
+    strands.forEach((st) => {
+      const r = st.el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      if (Math.abs(e.clientX - cx) < 42 && e.clientY < r.bottom + 80) {
+        const push = dx === 0 ? 0.03 : Math.max(-0.08, Math.min(0.08, dx * 0.0045));
+        st.vel += push;
+        st.el.classList.add('is-swaying');
+      }
+    });
+  }, { passive: true });
+
+  let visible = true;
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+  }, { threshold: 0.05 }).observe(hero);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0;
+  function step() {
+    requestAnimationFrame(step);
+    if (!visible) return;
+    t += 0.018;
+    strands.forEach((st) => {
+      const breeze = reduced ? 0 : Math.sin(t + st.phase) * 0.035;
+      const stiffness = 0.065;
+      const damping = 0.92;
+      st.vel += (breeze - st.angle) * stiffness;
+      st.vel *= damping;
+      st.angle += st.vel;
+      const deg = (st.angle * 180) / Math.PI;
+      st.el.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+      if (Math.abs(st.vel) < 0.002 && Math.abs(st.angle) < 0.055) {
+        st.el.classList.remove('is-swaying');
+      }
+    });
+  }
+  step();
+}
+
+function initAsciiPond() {
+  const canvas = document.getElementById('ascii-pond-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let cols = 82;
+  let rows = 18;
+  let cw = 12;
+  let ch = 12;
+  let dpr = 1;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width));
+    const h = Math.max(150, Math.round(rect.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const mobile = window.innerWidth <= 720;
+    cols = mobile ? 46 : 82;
+    rows = mobile ? 13 : 18;
+    cw = canvas.width / cols;
+    ch = canvas.height / rows;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const pads = [
+    { x: 0.17, y: 0.34, rx: 4.1, ry: 2.3, hasFlower: true },
+    { x: 0.78, y: 0.68, rx: 3.6, ry: 2.0, hasFlower: false },
+    { x: 0.56, y: 0.24, rx: 2.9, ry: 1.7, hasFlower: false },
+  ];
+
+  const koi = [
+    { t: 0.2, speed: 0.0085, ax: 0.34, ay: 0.27, cx: 0.48, cy: 0.54, px: 1.0, py: 2.0, body: '#A9302B', accent: '#F2EFE9', chars: ['@', '#', '=', '-', '.'] },
+    { t: 2.4, speed: 0.0072, ax: 0.29, ay: 0.25, cx: 0.52, cy: 0.48, px: 1.0, py: 1.0, body: '#D4A148', accent: '#F2EFE9', chars: ['@', '#', '+', '-', '.'] },
+    { t: 4.5, speed: 0.0092, ax: 0.38, ay: 0.24, cx: 0.50, cy: 0.56, px: 2.0, py: 1.0, body: '#B16153', accent: '#E8B8AF', chars: ['@', '#', '=', ':', '.'] },
+  ];
+
+  const ripples = [];
+  function addRipple(clientX, clientY, strong = false) {
+    const r = canvas.getBoundingClientRect();
+    const gx = ((clientX - r.left) / r.width) * cols;
+    const gy = ((clientY - r.top) / r.height) * rows;
+    ripples.push({ x: gx, y: gy, r: 0.6, maxR: strong ? 15 : 8 });
+    if (ripples.length > 8) ripples.shift();
+
+    // Nudge nearby koi gently away
+    koi.forEach((f) => {
+      const fx = (f.cx + Math.cos(f.t * f.px) * f.ax) * cols;
+      const fy = (f.cy + Math.sin(f.t * f.py) * f.ay) * rows;
+      if (Math.hypot(fx - gx, fy - gy) < 12) {
+        f.t += strong ? 0.16 : 0.05;
+      }
+    });
+  }
+
+  let lastMoveRipple = 0;
+  canvas.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (now - lastMoveRipple > 170) {
+      lastMoveRipple = now;
+      addRipple(e.clientX, e.clientY, false);
+    }
+  }, { passive: true });
+  canvas.addEventListener('click', (e) => addRipple(e.clientX, e.clientY, true));
+
+  let visible = false;
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+  }, { threshold: 0.05 }).observe(canvas);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastDraw = 0;
+  let frame = 0;
+
+  function drawPond(now) {
+    requestAnimationFrame(drawPond);
+    if (!visible || now - lastDraw < 72) return; // ~14fps calm rhythm
+    lastDraw = now;
+    frame += reduced ? 0.2 : 1;
+
+    // Advance koi & ripples
+    koi.forEach((f) => { f.t += reduced ? 0.002 : f.speed * 2.1; });
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].r += 0.55;
+      if (ripples[i].r > ripples[i].maxR) ripples.splice(i, 1);
+    }
+
+    ctx.fillStyle = '#0B1511';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const fontSize = Math.max(9, Math.round(Math.min(cw, ch) * 0.92));
+    ctx.font = `500 ${fontSize}px "IBM Plex Mono", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Grid buffer of { ch, col }
+    const grid = new Array(rows * cols);
+
+    // 1. Water caustics
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const w = Math.sin(x * 0.28 + frame * 0.14) + Math.cos(y * 0.55 - frame * 0.11);
+        let chVal = '·';
+        let col = '#1A382C';
+        if (w > 1.15) { chVal = '~'; col = '#285442'; }
+        else if (w > 0.35) { chVal = ':'; col = '#214536'; }
+        else if (w < -1.1) { chVal = ' '; }
+        grid[y * cols + x] = { ch: chVal, col };
+      }
+    }
+
+    // 2. Ripples
+    for (const rp of ripples) {
+      const fade = 1 - rp.r / rp.maxR;
+      const rc = fade > 0.55 ? '#DCEFE5' : fade > 0.28 ? '#6E9E89' : '#2E5947';
+      const rch = fade > 0.55 ? '+' : fade > 0.28 ? '~' : ':';
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const d = Math.hypot(x - rp.x, (y - rp.y) * 1.45);
+          if (Math.abs(d - rp.r) < 0.72) {
+            grid[y * cols + x] = { ch: rch, col: rc };
+          }
+        }
+      }
+    }
+
+    // 3. Lily pads & floating camellia blossom
+    pads.forEach((pd) => {
+      const px = pd.x * cols;
+      const py = pd.y * rows + Math.sin(frame * 0.08 + pd.x * 10) * 0.22;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const dx = (x - px) / pd.rx;
+          const dy = (y - py) / pd.ry;
+          const d = dx * dx + dy * dy;
+          if (d <= 1.0 && !(dx > 0.2 && Math.abs(dy) < 0.22)) {
+            grid[y * cols + x] = {
+              ch: d > 0.72 ? '(' : d > 0.35 ? 'O' : 'o',
+              col: d > 0.72 ? '#4A7C59' : '#2D5A3E',
+            };
+          }
+        }
+      }
+      if (pd.hasFlower) {
+        const fx = Math.round(px - 0.6);
+        const fy = Math.round(py - 0.2);
+        const blossom = [
+          [0, -1, '*', '#E8B8AF'],
+          [-1, 0, '*', '#A9302B'],
+          [0, 0, '@', '#E8B8AF'],
+          [1, 0, '*', '#A9302B'],
+          [0, 1, '*', '#A9302B'],
+        ];
+        blossom.forEach(([ox, oy, c, col]) => {
+          const gx = fx + ox, gy = fy + oy;
+          if (gx >= 0 && gx < cols && gy >= 0 && gy < rows) {
+            grid[gy * cols + gx] = { ch: c, col };
+          }
+        });
+      }
+    });
+
+    // 4. Swimming koi fish with travelling tail wave
+    koi.forEach((f) => {
+      const segs = 5;
+      for (let s = segs - 1; s >= 0; s--) {
+        const st = f.t - s * 0.075;
+        const wiggle = Math.sin(frame * 0.45 - s * 1.1) * (s * 0.16);
+        const fx = (f.cx + Math.cos(st * f.px) * f.ax) * cols;
+        const fy = (f.cy + Math.sin(st * f.py) * f.ay) * rows + wiggle;
+        const gx = Math.round(fx);
+        const gy = Math.round(fy);
+        if (gx >= 0 && gx < cols && gy >= 0 && gy < rows) {
+          const col = s === 1 || s === 3 ? f.accent : f.body;
+          grid[gy * cols + gx] = { ch: f.chars[s], col };
+        }
+      }
+    });
+
+    // 5. Render grid
+    for (let y = 0; y < rows; y++) {
+      const cy = y * ch + ch / 2;
+      for (let x = 0; x < cols; x++) {
+        const cell = grid[y * cols + x];
+        if (!cell || cell.ch === ' ') continue;
+        ctx.fillStyle = cell.col;
+        ctx.fillText(cell.ch, x * cw + cw / 2, cy);
+      }
+    }
+  }
+  requestAnimationFrame(drawPond);
+}
+
+function bootEnhancements() {
+  const waitChart = () => {
+    if (typeof window.echarts !== 'undefined') renderBenchmarkChart(activeChartKey);
+    else setTimeout(waitChart, 80);
+  };
+  waitChart();
+  initLenis();
+  initChimeCurtain();
+  initAsciiPond();
+
+  if (typeof window.anime === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.anime({
+      targets: ['#hl-left', '#hl-right', '.hero__statement', '.hero__controls', '.chime-curtain'],
+      opacity: [0, 1],
+      translateY: [14, 0],
+      duration: 620,
+      delay: window.anime.stagger(70),
+      easing: 'cubicBezier(0.22, 1, 0.36, 1)',
+    });
+  }
+}
+if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', bootEnhancements);
+else bootEnhancements();
