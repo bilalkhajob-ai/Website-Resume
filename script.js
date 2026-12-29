@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { initLivingPond } from './living-pond.js?v=20261229j';
+import { initSaitamaCompanion } from './saitama.js?v=20261229l';
 
 /* =========================================================
    1. 6-Language i18n Dictionary (EN · FR · KO · JA · ZH · YUE)
@@ -963,6 +964,7 @@ function initDefaultLanguage() {
 const themeBtn = document.getElementById('theme-toggle');
 
 let livingPondApi = null;
+let saitamaApi = null;
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
@@ -972,6 +974,7 @@ function applyTheme(theme) {
   }
   if (seonAsciiApi) seonAsciiApi.setTheme(theme === 'dark');
   if (livingPondApi) livingPondApi.setTheme(theme === 'dark');
+  if (saitamaApi) saitamaApi.redraw();
 }
 
 const savedTheme = (() => {
@@ -2044,6 +2047,7 @@ function bootEnhancements() {
     canvas: document.getElementById('living-pond-canvas'),
     codeEl: document.getElementById('living-pond-code'),
   });
+  saitamaApi = initSaitamaCompanion();
   initDefaultLanguage();
   initContactForm();
 
