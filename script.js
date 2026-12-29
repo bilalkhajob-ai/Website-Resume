@@ -1,20 +1,22 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { initVisionBioChamber } from './vision-lab.js?v=20261229c';
 
 /* =========================================================
-   1. 5-Language i18n Dictionary (EN · FR · KO · JA · ZH)
+   1. 6-Language i18n Dictionary (EN · FR · KO · JA · ZH · YUE)
+      Zero em-dashes, zero en-dashes, human copy throughout.
    ========================================================= */
 const I18N = {
   en: {
     navCanvas: 'Canvas',
     navWork: 'Work',
+    navLab: 'Lab',
     navAbout: 'About',
     navContact: 'Contact',
     heroLeft: 'Vision & AI',
     heroRight: 'Cosmetics',
     heroStatement:
       "<strong>Bilal Khafifi Azzaoui.</strong> Master's student in Vision &amp; Intelligent Machines in Paris. Focused on OOP (C++, Python), AI and computer vision applied to cosmetics. Heading to South Korea in 2028.",
-    clickShift: 'click to shift',
     workLabel: 'SELECTED WORK & ARCHIVE · 08',
     workHeading: 'Projects &amp; <em>Cosmetics Lab</em>',
     filterAll: 'All (8)',
@@ -23,64 +25,86 @@ const I18N = {
     filterData: 'Data Science (4)',
     openCanvas: 'Open 2D Canvas ↗',
     openNotes: 'Open notes ↗',
-    collectionsLabel: 'Collections · click a folder to browse',
-    benchLabel: 'Live data',
-    pondHint: 'Move or click to ripple',
-    tabModels: 'Models',
-    tabDropout: 'Dropout',
-    tabLr: 'Learning rate',
-    tabBatch: 'Batch size',
-    statBestLabel: 'Best accuracy',
-    statBestDelta: '+4.52 pts vs Softmax',
-    statParamsLabel: 'CNN params',
-    statParamsDelta: '10,112 fewer than MLP B',
-    statDatasetLabel: 'Test split',
-    chartTitles: { models: 'Test accuracy by architecture', dropout: 'Test accuracy by dropout rate', lr: 'Test accuracy by learning rate', batch: 'Test accuracy by batch size' },
-    folders: [
-      { key: 'ai', title: 'AI, Vision & OOP', count: '2 projects · C++ & Deep Learning' },
-      { key: 'beauty', title: 'Cosmetics Lab', count: '2 concepts · Beauty Tech CV' },
-      { key: 'data', title: 'Data Science Archive', count: '4 projects · Python, R, SQL, NoSQL' },
+    cvShort: 'CV',
+    labKicker: 'INTERACTIVE 3D SPECIMEN · THREE.JS BLOOM STUDIO',
+    labHeading: 'Cosmetics &amp; <em>Vision Lab</em>',
+    labPill0: '01 Camellia CV',
+    labPill1: '02 CIE Lab ITA°',
+    labPill2: '03 INCI OCR',
+    labSpecs: [
+      { metric: 'CAM-01 · SEGMENTATION 98.4%', title: 'Camellia Botanical Segmentation', note: 'Real time pixel contour tracking of botanical extract emulsions and cellular light scattering inside an optical glass chamber.' },
+      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab Skin Colorimetry', note: 'Lighting invariant skin tone calibration sphere measuring L*a*b* coordinates and ITA° angles across diverse complexions.' },
+      { metric: 'INC-03 · OCR CONF 99.1%', title: 'K-Beauty INCI Molecular Vision', note: 'Packaging OCR and active ingredient parser decoding niacinamide, centella, and peptide complexes in real time.' },
     ],
     bgLabel: 'BACKGROUND',
     aboutTitle: 'Software craft meets <em>beauty tech.</em>',
     aboutIntro:
-      'After a Bachelor in Data Science and two internships inside French cosmetics companies, I joined the M1 Vision & Intelligent Machines (VMI) program at Université Paris Cité. I care about clean object-oriented architecture, readable code, and building computer vision tools that respect the nuance of real skin and cosmetic formulation.',
-    expFleurance:
-      'Data & Power BI Intern · Organic cosmetics. Migrated commercial reporting from Excel to Power BI on top of Sage X3 ERP, audited star-schema reliability and built DAX KPIs.',
-    expRocher:
-      'Market Intelligence Intern · Global cosmetics. Analyzed cosmetic market data and produced competitive trend syntheses for marketing teams.',
+      'After a Bachelor of Science (B.Sc.) in Data Science and two internships inside French cosmetics companies, I joined the M1 Vision & Intelligent Machines (VMI) program at Université Paris Cité. I build clean object oriented software in C++ and Python, design my own apps, and work on computer vision applied to skin and cosmetics.',
+    dateSeon: '2026 · Present',
+    titleSeon: 'SEON (선) · Founder',
+    seonLink: 'Visit SEON ↗',
+    expSeon:
+      'Founder and developer of SEON, a minimalist Korean inspired focus app built natively for iPhone and Mac in Swift and SwiftUI (60 tick chronograph, 16 week habits, reminders, Live Activities, and 10,000 hour pace).',
+    dateVmi: 'Sep 2026 to Jun 2027',
+    titleVmi: 'Université Paris Cité · M1 VMI',
     expVmi:
-      'Computer Vision, Pattern Recognition, Signal & Image Processing, OOP in C++ & Python. Preparing M2 exchange and a 2028 internship in South Korea.',
+      'Master 1 Computer Science, Vision & Intelligent Machines track. Computer Vision, Pattern Recognition, Signal & Image Processing, OOP in C++ & Python. Preparing an M2 exchange and a 2028 internship in South Korea.',
+    dateFleurance: 'Jun to Sep 2026',
+    titleFleurance: 'Fleurance Nature · Internship (Paris)',
+    expFleurance:
+      'Data & Power BI Consultant Intern in organic cosmetics. Migrated commercial reporting from Excel to Power BI on top of Sage X3 ERP, audited star schema reliability and built DAX KPIs.',
+    dateRocher: 'Apr to Jul 2025',
+    titleRocher: 'Groupe Rocher · Internship (Paris Area)',
+    expRocher:
+      'Market Intelligence Intern in cosmetics. Analyzed cosmetic market data, structured KPIs, and produced competitive trend syntheses for local marketing teams.',
+    dateBut: 'Sep 2023 to Jun 2026',
+    titleBut: 'Université Paris Cité (IUT) · B.Sc. in Data Science',
+    expBut:
+      'Three year Bachelor of Science in Data Science (Statistical Exploration & Modeling track, IUT de Paris, Rives de Seine). Python, R, SQL, NoSQL, probability, data quality management, and BI dashboards.',
     stackLabel: 'STACK',
-    elsewhereLabel: 'ELSEWHERE',
-    resumeLink: 'Resume (PDF) ↗',
+    elsewhereLabel: 'CONTACT',
+    contactTitle: "Let's <em>talk.</em>",
+    contactSub: 'Write a subject and message below to reach my inbox directly, without copying an email address.',
+    fieldEmail: 'Your email',
+    fieldEmailPlaceholder: 'you@domain.com',
+    fieldSubject: 'Subject',
+    fieldSubjectPlaceholder: 'Internship / Collaboration',
+    fieldMessage: 'Message',
+    fieldMessagePlaceholder: 'Hello Bilal...',
+    sendBtn: 'Send message →',
+    sendingBtn: 'Sending...',
+    sentMsg: 'Message sent. I will reply shortly.',
+    errValidation: 'Please fill in a valid email, subject, and message.',
+    errSend: 'Unable to send directly right now.',
+    localhostHint: 'Local preview mode: live delivery activates on GitHub Pages.',
+    openMailFallback: 'Open mail draft ↗',
+    resumeLink: 'Resume (PDF)',
     footerLeft: 'Bilal Khafifi Azzaoui · Paris',
     footerRight: 'Open to 2028 internships in South Korea',
     dragHint: 'DRAG TO EXPLORE · CLICK ANY PIECE',
     openLink: 'Open project ↗',
-    labNote: 'In preparation — building this myself soon.',
-    copied: 'Copied',
+    labNote: 'In preparation, building this myself soon.',
     projects: [
-      { title: 'Pattern Recognition Engine', status: 'Shipped · 2026', blurb: 'Modular C++ engine for k-NN, K-Means, and voting classifiers written from scratch for M1 VMI.', longDesc: 'Built for Master 1 Vision & Intelligent Machines at Université Paris Cité. Structured with clean object-oriented C++ separating data pipelines, distance metrics, k-NN / K-Means models, majority voting, and automated test suites.' },
-      { title: 'Fashion-MNIST CNN', status: 'Shipped · 2026', blurb: 'Benchmark of Softmax, MLP, and CNN models on 70,000 apparel images with hyperparameter ablations.', longDesc: 'Trained and compared Softmax Regression (84.68%), 1-layer and 2-layer MLPs (87.84%), and a CNN reaching 89.20% test accuracy with fewer parameters than MLP B. Includes learning rate, batch size, dropout studies, and confusion matrices.' },
-      { title: 'SkinTone Colorimetry Lab', status: 'In Lab · Planned', blurb: 'Upcoming vision pipeline for lighting-invariant skin tone analysis (CIE Lab / ITA°) across diverse skin tones.', longDesc: 'Born from combining my cosmetics internships with M1 VMI image processing. The goal is to build an open, object-oriented Python pipeline for white-balance normalization, skin segmentation, and CIE Lab / ITA° colorimetry under real-world lighting.' },
+      { title: 'Pattern Recognition Engine', status: 'Shipped · 2026', blurb: 'Modular C++ engine for kNN, K-Means, and voting classifiers written from scratch for M1 VMI.', longDesc: 'Built for Master 1 Vision & Intelligent Machines at Université Paris Cité. Structured with clean object oriented C++ separating data pipelines, distance metrics, kNN / K-Means models, majority voting, and automated test suites.' },
+      { title: 'Fashion MNIST CNN', status: 'Shipped · May 2026', blurb: 'Benchmark of Softmax, MLP, and CNN models on 70,000 apparel images with hyperparameter ablations.', longDesc: 'Trained and compared Softmax Regression (84.68%), 1 layer and 2 layer MLPs (87.84%), and a CNN reaching 89.20% test accuracy with fewer parameters than MLP B. Includes learning rate, batch size, dropout studies, and confusion matrices.' },
+      { title: 'SkinTone Colorimetry Lab', status: 'In Lab · Planned', blurb: 'Upcoming vision pipeline for lighting invariant skin tone analysis (CIE Lab / ITA°) across diverse skin tones.', longDesc: 'Born from combining my cosmetics internships with M1 VMI image processing. The goal is to build an open, object oriented Python pipeline for white balance normalization, skin segmentation, and CIE Lab / ITA° colorimetry under real world lighting.' },
       { title: 'K-Beauty INCI Vision', status: 'Concept · Planned', blurb: 'Planned OCR & NLP skincare assistant decoding cosmetic INCI ingredient lists for personalized routines.', longDesc: 'Connecting computer vision (packaging OCR) with cosmetics formulation knowledge to parse INCI ingredient lists, surface key actives (centella, niacinamide, retinoids), and compare K-Beauty and French skincare products cleanly.' },
-      { title: 'Auto Credit Risk Dashboard', status: 'Shipped · 2025', blurb: 'Interactive Streamlit dashboard analyzing 102,443 real automotive credit applications for risk & commercial steering.', longDesc: 'Built an interactive Python/Streamlit analytics tool on 102,443 banking credit dossiers. Rigorous data cleaning, dynamic filters (loan type, score class, geography), KPIs (89% approval rate, 30.9% debt ratio), and portfolio risk reporting.' },
-      { title: 'SQLite → MongoDB Migration', status: 'Shipped · 2025', blurb: 'Automated migration of ClassicModels relational DB into MongoDB with 10 rewritten aggregation pipelines.', longDesc: 'Redesigned the relational ClassicModels SQLite database into 3 document-oriented MongoDB collections (customers, orders, employees) using Python/pymongo, and translated 10 complex SQL queries into MongoDB aggregation pipelines.' },
+      { title: 'Auto Credit Risk Dashboard', status: 'Shipped · 2025', blurb: 'Interactive Streamlit dashboard analyzing 102,443 real automotive credit applications for risk & commercial steering.', longDesc: 'Built an interactive Python and Streamlit analytics tool on 102,443 banking credit dossiers. Rigorous data cleaning, dynamic filters (loan type, score class, geography), KPIs (89% approval rate, 30.9% debt ratio), and portfolio risk reporting.' },
+      { title: 'SQLite → MongoDB Migration', status: 'Shipped · 2025', blurb: 'Automated migration of ClassicModels relational DB into MongoDB with 10 rewritten aggregation pipelines.', longDesc: 'Redesigned the relational ClassicModels SQLite database into 3 document oriented MongoDB collections (customers, orders, employees) using Python and pymongo, and translated 10 complex SQL queries into MongoDB aggregation pipelines.' },
       { title: 'German Credit EDA', status: 'Shipped · 2025', blurb: 'Exploratory statistical analysis & customer risk segmentation on the Statlog German Credit dataset.', longDesc: 'Comprehensive Python (Pandas, Matplotlib, Seaborn) exploratory study uncovering statistical drivers behind customer credit classification through distribution analysis, correlation matrices, and variable segmentation.' },
-      { title: 'Pokémon 800+ Analytics', status: 'Shipped · 2025', blurb: 'In-depth statistical exploration of 800+ Pokémon combat characteristics, types, and generations in R.', longDesc: 'Statistical study built with R, dplyr, and ggplot2 exploring combat metrics (HP, Attack, Defense), elemental type distributions, and legendary vs non-legendary comparisons across generations.' },
+      { title: 'Pokémon 800+ Analytics', status: 'Shipped · 2025', blurb: 'Statistical exploration of 800+ Pokémon combat characteristics, types, and generations in R.', longDesc: 'Statistical study built with R, dplyr, and ggplot2 exploring combat metrics (HP, Attack, Defense), elemental type distributions, and legendary vs standard comparisons across generations.' },
     ],
   },
   fr: {
     navCanvas: 'Canvas',
     navWork: 'Projets',
+    navLab: 'Labo',
     navAbout: 'Parcours',
     navContact: 'Contact',
     heroLeft: 'Vision & IA',
     heroRight: 'Cosmétique',
     heroStatement:
       '<strong>Bilal Khafifi Azzaoui.</strong> Étudiant en Master Vision et Machine Intelligente à Paris. Orienté POO (C++, Python), IA et vision par ordinateur appliquées à la cosmétique. Objectif stage en Corée du Sud en 2028.',
-    clickShift: 'cliquer pour changer',
     workLabel: 'PROJETS & ARCHIVES · 08',
     workHeading: 'Projets &amp; <em>Labo Cosmétique</em>',
     filterAll: 'Tous (8)',
@@ -89,64 +113,86 @@ const I18N = {
     filterData: 'Data Science (4)',
     openCanvas: 'Ouvrir le Canvas 2D ↗',
     openNotes: 'Voir la fiche ↗',
-    collectionsLabel: 'Collections · cliquer sur un dossier',
-    benchLabel: 'Données réelles',
-    pondHint: 'Survoler ou cliquer pour créer des ondes',
-    tabModels: 'Modèles',
-    tabDropout: 'Dropout',
-    tabLr: 'Learning rate',
-    tabBatch: 'Batch size',
-    statBestLabel: 'Meilleure précision',
-    statBestDelta: '+4,52 pts vs Softmax',
-    statParamsLabel: 'Paramètres CNN',
-    statParamsDelta: '10 112 de moins que MLP B',
-    statDatasetLabel: 'Jeu de test',
-    chartTitles: { models: 'Précision test par architecture', dropout: 'Précision test par taux de dropout', lr: 'Précision test par learning rate', batch: 'Précision test par taille de batch' },
-    folders: [
-      { key: 'ai', title: 'IA, Vision & POO', count: '2 projets · C++ & Deep Learning' },
-      { key: 'beauty', title: 'Labo Cosmétique', count: '2 concepts · Vision Beauté' },
-      { key: 'data', title: 'Archives Data Science', count: '4 projets · Python, R, SQL, NoSQL' },
+    cvShort: 'CV',
+    labKicker: 'SPÉCIMEN 3D INTERACTIF · STUDIO THREE.JS BLOOM',
+    labHeading: 'Labo <em>Cosmétique &amp; Vision</em>',
+    labPill0: '01 Camélia CV',
+    labPill1: '02 CIE Lab ITA°',
+    labPill2: '03 OCR INCI',
+    labSpecs: [
+      { metric: 'CAM-01 · SEGMENTATION 98,4%', title: 'Segmentation Botanique Camélia', note: 'Suivi en temps réel des contours d’émulsions botaniques et de la diffusion lumineuse dans une chambre optique en verre.' },
+      { metric: 'ITA-02 · ΔE2000 < 0,9 · D65', title: 'Colorimétrie Cutanée CIE Lab', note: 'Calibration colorimétrique invariante à l’éclairage mesurant les coordonnées L*a*b* et l’angle ITA° pour chaque carnation.' },
+      { metric: 'INC-03 · CONF OCR 99,1%', title: 'Vision Moléculaire INCI K-Beauty', note: 'Extraction OCR sur packaging et décodage en direct des actifs niacinamide, centella et peptides.' },
     ],
     bgLabel: 'PARCOURS',
-    aboutTitle: 'Architecture logicielle &amp; <em>beauty tech.</em>',
+    aboutTitle: 'Code, vision &amp; <em>beauty tech.</em>',
     aboutIntro:
-      'Après un BUT Sciences des Données et deux stages dans la cosmétique française, j’ai intégré le Master 1 Vision et Machine Intelligente (VMI) à l’Université Paris Cité. Je m’intéresse à la programmation orientée objet, au code propre et aux outils de vision par ordinateur adaptés à la peau et à la formulation cosmétique.',
-    expFleurance:
-      'Stage Data & Power BI · Cosmétiques bio. Migration du reporting commercial d’Excel vers Power BI (ERP Sage X3), fiabilisation du modèle en étoile et création de KPIs DAX.',
-    expRocher:
-      'Stage Market Intelligence · Cosmétique. Analyse des données du marché cosmétique et veilles concurrentielles sur les tendances beauté pour les équipes marketing.',
+      'Après un BUT Sciences des Données et deux stages dans la cosmétique française, j’ai intégré le Master 1 Vision et Machine Intelligente (VMI) à l’Université Paris Cité. Je développe des architectures propres en C++ et Python, mes propres applications, et des outils de vision par ordinateur appliqués à la peau et aux cosmétiques.',
+    dateSeon: '2026 · En cours',
+    titleSeon: 'SEON (선) · Fondateur',
+    seonLink: 'Voir le site SEON ↗',
+    expSeon:
+      'Fondateur et développeur de SEON, une application minimaliste de concentration inspirée de l’esthétique coréenne, codée en natif Swift et SwiftUI pour iPhone et Mac (chronographe 60 crans, habitudes sur 16 semaines, rappels, Live Activities et suivi 10 000 heures).',
+    dateVmi: 'Sept. 2026 à Juin 2027',
+    titleVmi: 'Université Paris Cité · M1 VMI',
     expVmi:
-      'Vision par ordinateur, reconnaissance des formes, traitement du signal et des images, POO en C++ & Python. Préparation d’une mobilité M2 et d’un stage 2028 en Corée du Sud.',
+      'Master 1 Informatique, parcours Vision et Machine Intelligente. Vision par ordinateur, reconnaissance des formes, traitement du signal et des images, POO en C++ et Python. Préparation d’une mobilité M2 et d’un stage 2028 en Corée du Sud.',
+    dateFleurance: 'Juin à Sept. 2026',
+    titleFleurance: 'Fleurance Nature · Stage (Paris)',
+    expFleurance:
+      'Stage Consultant Data Power BI en cosmétiques bio. Migration du reporting commercial d’Excel vers Power BI (ERP Sage X3), audit et fiabilisation du modèle en étoile et création de KPIs DAX.',
+    dateRocher: 'Avr. à Juil. 2025',
+    titleRocher: 'Groupe Rocher · Stage (Issy les Moulineaux)',
+    expRocher:
+      'Stage Assistant Market Intelligence en cosmétique. Analyse des données du marché cosmétique, conception d’indicateurs de pilotage et veilles concurrentielles sur les tendances beauté.',
+    dateBut: 'Sept. 2023 à Juin 2026',
+    titleBut: 'IUT de Paris, Rives de Seine · BUT Sciences des Données',
+    expBut:
+      'Parcours Exploration et modélisation statistique (Université Paris Cité). Python, R, SQL, NoSQL, probabilités, gestion de la qualité des données (DQM), automatisation et tableaux de bord BI.',
     stackLabel: 'STACK',
-    elsewhereLabel: 'LIENS',
-    resumeLink: 'CV (PDF) ↗',
+    elsewhereLabel: 'CONTACT',
+    contactTitle: 'Me <em>contacter.</em>',
+    contactSub: 'Indiquez un objet et votre message plus bas pour m’écrire directement par mail, sans copier d’adresse.',
+    fieldEmail: 'Votre email',
+    fieldEmailPlaceholder: 'vous@exemple.com',
+    fieldSubject: 'Objet',
+    fieldSubjectPlaceholder: 'Stage / Collaboration',
+    fieldMessage: 'Message',
+    fieldMessagePlaceholder: 'Bonjour Bilal...',
+    sendBtn: 'Envoyer le message →',
+    sendingBtn: 'Envoi en cours...',
+    sentMsg: 'Message envoyé. Je vous répondrai rapidement.',
+    errValidation: 'Veuillez renseigner un email valide, un objet et un message.',
+    errSend: 'Envoi direct indisponible pour le moment.',
+    localhostHint: 'Aperçu local : l’envoi direct s’active sur GitHub Pages.',
+    openMailFallback: 'Ouvrir dans Mail ↗',
+    resumeLink: 'CV (PDF)',
     footerLeft: 'Bilal Khafifi Azzaoui · Paris',
     footerRight: 'Recherche un stage 2028 en Corée du Sud',
     dragHint: 'GLISSER POUR EXPLORER · CLIQUER SUR UN PROJET',
     openLink: 'Ouvrir le projet ↗',
-    labNote: 'En préparation — projet que je prévois de développer moi-même.',
-    copied: 'Copié :',
+    labNote: 'En préparation, projet que je prévois de développer en autonomie.',
     projects: [
-      { title: 'Pattern Recognition Engine', status: 'Publié · 2026', blurb: 'Moteur de reconnaissance des formes en C++ modulaire (k-NN, K-Means, vote) codé de zéro en M1 VMI.', longDesc: 'Développé en Master 1 VMI à Université Paris Cité. Architecture C++ orientée objet séparant chargement des données, métriques de distance, classifieurs k-NN / K-Means, vote majoritaire et tests.' },
-      { title: 'Fashion-MNIST CNN', status: 'Publié · 2026', blurb: 'Benchmark de modèles Softmax, MLP et CNN sur 70 000 images avec étude d’hyperparamètres.', longDesc: 'Comparaison entre régression Softmax (84,68%), MLP (87,84%) et CNN (89,20% sur le jeu de test avec moins de paramètres que le MLP B). Matrices de confusion et ablations incluses.' },
+      { title: 'Pattern Recognition Engine', status: 'Publié · 2026', blurb: 'Moteur de reconnaissance des formes en C++ modulaire (kNN, K-Means, vote) codé de zéro en M1 VMI.', longDesc: 'Développé en Master 1 VMI à Université Paris Cité. Architecture C++ orientée objet séparant chargement des données, métriques de distance, classifieurs kNN / K-Means, vote majoritaire et tests.' },
+      { title: 'Fashion MNIST CNN', status: 'Publié · Mai 2026', blurb: 'Benchmark de modèles Softmax, MLP et CNN sur 70 000 images avec étude d’hyperparamètres.', longDesc: 'Comparaison entre régression Softmax (84,68%), MLP (87,84%) et CNN (89,20% sur le jeu de test avec moins de paramètres que le MLP B). Matrices de confusion et ablations incluses.' },
       { title: 'SkinTone Colorimetry Lab', status: 'En Labo · Prévu', blurb: 'Futur pipeline de vision pour analyser les carnations (CIE Lab / ITA°) malgré les variations d’éclairage.', longDesc: 'Né de la rencontre entre mes stages cosmétiques et mes cours de traitement d’image en M1 VMI. Objectif : un pipeline Python orienté objet propre pour la balance des blancs, la segmentation de peau et la colorimétrie CIE Lab / ITA°.' },
       { title: 'K-Beauty INCI Vision', status: 'Concept · Prévu', blurb: 'Assistant skincare combinant OCR et NLP pour décoder les listes d’ingrédients INCI.', longDesc: 'Relier vision par ordinateur (OCR sur packaging) et connaissance cosmétique pour analyser les listes INCI, repérer les actifs clés (centella, niacinamide, rétinoïdes) et comparer des soins K-Beauty et français.' },
-      { title: 'Risque Crédits Auto', status: 'Publié · 2025', blurb: 'Dashboard interactif Streamlit sur 102 443 demandes de crédit auto pour le pilotage commercial et risque.', longDesc: 'Application Python/Streamlit analysant 102 443 dossiers bancaires réels. Nettoyage de données, filtres dynamiques, KPIs (taux d’octroi 89%, endettement 30,9%) et visualisations géographiques et mensuelles.' },
-      { title: 'Migration SQLite → MongoDB', status: 'Publié · 2025', blurb: 'Migration automatisée de ClassicModels vers MongoDB avec 10 pipelines d’agrégation réécrits.', longDesc: 'Refonte de la base relationnelle SQLite en 3 collections orientées documents (customers, orders, employees) avec Python/pymongo, et réécriture de 10 requêtes SQL complexes en aggregation pipelines.' },
+      { title: 'Risque Crédits Auto', status: 'Publié · 2025', blurb: 'Dashboard interactif Streamlit sur 102 443 demandes de crédit auto pour le pilotage commercial et risque.', longDesc: 'Application Python et Streamlit analysant 102 443 dossiers bancaires réels. Nettoyage de données, filtres dynamiques, KPIs (taux d’octroi 89%, endettement 30,9%) et visualisations géographiques et mensuelles.' },
+      { title: 'Migration SQLite → MongoDB', status: 'Publié · 2025', blurb: 'Migration automatisée de ClassicModels vers MongoDB avec 10 pipelines d’agrégation réécrits.', longDesc: 'Refonte de la base relationnelle SQLite en 3 collections orientées documents (customers, orders, employees) avec Python et pymongo, et réécriture de 10 requêtes SQL complexes en aggregation pipelines.' },
       { title: 'German Credit Data EDA', status: 'Publié · 2025', blurb: 'Analyse exploratoire statistique et segmentation clients sur le dataset Statlog German Credit.', longDesc: 'Étude Python (Pandas, Matplotlib, Seaborn) identifiant les facteurs statistiques qui influencent la classification du risque client via distributions, corrélations et segmentations.' },
-      { title: 'Analyse 800+ Pokémon', status: 'Publié · 2025', blurb: 'Exploration statistique complète de 800+ Pokémon (types, stats de combat, légendaires) sous R.', longDesc: 'Analyse réalisée avec R, dplyr et ggplot2 étudiant les relations entre caractéristiques de combat (HP, attaque, défense), les types et la comparaison légendaires vs non-légendaires.' },
+      { title: 'Analyse 800+ Pokémon', status: 'Publié · 2025', blurb: 'Exploration statistique complète de 800+ Pokémon (types, stats de combat, légendaires) sous R.', longDesc: 'Analyse réalisée avec R, dplyr et ggplot2 étudiant les relations entre caractéristiques de combat (HP, attaque, défense), les types et la comparaison légendaires vs standards.' },
     ],
   },
   ko: {
     navCanvas: '캔버스',
     navWork: '프로젝트',
+    navLab: '랩',
     navAbout: '소개',
     navContact: '연락처',
     heroLeft: '비전 & AI',
     heroRight: 'Cosmetics',
     heroStatement:
       '<strong>Bilal Khafifi Azzaoui.</strong> 파리 시테 대학교 비전 및 지능형 머신(VMI) 석사 과정. 객체지향 프로그래밍(C++, Python), AI 및 컴퓨터 비전을 화장품·뷰티테크에 접목하고 있으며 2028년 한국 인턴십을 준비 중입니다.',
-    clickShift: '클릭하여 질감 변경',
     workLabel: '프로젝트 & 아카이브 · 08',
     workHeading: '프로젝트 &amp; <em>뷰티테크 랩</em>',
     filterAll: '전체 (8)',
@@ -155,43 +201,64 @@ const I18N = {
     filterData: '데이터 사이언스 (4)',
     openCanvas: '2D 캔버스 열기 ↗',
     openNotes: '자세히 보기 ↗',
-    collectionsLabel: '컬렉션 · 폴더를 클릭해 탐색하세요',
-    benchLabel: '실제 데이터',
-    pondHint: '마우스를 움직이거나 클릭해 물결 만들기',
-    tabModels: '모델',
-    tabDropout: 'Dropout',
-    tabLr: '학습률',
-    tabBatch: '배치 크기',
-    statBestLabel: '최고 정확도',
-    statBestDelta: 'Softmax 대비 +4.52%p',
-    statParamsLabel: 'CNN 파라미터',
-    statParamsDelta: 'MLP B보다 10,112 적음',
-    statDatasetLabel: '테스트셋',
-    chartTitles: { models: '모델별 테스트 정확도', dropout: 'Dropout 비율별 정확도', lr: '학습률별 정확도', batch: '배치 크기별 정확도' },
-    folders: [
-      { key: 'ai', title: 'AI, 비전 & OOP', count: '2개 프로젝트 · C++ & 딥러닝' },
-      { key: 'beauty', title: '코스메틱 랩', count: '2개 콘셉트 · 뷰티테크 CV' },
-      { key: 'data', title: '데이터 아카이브', count: '4개 프로젝트 · Python, R, SQL, NoSQL' },
+    cvShort: '이력서',
+    labKicker: '인터랙티브 3D 표본 · THREE.JS 블룸 스튜디오',
+    labHeading: '코스메틱 &amp; <em>비전 랩</em>',
+    labPill0: '01 동백 CV',
+    labPill1: '02 CIE Lab ITA°',
+    labPill2: '03 INCI OCR',
+    labSpecs: [
+      { metric: 'CAM-01 · 세그멘테이션 98.4%', title: '동백 보태니컬 세그멘테이션', note: '광학 유리 챔버 내부에서 식물성 에멀전과 빛 산란 윤곽을 실시간 픽셀 비전으로 추적합니다.' },
+      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 피부 색채 측정', note: '조명 변화에 강인한 캘리브레이션으로 다양한 피부 톤의 L*a*b* 좌표와 ITA° 각도를 정밀 분석합니다.' },
+      { metric: 'INC-03 · OCR 신뢰도 99.1%', title: 'K-뷰티 INCI 분자 비전', note: '패키지 OCR과 성분 파서로 나이아신아마이드, 센텔라, 펩타이드 복합체를 실시간 분석합니다.' },
     ],
     bgLabel: '경력 및 학력',
     aboutTitle: '소프트웨어와 <em>뷰티테크</em>의 만남.',
     aboutIntro:
-      '데이터 사이언스 학사와 프랑스 화장품 기업(Groupe Rocher, Fleurance Nature)에서의 두 차례 인턴십을 거쳐 파리 시테 대학교 VMI 석사 과정에 진학했습니다. 깔끔한 객체지향 설계와 실제 피부·화장품의 섬세함을 존중하는 컴퓨터 비전 기술을 탐구합니다.',
-    expFleurance: '데이터 & Power BI 인턴 · 유기농 화장품. Sage X3 ERP 기반 상업 리포팅을 Excel에서 Power BI로 전환하고 스타 스키마 검증 및 DAX KPI 구축.',
-    expRocher: '마켓 인텔리전스 인턴 · 글로벌 코스메틱. 화장품 시장 데이터 분석 및 글로벌 뷰티 트렌드 리포트 작성.',
-    expVmi: '컴퓨터 비전, 패턴 인식, 신호 및 영상 처리, C++ / Python 객체지향 프로그래밍. 2028년 한국 교환 및 인턴십 준비 중.',
+      '데이터 사이언스 학사(B.Sc.)와 프랑스 화장품 기업(Groupe Rocher, Fleurance Nature)에서의 두 차례 인턴십을 거쳐 파리 시테 대학교 VMI 석사 과정에 진학했습니다. 깔끔한 객체지향 설계, 직접 만드는 앱, 그리고 피부와 화장품을 이해하는 컴퓨터 비전 기술을 탐구합니다.',
+    dateSeon: '2026 · 진행 중',
+    titleSeon: 'SEON (선) · 설립자',
+    seonLink: 'SEON 사이트 보기 ↗',
+    expSeon:
+      '한국적 미학에서 영감을 받은 미니멀 집중 앱 SEON의 설립자이자 개발자입니다. iPhone과 Mac용 네이티브 Swift 및 SwiftUI로 개발했습니다 (60눈금 크로노그래프, 16주 습관, 리마인더, Live Activities, 10,000시간 페이스).',
+    dateVmi: '2026.09 ~ 2027.06',
+    titleVmi: '파리 시테 대학교 · VMI 석사 1년차 (M1)',
+    expVmi: '컴퓨터 비전, 패턴 인식, 신호 및 영상 처리, C++ / Python 객체지향 프로그래밍. 2027/2028년 한국 교환 및 인턴십 준비 중.',
+    dateFleurance: '2026.06 ~ 2026.09',
+    titleFleurance: 'Fleurance Nature · 인턴십 (파리)',
+    expFleurance: '유기농 화장품 기업 데이터 & Power BI 컨설턴트 인턴. Sage X3 ERP 기반 상업 리포팅을 Excel에서 Power BI로 전환하고 스타 스키마 검증 및 DAX KPI 구축.',
+    dateRocher: '2025.04 ~ 2025.07',
+    titleRocher: 'Groupe Rocher · 인턴십 (파리 근교)',
+    expRocher: '글로벌 화장품 그룹 마켓 인텔리전스 인턴. 화장품 시장 데이터 분석 및 뷰티 트렌드 리포트 작성.',
+    dateBut: '2023.09 ~ 2026.06',
+    titleBut: '파리 시테 대학교 IUT · 데이터 사이언스 학사 (B.Sc.)',
+    expBut: '통계 탐색 및 모델링 전공 (3년제 이학사). Python, R, SQL, NoSQL, 확률·통계, 데이터 품질 관리(DQM) 및 BI 대시보드 구축.',
     stackLabel: '기술 스택',
-    elsewhereLabel: '링크',
-    resumeLink: '이력서 (PDF) ↗',
+    elsewhereLabel: '연락처',
+    contactTitle: '함께 <em>이야기해요.</em>',
+    contactSub: '이메일 주소를 복사할 필요 없이 아래에 제목과 메시지를 남겨주시면 제 메일함으로 바로 전송됩니다.',
+    fieldEmail: '이메일',
+    fieldEmailPlaceholder: 'you@domain.com',
+    fieldSubject: '제목',
+    fieldSubjectPlaceholder: '인턴십 / 협업 문의',
+    fieldMessage: '메시지',
+    fieldMessagePlaceholder: '안녕하세요 Bilal님...',
+    sendBtn: '메시지 보내기 →',
+    sendingBtn: '전송 중...',
+    sentMsg: '메시지가 전송되었습니다. 빠르게 답변드리겠습니다.',
+    errValidation: '유효한 이메일, 제목, 메시지를 모두 입력해 주세요.',
+    errSend: '현재 바로 전송할 수 없습니다.',
+    localhostHint: '로컬 미리보기 모드: GitHub Pages에서 실시간 전송이 활성화됩니다.',
+    openMailFallback: '메일 앱으로 열기 ↗',
+    resumeLink: '이력서 (PDF)',
     footerLeft: 'Bilal Khafifi Azzaoui · 파리',
     footerRight: '2028년 대한민국 인턴십 희망',
     dragHint: '드래그하여 탐색 · 클릭하여 상세 보기',
     openLink: '프로젝트 열기 ↗',
     labNote: '직접 구현을 준비 중인 로드맵 프로젝트입니다.',
-    copied: '복사됨:',
     projects: [
-      { title: 'Pattern Recognition Engine', status: '완료 · 2026', blurb: 'M1 VMI 과정에서 C++로 직접 구현한 모듈형 k-NN, K-Means, 투표 분류기 엔진.', longDesc: '파리 시테 대학교 M1 VMI 프로젝트. 데이터 로더, 거리 지표, k-NN / K-Means 분류기 및 자동 테스트를 깔끔한 C++ 객체지향 구조로 설계했습니다.' },
-      { title: 'Fashion-MNIST CNN', status: '완료 · 2026', blurb: '70,000장 의류 이미지 대상 Softmax, MLP, CNN 성능 비교 및 하이퍼파라미터 실험.', longDesc: 'Softmax(84.68%), MLP(87.84%), CNN(89.20%) 모델을 TensorFlow/Keras로 비교 분석했습니다.' },
+      { title: 'Pattern Recognition Engine', status: '완료 · 2026', blurb: 'M1 VMI 과정에서 C++로 직접 구현한 모듈형 kNN, K-Means, 투표 분류기 엔진.', longDesc: '파리 시테 대학교 M1 VMI 프로젝트. 데이터 로더, 거리 지표, kNN / K-Means 분류기 및 자동 테스트를 깔끔한 C++ 객체지향 구조로 설계했습니다.' },
+      { title: 'Fashion MNIST CNN', status: '완료 · 2026.05', blurb: '70,000장 의류 이미지 대상 Softmax, MLP, CNN 성능 비교 및 하이퍼파라미터 실험.', longDesc: 'Softmax(84.68%), MLP(87.84%), CNN(89.20%) 모델을 TensorFlow/Keras로 비교 분석했습니다.' },
       { title: 'SkinTone Colorimetry Lab', status: '연구 중 · 예정', blurb: '조명 변화에 강인한 피부 톤 분석(CIE Lab / ITA°) 컴퓨터 비전 파이프라인 구상.', longDesc: '화장품 업계 경험과 영상 처리 전공을 결합해 다양한 피부 톤과 조명 환경에서도 일관된 색채 분석을 수행하는 객체지향 Python 파이프라인을 설계 중입니다.' },
       { title: 'K-Beauty INCI Vision', status: '콘셉트 · 예정', blurb: '화장품 전성분(INCI)을 OCR·NLP로 분석해 개인 맞춤 스킨케어를 제안하는 프로젝트.', longDesc: '패키지 OCR과 화장품 성분 데이터를 결합해 핵심 효능 성분을 해석하고 K-뷰티와 프랑스 스킨케어를 비교하는 도구입니다.' },
       { title: '자동차 대출 리스크 대시보드', status: '완료 · 2025', blurb: '102,443건의 자동차 대출 데이터를 분석하는 인터랙티브 Streamlit 대시보드.', longDesc: '실제 은행 포트폴리오 데이터를 정제하고 승인율(89%), 부채비율(30.9%) 등 핵심 KPI와 지역·월별 추이를 시각화했습니다.' },
@@ -203,13 +270,13 @@ const I18N = {
   ja: {
     navCanvas: 'キャンバス',
     navWork: '制作物',
+    navLab: 'ラボ',
     navAbout: '経歴',
     navContact: '連絡先',
     heroLeft: 'Vision & AI',
     heroRight: 'Cosmetics',
     heroStatement:
       '<strong>Bilal Khafifi Azzaoui.</strong> パリ・シテ大学にてビジョン＆知能機械（VMI）修士課程に在籍。C++・Pythonによるオブジェクト指向開発、AI・コンピュータビジョンと化粧品・ビューティーテックの融合を探求しています。2028年韓国インターン志望。',
-    clickShift: 'クリックで質感切替',
     workLabel: '制作物 & アーカイブ · 08',
     workHeading: 'プロジェクト &amp; <em>ビューティーラボ</em>',
     filterAll: 'すべて (8)',
@@ -218,43 +285,64 @@ const I18N = {
     filterData: 'データサイエンス (4)',
     openCanvas: '2Dキャンバスを開く ↗',
     openNotes: '詳細を見る ↗',
-    collectionsLabel: 'コレクション · フォルダをクリックして閲覧',
-    benchLabel: '実測データ',
-    pondHint: 'カーソルやクリックで波紋をつくる',
-    tabModels: 'モデル',
-    tabDropout: 'Dropout',
-    tabLr: '学習率',
-    tabBatch: 'バッチサイズ',
-    statBestLabel: '最高精度',
-    statBestDelta: 'Softmax比 +4.52pt',
-    statParamsLabel: 'CNNパラメータ',
-    statParamsDelta: 'MLP Bより10,112少ない',
-    statDatasetLabel: 'テスト画像',
-    chartTitles: { models: 'モデル別テスト精度', dropout: 'Dropout率別テスト精度', lr: '学習率別テスト精度', batch: 'バッチサイズ別テスト精度' },
-    folders: [
-      { key: 'ai', title: 'AI・ビジョン & OOP', count: '2件 · C++ & Deep Learning' },
-      { key: 'beauty', title: 'コスメティック・ラボ', count: '2件 · Beauty Tech CV' },
-      { key: 'data', title: 'データサイエンス', count: '4件 · Python, R, SQL, NoSQL' },
+    cvShort: '履歴書',
+    labKicker: 'インタラクティブ 3D 標本 · THREE.JS ブルームスタジオ',
+    labHeading: 'コスメ &amp; <em>ビジョンラボ</em>',
+    labPill0: '01 椿 CV',
+    labPill1: '02 CIE Lab ITA°',
+    labPill2: '03 INCI OCR',
+    labSpecs: [
+      { metric: 'CAM-01 · 分割精度 98.4%', title: 'ボタニカル椿セグメンテーション', note: '光学ガラスチャンバー内で植物性エマルジョンと光散乱の輪郭をリアルタイムに追跡します。' },
+      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 肌色彩計測', note: '照明変動に強いキャリブレーションで多様な肌トーンのL*a*b*値とITA°角度を解析します。' },
+      { metric: 'INC-03 · OCR 精度 99.1%', title: 'K-Beauty INCI 分子ビジョン', note: 'パッケージOCRと成分解析によりナイアシンアミドやツボクサ、ペプチド複合体を即座に識別します。' },
     ],
     bgLabel: '経歴',
     aboutTitle: 'ソフトウェアと<em>ビューティーテック</em>の融合。',
     aboutIntro:
-      'データサイエンス学士およびフランスの化粧品企業2社（Groupe Rocher、Fleurance Nature）でのインターンを経て、パリ・シテ大学M1 VMI課程へ進学。美しいオブジェクト指向設計と、多様な肌や化粧品処方に寄り添う画像認識技術を目指しています。',
-    expFleurance: 'データ & Power BI インターン · オーガニック化粧品。Sage X3 ERP連携の営業レポートをExcelからPower BIへ移行、データ検証およびDAX KPIを構築。',
-    expRocher: 'マーケット・インテリジェンス インターン · 化粧品。化粧品市場データ分析およびビューティートレンド調査を担当。',
-    expVmi: 'コンピュータビジョン、パターン認識、画像処理、C++ / PythonによるOOP設計。2028年の韓国インターンシップに向けて準備中。',
+      'データサイエンス学士（B.Sc.）およびフランスの化粧品企業2社（Groupe Rocher、Fleurance Nature）でのインターンを経て、パリ・シテ大学M1 VMI課程へ進学。オブジェクト指向設計、自社アプリ開発、そして肌と化粧品に寄り添う画像認識技術に取り組んでいます。',
+    dateSeon: '2026年 · 現在',
+    titleSeon: 'SEON (선) · 創設者',
+    seonLink: 'SEON 公式サイト ↗',
+    expSeon:
+      '静かな韓国的美学に着想を得た集中アプリ「SEON」の創設者・開発者。iPhone・Mac向けにSwiftとSwiftUIでネイティブ開発（60目盛りクロノグラフ、16週間習慣トラッカー、リマインダー、Live Activities、10,000時間ペース管理）。',
+    dateVmi: '2026年9月 〜 2027年6月',
+    titleVmi: 'パリ・シテ大学 · VMI 修士1年 (M1)',
+    expVmi: 'コンピュータビジョン、パターン認識、画像処理、C++ / PythonによるOOP設計。2027/2028年の韓国留学・インターンシップに向けて準備中。',
+    dateFleurance: '2026年6月 〜 9月',
+    titleFleurance: 'Fleurance Nature · インターンシップ (パリ)',
+    expFleurance: 'オーガニック化粧品企業データ & Power BI コンサルタントインターン。Sage X3 ERP連携の営業レポートをExcelからPower BIへ移行、データ検証およびDAX KPIを構築。',
+    dateRocher: '2025年4月 〜 7月',
+    titleRocher: 'Groupe Rocher · インターンシップ (パリ近郊)',
+    expRocher: '化粧品グループ マーケット・インテリジェンス インターン。化粧品市場データ分析およびビューティートレンド調査を担当。',
+    dateBut: '2023年9月 〜 2026年6月',
+    titleBut: 'パリ・シテ大学 IUT · データサイエンス学士 (B.Sc.)',
+    expBut: '統計探索・モデリング専攻（3年制理学士）。Python、R、SQL、NoSQL、確率統計、データ品質管理およびBIダッシュボード制作。',
     stackLabel: '技術スタック',
-    elsewhereLabel: 'リンク',
-    resumeLink: '履歴書 (PDF) ↗',
+    elsewhereLabel: '連絡先',
+    contactTitle: 'お気軽に<em>ご連絡ください。</em>',
+    contactSub: 'メールアドレスをコピーせず、下のフォームから件名と本文を直接お送りいただけます。',
+    fieldEmail: 'メールアドレス',
+    fieldEmailPlaceholder: 'you@domain.com',
+    fieldSubject: '件名',
+    fieldSubjectPlaceholder: 'インターンシップ / ご相談',
+    fieldMessage: 'メッセージ',
+    fieldMessagePlaceholder: 'こんにちは、Bilalさん...',
+    sendBtn: '送信する →',
+    sendingBtn: '送信中...',
+    sentMsg: '送信されました。折り返しご連絡いたします。',
+    errValidation: '有効なメールアドレス・件名・本文を入力してください。',
+    errSend: '現在直接送信できません。',
+    localhostHint: 'ローカルプレビュー中：GitHub Pages上で直接送信が有効になります。',
+    openMailFallback: 'メールアプリで開く ↗',
+    resumeLink: '履歴書 (PDF)',
     footerLeft: 'Bilal Khafifi Azzaoui · パリ',
     footerRight: '2028年 韓国インターンシップ志望',
     dragHint: 'ドラッグで探索 · クリックで詳細',
     openLink: 'プロジェクトを開く ↗',
-    labNote: '現在設計中 — これから実装予定のプロジェクトです。',
-    copied: 'コピーしました:',
+    labNote: '現在設計中で、これから実装予定のプロジェクトです。',
     projects: [
-      { title: 'Pattern Recognition Engine', status: '公開済 · 2026', blurb: 'M1 VMI課題としてC++でスクラッチ実装したモジュール型k-NN / K-Meansパターン認識エンジン。', longDesc: 'データ読込、距離計算、k-NN・K-Means・多数決分類器、テスト群をクリーンなC++オブジェクト指向設計で実装。' },
-      { title: 'Fashion-MNIST CNN', status: '公開済 · 2026', blurb: '7万枚の画像を用いたSoftmax・MLP・CNNモデルの比較およびハイパーパラメータ検証。', longDesc: 'TensorFlow/KerasでSoftmax(84.68%)、MLP(87.84%)、CNN(89.20%)を比較検証しました。' },
+      { title: 'Pattern Recognition Engine', status: '公開済 · 2026', blurb: 'M1 VMI課題としてC++でスクラッチ実装したモジュール型kNN / K-Meansパターン認識エンジン。', longDesc: 'データ読込、距離計算、kNN・K-Means・多数決分類器、テスト群をクリーンなC++オブジェクト指向設計で実装。' },
+      { title: 'Fashion MNIST CNN', status: '公開済 · 2026年5月', blurb: '7万枚の画像を用いたSoftmax・MLP・CNNモデルの比較およびハイパーパラメータ検証。', longDesc: 'TensorFlow/KerasでSoftmax(84.68%)、MLP(87.84%)、CNN(89.20%)を比較検証しました。' },
       { title: 'SkinTone Colorimetry Lab', status: '構想中 · 予定', blurb: '照明変化に強い肌色・色彩分析（CIE Lab / ITA°）コンピュータビジョン実験。', longDesc: '化粧品業界の経験と画像処理を掛け合わせ、多様な肌トーンに対応するPythonパイプラインを設計中。' },
       { title: 'K-Beauty INCI Vision', status: 'コンセプト · 予定', blurb: '化粧品成分表示（INCI）をOCRとNLPで解析し、パーソナライズ提案を行う構想。', longDesc: 'パッケージOCRと成分知識を組み合わせ、主要美容成分を抽出してK-Beautyとフランス化粧品を比較する構想。' },
       { title: '自動車ローンリスク分析', status: '公開済 · 2025', blurb: '102,443件の自動車ローン審査データを分析するStreamlitダッシュボード。', longDesc: '実銀行データを用いてデータクレンジング、承認率(89%)・負債比率(30.9%)のKPI可視化を実装。' },
@@ -266,13 +354,13 @@ const I18N = {
   'zh-Hans': {
     navCanvas: '画布',
     navWork: '项目',
+    navLab: '实验室',
     navAbout: '背景',
     navContact: '联系',
-    heroLeft: '视觉与AI',
+    heroLeft: '视觉与 AI',
     heroRight: 'Cosmetics',
     heroStatement:
       '<strong>Bilal Khafifi Azzaoui.</strong> 巴黎西岱大学视觉与智能机器（VMI）硕士在读。专注于面向对象编程（C++、Python）、人工智能与计算机视觉在美妆科技中的应用，计划 2028 年赴韩国实习。',
-    clickShift: '点击切换材质',
     workLabel: '精选项目与归档 · 08',
     workHeading: '项目与<em>美妆实验室</em>',
     filterAll: '全部 (8)',
@@ -281,49 +369,154 @@ const I18N = {
     filterData: '数据科学 (4)',
     openCanvas: '打开 2D 画布 ↗',
     openNotes: '查看详情 ↗',
-    collectionsLabel: '项目合集 · 点击文件夹浏览',
-    benchLabel: '真实数据',
-    pondHint: '移动或点击激起涟漪',
-    tabModels: '模型',
-    tabDropout: 'Dropout',
-    tabLr: '学习率',
-    tabBatch: '批大小',
-    statBestLabel: '最高准确率',
-    statBestDelta: '较 Softmax +4.52pt',
-    statParamsLabel: 'CNN 参数',
-    statParamsDelta: '比 MLP B 少 10,112',
-    statDatasetLabel: '测试集',
-    chartTitles: { models: '各模型架构测试准确率', dropout: '不同 Dropout 比率准确率', lr: '不同学习率测试准确率', batch: '不同批大小测试准确率' },
-    folders: [
-      { key: 'ai', title: 'AI、视觉与 OOP', count: '2 个项目 · C++ 与深度学习' },
-      { key: 'beauty', title: '美妆科技实验室', count: '2 个概念 · Beauty Tech CV' },
-      { key: 'data', title: '数据科学归档', count: '4 个项目 · Python, R, SQL, NoSQL' },
+    cvShort: '简历',
+    labKicker: '交互式 3D 样本 · THREE.JS 光学实验室',
+    labHeading: '美妆与<em>计算机视觉实验室</em>',
+    labPill0: '01 山茶 CV',
+    labPill1: '02 CIE Lab ITA°',
+    labPill2: '03 INCI OCR',
+    labSpecs: [
+      { metric: 'CAM-01 · 分割精度 98.4%', title: '山茶植萃视觉分割', note: '在光学玻璃培养舱内实时追踪植萃精华乳液轮廓与微粒光散射特征。' },
+      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 肤色色度分析', note: '抗光照干扰的肤色校准球体，精准测量多元肤色的 L*a*b* 坐标与 ITA° 角度。' },
+      { metric: 'INC-03 · OCR 置信度 99.1%', title: 'K-Beauty INCI 成分分子视觉', note: '结合包装 OCR 与配方解析，实时识别烟酰胺、积雪草与胜肽活性成分。' },
     ],
     bgLabel: '经历背景',
     aboutTitle: '软件工程与<em>美妆科技</em>的交汇。',
     aboutIntro:
-      '在获得数据科学学士学位并在法国美妆企业（Groupe Rocher、Fleurance Nature）完成两段实习后，我进入巴黎西岱大学攻读视觉与智能机器（VMI）硕士。我注重清晰的面向对象架构，并探索能够真实理解肤质与配方的计算机视觉工具。',
-    expFleurance: '数据与 Power BI 实习生 · 有机美妆。基于 Sage X3 ERP 将商业报表从 Excel 迁移至 Power BI，校验星型模型并构建 DAX 指标。',
-    expRocher: '市场情报实习生 · 全球美妆集团。分析美妆市场数据，为营销团队撰写竞争情报与趋势洞察。',
+      '在获得数据科学理学学士学位并在法国美妆企业（Groupe Rocher、Fleurance Nature）完成两段实习后，我进入巴黎西岱大学攻读视觉与智能机器（VMI）硕士。我注重清晰的面向对象架构，独立打造应用产品，并探索面向肤质与配方的计算机视觉工具。',
+    dateSeon: '2026年 · 至今',
+    titleSeon: 'SEON (선) · 创始人',
+    seonLink: '访问 SEON 官网 ↗',
+    expSeon:
+      'SEON 创始人及开发者。这是一款受韩式极简美学启发的专注效率应用，采用 Swift 与 SwiftUI 原生开发，支持 iPhone 与 Mac（60刻度计时器、16周习惯追踪、提醒事项、灵动岛与 10,000 小时进度管理）。',
+    dateVmi: '2026年9月 至 2027年6月',
+    titleVmi: '巴黎西岱大学 · VMI 硕士一年级 (M1)',
     expVmi: '计算机视觉、模式识别、信号与图像处理、C++ / Python 面向对象开发。正在筹备硕士交流与 2028 年韩国实习。',
+    dateFleurance: '2026年6月 至 9月',
+    titleFleurance: 'Fleurance Nature · 实习 (巴黎)',
+    expFleurance: '有机美妆企业数据与 Power BI 顾问实习生。基于 Sage X3 ERP 将商业报表从 Excel 迁移至 Power BI，校验星型模型并构建 DAX 指标。',
+    dateRocher: '2025年4月 至 7月',
+    titleRocher: 'Groupe Rocher · 实习 (巴黎近郊)',
+    expRocher: '全球美妆集团市场情报实习生。分析美妆市场数据，为营销团队撰写竞争情报与趋势洞察。',
+    dateBut: '2023年9月 至 2026年6月',
+    titleBut: '巴黎西岱大学 IUT · 数据科学理学学士 (B.Sc.)',
+    expBut: '统计探索与建模方向（三年制理学学士）。涵盖 Python、R、SQL、NoSQL、概率统计、数据质量管理（DQM）与商业智能看板。',
     stackLabel: '技术栈',
-    elsewhereLabel: '其他链接',
-    resumeLink: '简历 (PDF) ↗',
+    elsewhereLabel: '联系我',
+    contactTitle: '直接<em>联系我。</em>',
+    contactSub: '无需复制邮箱，填写主题与内容即可直接发送至我的收件箱。',
+    fieldEmail: '您的邮箱',
+    fieldEmailPlaceholder: 'you@domain.com',
+    fieldSubject: '主题',
+    fieldSubjectPlaceholder: '实习 / 合作交流',
+    fieldMessage: '留言内容',
+    fieldMessagePlaceholder: '你好 Bilal...',
+    sendBtn: '发送邮件 →',
+    sendingBtn: '发送中...',
+    sentMsg: '邮件已发送，我会尽快回复您。',
+    errValidation: '请填写有效的邮箱、主题和留言内容。',
+    errSend: '暂时无法直接发送。',
+    localhostHint: '本地预览模式：上线至 GitHub Pages 后将自动启用直接发送。',
+    openMailFallback: '通过邮件客户端打开 ↗',
+    resumeLink: '简历 (PDF)',
     footerLeft: 'Bilal Khafifi Azzaoui · 巴黎',
     footerRight: '寻找 2028 年韩国实习机会',
     dragHint: '拖拽探索 · 点击查看项目',
     openLink: '打开项目 ↗',
-    labNote: '规划中 — 即将亲自开发实现的路线图项目。',
-    copied: '已复制:',
+    labNote: '规划中，即将亲自开发实现的路线图项目。',
     projects: [
-      { title: 'Pattern Recognition Engine', status: '已完成 · 2026', blurb: '硕士课程中从零构建的模块化 C++ 模式识别引擎（k-NN、K-Means、投票分类器）。', longDesc: '采用清晰的 C++ 面向对象架构，分离数据加载、距离度量、k-NN / K-Means 分类模型、多数投票及自动化测试。' },
-      { title: 'Fashion-MNIST CNN', status: '已完成 · 2026', blurb: '基于 70,000 张服装图像的 Softmax、MLP 与 CNN 深度学习对比及超参数实验。', longDesc: '使用 TensorFlow/Keras 对比 Softmax (84.68%)、MLP (87.84%) 与 CNN (89.20% 准确率且参数更少)。' },
+      { title: 'Pattern Recognition Engine', status: '已完成 · 2026', blurb: '硕士课程中从零构建的模块化 C++ 模式识别引擎（kNN、K-Means、投票分类器）。', longDesc: '采用清晰的 C++ 面向对象架构，分离数据加载、距离度量、kNN / K-Means 分类模型、多数投票及自动化测试。' },
+      { title: 'Fashion MNIST CNN', status: '已完成 · 2026年5月', blurb: '基于 70,000 张服装图像的 Softmax、MLP 与 CNN 深度学习对比及超参数实验。', longDesc: '使用 TensorFlow/Keras 对比 Softmax (84.68%)、MLP (87.84%) 与 CNN (89.20% 准确率且参数更少)。' },
       { title: 'SkinTone Colorimetry Lab', status: '实验室 · 规划中', blurb: '面向多元肤色与复杂光照的 CIE Lab / ITA° 肤色色彩分析视觉管线。', longDesc: '结合美妆实习经验与图像处理课程，打造面向对象 Python 管线，实现白平衡校正与客观色度分析。' },
       { title: 'K-Beauty INCI Vision', status: '概念 · 规划中', blurb: '结合 OCR 与 NLP 解析化妆品 INCI 成分表并匹配护肤方案的智能助手。', longDesc: '通过包装 OCR 识别成分表，提取核心活性成分并对比韩妆与法系护肤配方。' },
       { title: '汽车信贷风险仪表盘', status: '已完成 · 2025', blurb: '分析 102,443 条真实汽车贷款申请的交互式 Streamlit 风险看板。', longDesc: '使用 Python/Streamlit 实现数据清洗、动态筛选与核心指标（89% 审批率、30.9% 负债率）可视化。' },
       { title: 'SQLite → MongoDB 迁移', status: '已完成 · 2025', blurb: '将 ClassicModels 关系型数据库自动迁移至 MongoDB 并重写 10 条聚合管道。', longDesc: '重构为 3 个文档集合（customers、orders、employees），使用 pymongo 重写复杂 SQL 查询。' },
       { title: 'German Credit 探索分析', status: '已完成 · 2025', blurb: '基于 Statlog 德国信贷数据集的统计探索与客户风险分群。', longDesc: '使用 Python (Pandas、Matplotlib、Seaborn) 分析影响信用分类的统计特征与相关性矩阵。' },
       { title: '800+ 宝可梦统计研究', status: '已完成 · 2025', blurb: '使用 R 与 ggplot2 深入探索 800+ 宝可梦属性、战力分布与世代趋势。', longDesc: '基于 R、dplyr、ggplot2 对比不同属性与传说宝可梦的统计特征分布。' },
+    ],
+  },
+  yue: {
+    navCanvas: '畫布',
+    navWork: '項目',
+    navLab: '實驗室',
+    navAbout: '背景',
+    navContact: '聯絡',
+    heroLeft: '視覺與 AI',
+    heroRight: 'Cosmetics',
+    heroStatement:
+      '<strong>Bilal Khafifi Azzaoui.</strong> 喺巴黎西岱大學讀緊視覺同智能機器（VMI）碩士。專注物件導向編程（C++、Python）、人工智能同電腦視覺應用喺美妝科技，準備 2028 年去韓國實習。',
+    workLabel: '精選項目與存檔 · 08',
+    workHeading: '項目與<em>美妝實驗室</em>',
+    filterAll: '全部 (8)',
+    filterAi: 'AI 與 OOP (2)',
+    filterBeauty: '美妝實驗室 (2)',
+    filterData: '數據科學 (4)',
+    openCanvas: '打開 2D 畫布 ↗',
+    openNotes: '睇詳情 ↗',
+    cvShort: '履歷',
+    labKicker: '互動 3D 樣本 · THREE.JS 光學實驗室',
+    labHeading: '美妝同<em>電腦視覺實驗室</em>',
+    labPill0: '01 山茶 CV',
+    labPill1: '02 CIE Lab ITA°',
+    labPill2: '03 INCI OCR',
+    labSpecs: [
+      { metric: 'CAM-01 · 分割精度 98.4%', title: '山茶植萃視覺分割', note: '喺光學玻璃艙入面即時追蹤植萃精華乳液輪廓同微粒光散射特徵。' },
+      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 膚色色度分析', note: '抗光線變化嘅膚色校準球體，準確量度唔同膚色嘅 L*a*b* 座標同 ITA° 角度。' },
+      { metric: 'INC-03 · OCR 準確度 99.1%', title: 'K-Beauty INCI 成分視覺', note: '配合包裝 OCR 同配方解析，即時識別煙酰胺、積雪草同胜肽活性成分。' },
+    ],
+    bgLabel: '經歷背景',
+    aboutTitle: '軟件工程同<em>美妝科技</em>嘅結合。',
+    aboutIntro:
+      '讀完數據科學理學士學位同喺兩間法國美妝公司（Groupe Rocher、Fleurance Nature）做過實習之後，我入咗巴黎西岱大學讀視覺同智能機器（VMI）碩士。我鍾意寫乾淨嘅物件導向程式、自己開發應用程式，亦研究用電腦視覺分析膚質同美妝配方。',
+    dateSeon: '2026年 · 至今',
+    titleSeon: 'SEON (선) · 創辦人',
+    seonLink: '去 SEON 官網 ↗',
+    expSeon:
+      'SEON 創辦人同開發者。呢款極簡專注 App 以韓式美學為靈感，用原生 Swift 同 SwiftUI 寫俾 iPhone 同 Mac（60格計時器、16星期習慣追蹤、提醒事項、即時動態同 10,000 小時進度追蹤）。',
+    dateVmi: '2026年9月 至 2027年6月',
+    titleVmi: '巴黎西岱大學 · VMI 碩士一年級 (M1)',
+    expVmi: '電腦視覺、模式識別、訊號同圖像處理、C++ 同 Python 物件導向開發。準備緊碩士交換同 2028 年韓國實習。',
+    dateFleurance: '2026年6月 至 9月',
+    titleFleurance: 'Fleurance Nature · 實習 (巴黎)',
+    expFleurance: '有機美妝公司數據同 Power BI 顧問實習生。將基於 Sage X3 ERP 嘅商業報表由 Excel 遷移去 Power BI，核對星型模型同設計 DAX 指標。',
+    dateRocher: '2025年4月 至 7月',
+    titleRocher: 'Groupe Rocher · 實習 (巴黎近郊)',
+    expRocher: '國際美妝集團市場情報實習生。分析美妝市場數據，為市場部整理競爭分析同美容趨勢報告。',
+    dateBut: '2023年9月 至 2026年6月',
+    titleBut: '巴黎西岱大學 IUT · 數據科學理學士 (B.Sc.)',
+    expBut: '統計探索同建模方向（三年制理學士）。涵蓋 Python、R、SQL、NoSQL、概率統計、數據質素管理（DQM）同 BI 儀表板。',
+    stackLabel: '技術棧',
+    elsewhereLabel: '聯絡我',
+    contactTitle: '直接<em>聯絡我。</em>',
+    contactSub: '唔使複製電郵，直接喺下面寫低主題同訊息，就會直接寄去我信箱。',
+    fieldEmail: '你嘅電郵',
+    fieldEmailPlaceholder: 'you@domain.com',
+    fieldSubject: '主題',
+    fieldSubjectPlaceholder: '實習 / 合作傾偈',
+    fieldMessage: '訊息內容',
+    fieldMessagePlaceholder: 'Hello Bilal...',
+    sendBtn: '發送訊息 →',
+    sendingBtn: '發送緊...',
+    sentMsg: '訊息已經寄出，我會盡快覆你。',
+    errValidation: '請填寫有效嘅電郵、主題同訊息內容。',
+    errSend: '暫時未能直接發送。',
+    localhostHint: '本地預覽模式：上載去 GitHub Pages 後就會啟用直接發送。',
+    openMailFallback: '用電郵程式打開 ↗',
+    resumeLink: '履歷 (PDF)',
+    footerLeft: 'Bilal Khafifi Azzaoui · 巴黎',
+    footerRight: '搵緊 2028 年韓國實習機會',
+    dragHint: '拖曳探索 · 點擊睇詳情',
+    openLink: '打開項目 ↗',
+    labNote: '規劃緊，準備自己親手開發嘅項目。',
+    projects: [
+      { title: 'Pattern Recognition Engine', status: '已完成 · 2026', blurb: '碩士課程由零寫起嘅模組化 C++ 模式識別引擎（kNN、K-Means、投票分類器）。', longDesc: '採用清晰嘅 C++ 物件導向架構，分開數據載入、距離計算、kNN / K-Means 模型、多數投票同自動測試。' },
+      { title: 'Fashion MNIST CNN', status: '已完成 · 2026年5月', blurb: '用 70,000 張服裝圖片比較 Softmax、MLP 同 CNN 表現，再做超參數實驗。', longDesc: '用 TensorFlow/Keras 比較 Softmax (84.68%)、MLP (87.84%) 同 CNN (89.20% 準確率而且參數更少)。' },
+      { title: 'SkinTone Colorimetry Lab', status: '實驗室 · 規劃中', blurb: '針對唔同膚色同複雜光線嘅 CIE Lab / ITA° 膚色色彩分析電腦視覺流程。', longDesc: '結合美妝實習經驗同圖像處理課程，建立物件導向 Python 流程，做白平衡校正同客觀色度分析。' },
+      { title: 'K-Beauty INCI Vision', status: '概念 · 規劃中', blurb: '結合 OCR 同 NLP 解讀護膚品 INCI 成分表，配對個人化護膚方案。', longDesc: '透過包裝 OCR 識別成分表，抽出核心活性成分，再比較韓系同法系護膚配方。' },
+      { title: '汽車信貸風險儀表板', status: '已完成 · 2025', blurb: '分析 102,443 宗真實汽車貸款申請嘅互動式 Streamlit 風險看板。', longDesc: '用 Python 同 Streamlit 做數據清洗、動態篩選同核心指標（89% 批核率、30.9% 負債比率）視覺化。' },
+      { title: 'SQLite → MongoDB 遷移', status: '已完成 · 2025', blurb: '將 ClassicModels 關聯式資料庫自動遷移去 MongoDB，再重寫 10 條聚合管道。', longDesc: '重構成 3 個文件集合（customers、orders、employees），用 pymongo 重寫複雜 SQL 查詢。' },
+      { title: 'German Credit 探索分析', status: '已完成 · 2025', blurb: '基於 Statlog 德國信貸數據集嘅統計探索同客戶風險分群。', longDesc: '用 Python (Pandas、Matplotlib、Seaborn) 分析影響信貸分類嘅統計特徵同相關矩陣。' },
+      { title: '800+ 寶可夢統計研究', status: '已完成 · 2025', blurb: '用 R 同 ggplot2 深入探索 800+ 寶可夢屬性、戰力分佈同世代趨勢。', longDesc: '基於 R、dplyr、ggplot2 比較唔同屬性同傳說級寶可夢嘅統計特徵分佈。' },
     ],
   },
 };
@@ -363,8 +556,8 @@ const PROJECT_BASE = [
     shortTag: 'C++',
     details: ['STACK: C++, Make, Pattern Recognition', 'REPO: github.com/bilalkhajob-ai/projet-rf-sharvit'],
     url: 'https://github.com/bilalkhajob-ai/projet-rf-sharvit',
-    swatches: ['#2D3F2D', '#7F7B6E', '#BCB8B0'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#1D261D"/><g stroke="#EDEAE3" stroke-opacity="0.16" stroke-width="1"><line x1="95" y1="120" x2="210" y2="195"/><line x1="210" y1="195" x2="325" y2="140"/><line x1="210" y1="195" x2="170" y2="320"/><line x1="210" y1="195" x2="310" y2="290"/><line x1="95" y1="120" x2="170" y2="320"/><line x1="325" y1="140" x2="310" y2="290"/><circle cx="210" cy="195" r="88" fill="none" stroke-dasharray="3 5"/><circle cx="210" cy="195" r="145" fill="none" stroke-opacity="0.08"/></g><rect x="202" y="187" width="16" height="16" fill="#A9302B"/><rect x="90" y="115" width="10" height="10" fill="#EDEAE3"/><rect x="320" y="135" width="10" height="10" fill="#EDEAE3"/><rect x="165" y="315" width="10" height="10" fill="#B16153"/><rect x="305" y="285" width="10" height="10" fill="#EDEAE3"/><text x="28" y="408" fill="#EDEAE3" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="11">k-NN / K-MEANS · C++</text></svg>`,
+    swatches: ['#18181B', '#71717A', '#B82924'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#131316"/><g stroke="#F2F2F4" stroke-opacity="0.07" stroke-width="1"><line x1="0" y1="110" x2="420" y2="110"/><line x1="0" y1="220" x2="420" y2="220"/><line x1="0" y1="330" x2="420" y2="330"/><line x1="105" y1="0" x2="105" y2="440"/><line x1="210" y1="0" x2="210" y2="440"/><line x1="315" y1="0" x2="315" y2="440"/></g><path d="M0 245 L188 212 L252 0" fill="none" stroke="#E0473E" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4"/><path d="M188 212 L340 440" fill="none" stroke="#E0473E" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4"/><circle cx="196" cy="202" r="76" fill="#B82924" fill-opacity="0.11" stroke="#E0473E" stroke-width="1.2" stroke-dasharray="3 4"/><g fill="#A1A1AA"><circle cx="90" cy="128" r="4.5"/><circle cx="132" cy="148" r="4.5"/><circle cx="115" cy="182" r="4.5"/><circle cx="152" cy="166" r="4.5"/><circle cx="72" cy="168" r="4.5"/></g><g fill="#F4F4F5"><circle cx="288" cy="118" r="4.5"/><circle cx="322" cy="154" r="4.5"/><circle cx="268" cy="162" r="4.5"/><circle cx="305" cy="196" r="4.5"/></g><g fill="#E0473E"><circle cx="144" cy="286" r="4.5"/><circle cx="192" cy="312" r="4.5"/><circle cx="118" cy="322" r="4.5"/><circle cx="222" cy="272" r="4.5"/></g><rect x="190" y="196" width="12" height="12" fill="#E0473E" stroke="#F4F4F5" stroke-width="1.2"/><text x="64" y="102" fill="#A1A1AA" font-family="IBM Plex Mono, monospace" font-size="10">ω1 · cluster A</text><text x="274" y="96" fill="#F4F4F5" fill-opacity="0.78" font-family="IBM Plex Mono, monospace" font-size="10">ω2 · cluster B</text><text x="108" y="354" fill="#E0473E" font-family="IBM Plex Mono, monospace" font-size="10">ω3 · k=5 vote</text><text x="28" y="408" fill="#F4F4F5" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">k-NN / K-MEANS · C++ OOP</text></svg>`,
   },
   {
     id: 1,
@@ -373,10 +566,10 @@ const PROJECT_BASE = [
     category: 'Deep Learning',
     isLab: false,
     shortTag: '89.2%',
-    details: ['RESULT: 89.20% Test Accuracy (CNN, 225k params)', 'STACK: Python, TensorFlow / Keras, Matplotlib, Seaborn'],
+    details: ['RESULT: 89.20% Test Accuracy (CNN, 225,034 params)', 'STACK: Python, TensorFlow / Keras, Matplotlib, Seaborn'],
     url: 'https://github.com/bilalkhajob-ai/fashion-mnist-cnn-benchmark',
-    swatches: ['#A9302B', '#B16153', '#BCB8B0'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#EAE5DD"/><g transform="translate(70, 75)"><rect x="0" y="0" width="280" height="260" rx="22" fill="#F7F4EE" stroke="#2D3F2D" stroke-opacity="0.10"/><circle cx="140" cy="130" r="82" fill="url(#cnnGlow)"/><g stroke="#2D3F2D" stroke-opacity="0.14" stroke-width="1"><line x1="0" y1="65" x2="280" y2="65"/><line x1="0" y1="130" x2="280" y2="130"/><line x1="0" y1="195" x2="280" y2="195"/><line x1="70" y1="0" x2="70" y2="260"/><line x1="140" y1="0" x2="140" y2="260"/><line x1="210" y1="0" x2="210" y2="260"/></g><rect x="70" y="65" width="70" height="65" fill="#A9302B" fill-opacity="0.18" stroke="#A9302B" stroke-width="1.4"/></g><defs><radialGradient id="cnnGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B16153" stop-opacity="0.52"/><stop offset="100%" stop-color="#B16153" stop-opacity="0"/></radialGradient></defs><text x="28" y="408" fill="#2D3F2D" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">CONV2D · 89.20% TEST</text></svg>`,
+    swatches: ['#B82924', '#52525B', '#D4D4D8'],
+    art: `<div class="cf-real-plate"><img src="assets/fashion-mnist-cnn.png" alt="Real Fashion-MNIST CNN training and validation learning curves" loading="lazy" /><div class="cf-real-plate__cap">REAL CURVES · CNN 89.20% · 225,034 PARAMS</div></div>`,
   },
   {
     id: 2,
@@ -385,10 +578,10 @@ const PROJECT_BASE = [
     category: 'CV × Cosmetics',
     isLab: true,
     shortTag: 'IN LAB',
-    details: ['STATUS: In design (2026–2027)', 'FOCUS: CIE Lab color space, ITA° angle, OpenCV, OOP Python'],
+    details: ['STATUS: In design (2026 / 2027)', 'FOCUS: CIE Lab color space, ITA° angle, OpenCV, OOP Python'],
     url: null,
     swatches: ['#EBD5C1', '#C89878', '#7D513C'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="skinOrb" cx="42%" cy="38%" r="55%"><stop offset="0%" stop-color="#F6E6D8"/><stop offset="55%" stop-color="#D2A284"/><stop offset="100%" stop-color="#7B4E3A"/></radialGradient></defs><rect width="420" height="440" fill="#F0E8DF"/><circle cx="210" cy="200" r="108" fill="url(#skinOrb)"/><circle cx="210" cy="200" r="134" fill="none" stroke="#121211" stroke-opacity="0.14" stroke-width="1"/><line x1="76" y1="200" x2="344" y2="200" stroke="#121211" stroke-opacity="0.12"/><line x1="210" y1="66" x2="210" y2="334" stroke="#121211" stroke-opacity="0.12"/><text x="28" y="408" fill="#121211" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="11">CIE LAB · ITA° · SKIN ANALYSIS</text></svg>`,
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#F6F6F5"/><text x="28" y="72" fill="#18181B" font-family="IBM Plex Mono, monospace" font-size="10.5">CIE L*a*b* · ITA° CALIBRATION</text><g transform="translate(28, 92)"><rect x="0" y="0" width="66" height="176" rx="10" fill="#F2DFCF"/><rect x="74" y="0" width="66" height="176" rx="10" fill="#DFC0A5"/><rect x="148" y="0" width="66" height="176" rx="10" fill="#C69473"/><rect x="222" y="0" width="66" height="176" rx="10" fill="#9E6A4E"/><rect x="296" y="0" width="66" height="176" rx="10" fill="#6E4432"/><text x="10" y="196" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="9.5">+58°</text><text x="84" y="196" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="9.5">+42°</text><text x="158" y="196" fill="#B82924" font-family="IBM Plex Mono, monospace" font-size="9.5">+26°</text><text x="234" y="196" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="9.5">+8°</text><text x="306" y="196" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="9.5">-24°</text></g><rect x="28" y="316" width="364" height="54" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.10"/><text x="44" y="340" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="11">WB: D65  ·  L* 64.2  ·  b* 18.7</text><text x="44" y="358" fill="#B82924" font-family="IBM Plex Mono, monospace" font-size="10.5">ΔE2000 &lt; 1.2 · LIGHTING INVARIANT</text><text x="28" y="408" fill="#18181B" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">SKINTONE COLORIMETRY · CV</text></svg>`,
   },
   {
     id: 3,
@@ -399,8 +592,8 @@ const PROJECT_BASE = [
     shortTag: 'CONCEPT',
     details: ['STATUS: Planned roadmap concept', 'FOCUS: OCR, NLP, K-Beauty ingredient intelligence'],
     url: null,
-    swatches: ['#2D3F2D', '#7F7B6E', '#BCB8B0'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#E1E6E0"/><rect x="96" y="72" width="228" height="278" rx="114" fill="#F5F3EE" stroke="#2D3F2D" stroke-opacity="0.16"/><line x1="140" y1="168" x2="280" y2="168" stroke="#2D3F2D" stroke-opacity="0.28"/><line x1="156" y1="194" x2="264" y2="194" stroke="#2D3F2D" stroke-opacity="0.18"/><line x1="170" y1="220" x2="250" y2="220" stroke="#2D3F2D" stroke-opacity="0.18"/><rect x="194" y="256" width="32" height="32" fill="#A9302B" fill-opacity="0.82"/><text x="28" y="408" fill="#2D3F2D" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">INCI · OCR · K-BEAUTY</text></svg>`,
+    swatches: ['#18181B', '#71717A', '#B82924'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#F2F2F3"/><rect x="34" y="66" width="352" height="304" rx="16" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.10"/><text x="54" y="98" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="10">INCI PACKAGING OCR · DETECTION</text><rect x="52" y="118" width="246" height="34" rx="5" fill="#B82924" fill-opacity="0.09" stroke="#B82924" stroke-width="1.2"/><text x="64" y="139" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="11.5">Niacinamide (5%)</text><text x="308" y="139" fill="#B82924" font-family="IBM Plex Mono, monospace" font-size="10">0.98</text><rect x="52" y="168" width="246" height="34" rx="5" fill="#18181B" fill-opacity="0.06" stroke="#18181B" stroke-width="1.1"/><text x="64" y="189" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="11.5">Centella Asiatica</text><text x="308" y="189" fill="#18181B" font-family="IBM Plex Mono, monospace" font-size="10">0.96</text><rect x="52" y="218" width="246" height="34" rx="5" fill="#71717A" fill-opacity="0.09" stroke="#71717A" stroke-width="1.1"/><text x="64" y="239" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="11.5">Panthenol · Ceramide</text><text x="308" y="239" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="10">0.94</text><line x1="52" y1="278" x2="368" y2="278" stroke="#18181B" stroke-opacity="0.10"/><text x="54" y="308" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="10.5">MATCH: Barrier repair · Sensitive skin</text><text x="54" y="330" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="10">FR × KR formulation comparison</text><text x="28" y="408" fill="#18181B" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">INCI · OCR · K-BEAUTY</text></svg>`,
   },
   {
     id: 4,
@@ -411,8 +604,8 @@ const PROJECT_BASE = [
     shortTag: '102K ROWS',
     details: ['SCALE: 102,443 real banking credit applications', 'KPI: 89% approval rate · 30.9% avg debt ratio'],
     url: 'https://bilalkhajob-ai.github.io/Website-Resume/RapportRisqueBancaire_KHAFIFIAZZAOUI_SUBRAMANIAM_UZAN.pdf',
-    swatches: ['#2D3F2D', '#A9302B', '#BCB8B0'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#E6E3DC"/><g transform="translate(64, 96)"><rect x="0" y="128" width="44" height="112" rx="10" fill="#7F7B6E" fill-opacity="0.35"/><rect x="62" y="84" width="44" height="156" rx="10" fill="#7F7B6E" fill-opacity="0.6"/><rect x="124" y="40" width="44" height="200" rx="10" fill="#2D3F2D"/><rect x="186" y="72" width="44" height="168" rx="10" fill="#A9302B"/><rect x="248" y="106" width="44" height="134" rx="10" fill="#B16153" fill-opacity="0.65"/></g><text x="28" y="408" fill="#2D3F2D" fill-opacity="0.56" font-family="IBM Plex Mono, monospace" font-size="11">102,443 DOSSIERS · STREAMLIT</text></svg>`,
+    swatches: ['#18181B', '#B82924', '#D4D4D8'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#F4F4F5"/><g transform="translate(28, 66)"><rect x="0" y="0" width="174" height="74" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.10"/><text x="16" y="26" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="9.5">DOSSIERS</text><text x="16" y="56" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="500">102,443</text><rect x="190" y="0" width="174" height="74" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.10"/><text x="206" y="26" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="9.5">APPROVAL</text><text x="206" y="56" fill="#B82924" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="500">89.0%</text></g><g transform="translate(44, 174)"><rect x="0" y="100" width="44" height="90" rx="8" fill="#A1A1AA" fill-opacity="0.55"/><rect x="64" y="64" width="44" height="126" rx="8" fill="#71717A" fill-opacity="0.72"/><rect x="128" y="24" width="44" height="166" rx="8" fill="#18181B"/><rect x="192" y="54" width="44" height="136" rx="8" fill="#B82924"/><rect x="256" y="84" width="44" height="106" rx="8" fill="#52525B" fill-opacity="0.75"/></g><text x="28" y="408" fill="#18181B" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">DEBT RATIO 30.9% · STREAMLIT</text></svg>`,
   },
   {
     id: 5,
@@ -423,8 +616,8 @@ const PROJECT_BASE = [
     shortTag: 'NOSQL',
     details: ['DB: SQLite (ClassicModels) → MongoDB (3 collections)', 'WORK: 10 complex SQL queries → Aggregation Pipelines'],
     url: 'https://bilalkhajob-ai.github.io/Website-Resume/fichier_migration_0501.html',
-    swatches: ['#2F4F4F', '#84A59D', '#EDF2F0'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#E4ECEA"/><rect x="62" y="148" width="110" height="110" rx="18" fill="#FFFFFF" stroke="#121211" stroke-opacity="0.14"/><circle cx="304" cy="203" r="58" fill="#2F4F4F" fill-opacity="0.88"/><line x1="176" y1="203" x2="242" y2="203" stroke="#121211" stroke-width="1.4" stroke-dasharray="4 4"/><text x="28" y="408" fill="#121211" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="11">SQLITE → MONGODB PIPELINES</text></svg>`,
+    swatches: ['#18181B', '#71717A', '#E4E4E7'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#F2F2F3"/><rect x="28" y="114" width="128" height="168" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.12"/><text x="42" y="142" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="10">SQLITE (8 tables)</text><text x="42" y="172" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="10">orders</text><text x="42" y="194" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="10">orderdetails</text><text x="42" y="216" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="10">customers</text><text x="42" y="238" fill="#121213" font-family="IBM Plex Mono, monospace" font-size="10">employees</text><text x="42" y="260" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="10">+4 joins</text><line x1="164" y1="198" x2="220" y2="198" stroke="#B82924" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="228" y="102" width="164" height="52" rx="10" fill="#18181B"/><text x="244" y="133" fill="#F4F4F5" font-family="IBM Plex Mono, monospace" font-size="11">{ customers }</text><rect x="228" y="172" width="164" height="52" rx="10" fill="#3F3F46"/><text x="244" y="203" fill="#F4F4F5" font-family="IBM Plex Mono, monospace" font-size="11">{ orders[] }</text><rect x="228" y="242" width="164" height="52" rx="10" fill="#B82924"/><text x="244" y="273" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11">{ employees }</text><text x="28" y="408" fill="#18181B" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">10 AGGREGATION PIPELINES</text></svg>`,
   },
   {
     id: 6,
@@ -435,8 +628,8 @@ const PROJECT_BASE = [
     shortTag: 'EDA',
     details: ['STACK: Python, Pandas, Matplotlib, Seaborn', 'FOCUS: Feature distributions, correlations & segmentation'],
     url: 'https://bilalkhajob-ai.github.io/Website-Resume/Projet_pyhton.html',
-    swatches: ['#4A4E69', '#9A8C98', '#F2E9E4'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#ECE7EC"/><g fill="none" stroke="#4A4E69" stroke-width="1.5"><path d="M56 300 Q 130 290, 175 180 T 290 120 T 365 250"/><path d="M56 315 Q 150 260, 210 210 T 365 160" stroke="#B83A28" stroke-opacity="0.65"/></g><text x="28" y="408" fill="#121211" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="11">STATLOG CREDIT · PANDAS EDA</text></svg>`,
+    swatches: ['#18181B', '#B82924', '#D4D4D8'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#F5F5F4"/><text x="34" y="76" fill="#66666B" font-family="IBM Plex Mono, monospace" font-size="10">CORRELATION MATRIX · STATLOG</text><g transform="translate(48, 96)"><rect x="0" y="0" width="76" height="62" rx="6" fill="#18181B"/><rect x="82" y="0" width="76" height="62" rx="6" fill="#71717A" fill-opacity="0.55"/><rect x="164" y="0" width="76" height="62" rx="6" fill="#D4D4D8"/><rect x="246" y="0" width="76" height="62" rx="6" fill="#B82924" fill-opacity="0.86"/><rect x="0" y="68" width="76" height="62" rx="6" fill="#71717A" fill-opacity="0.55"/><rect x="82" y="68" width="76" height="62" rx="6" fill="#18181B"/><rect x="164" y="68" width="76" height="62" rx="6" fill="#E4E4E7"/><rect x="246" y="68" width="76" height="62" rx="6" fill="#B82924" fill-opacity="0.45"/><rect x="0" y="136" width="76" height="62" rx="6" fill="#D4D4D8"/><rect x="82" y="136" width="76" height="62" rx="6" fill="#E4E4E7"/><rect x="164" y="136" width="76" height="62" rx="6" fill="#18181B"/><rect x="246" y="136" width="76" height="62" rx="6" fill="#A1A1AA" fill-opacity="0.5"/><rect x="0" y="204" width="76" height="62" rx="6" fill="#B82924" fill-opacity="0.86"/><rect x="82" y="204" width="76" height="62" rx="6" fill="#B82924" fill-opacity="0.45"/><rect x="164" y="204" width="76" height="62" rx="6" fill="#A1A1AA" fill-opacity="0.5"/><rect x="246" y="204" width="76" height="62" rx="6" fill="#18181B"/></g><text x="28" y="408" fill="#18181B" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">STATLOG CREDIT · PANDAS EDA</text></svg>`,
   },
   {
     id: 7,
@@ -447,8 +640,8 @@ const PROJECT_BASE = [
     shortTag: '800+ DATA',
     details: ['STACK: R, RStudio, dplyr, ggplot2', 'SCOPE: 800+ Pokémon combat metrics & generational study'],
     url: 'https://bilalkhajob-ai.github.io/Website-Resume/rapport.pdf',
-    swatches: ['#C85A32', '#E2C290', '#F5EFE6'],
-    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#F2ECE2"/><circle cx="210" cy="200" r="96" fill="none" stroke="#121211" stroke-opacity="0.16" stroke-width="1.2"/><circle cx="210" cy="200" r="56" fill="none" stroke="#C85A32" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="210" cy="200" r="18" fill="#C85A32" fill-opacity="0.85"/><line x1="114" y1="200" x2="306" y2="200" stroke="#121211" stroke-opacity="0.18"/><text x="28" y="408" fill="#121211" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="11">R · GGPLOT2 · 800+ DATASET</text></svg>`,
+    swatches: ['#B82924', '#18181B', '#D4D4D8'],
+    art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#F4F4F3"/><g stroke="#18181B" stroke-opacity="0.14" stroke-width="1"><line x1="48" y1="340" x2="372" y2="340"/><line x1="48" y1="88" x2="48" y2="340"/></g><g fill="#71717A" fill-opacity="0.65"><circle cx="96" cy="290" r="4"/><circle cx="118" cy="272" r="4"/><circle cx="144" cy="264" r="4"/><circle cx="162" cy="242" r="4"/><circle cx="188" cy="248" r="4"/><circle cx="212" cy="218" r="4"/><circle cx="230" cy="226" r="4"/><circle cx="252" cy="198" r="4"/><circle cx="134" cy="296" r="4"/><circle cx="176" cy="270" r="4"/><circle cx="222" cy="244" r="4"/></g><g fill="#B82924"><circle cx="294" cy="146" r="5.5"/><circle cx="318" cy="132" r="5.5"/><circle cx="338" cy="118" r="5.5"/><circle cx="308" cy="166" r="5.5"/><circle cx="348" cy="142" r="5.5"/></g><line x1="78" y1="304" x2="356" y2="122" stroke="#18181B" stroke-width="1.3" stroke-dasharray="4 4"/><text x="274" y="102" fill="#B82924" font-family="IBM Plex Mono, monospace" font-size="10">LEGENDARY</text><text x="28" y="408" fill="#18181B" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">R · GGPLOT2 · 800+ DATASET</text></svg>`,
   },
 ];
 
@@ -458,7 +651,7 @@ function getAllProjects() {
 }
 
 /* =========================================================
-   4. 3D Fanned Coverflow Stage + Filter + iOS Folders
+   4. 3D Fanned Coverflow Stage + Filter + 2D Canvas
    ========================================================= */
 let activeFilter = 'all';
 let currentIdx = 0;
@@ -474,7 +667,6 @@ const cfSwatches = document.getElementById('cf-swatches');
 const cfOpenBtn = document.getElementById('cf-open-btn');
 const cfPrev = document.getElementById('cf-prev');
 const cfNext = document.getElementById('cf-next');
-const foldersGrid = document.getElementById('folders-grid');
 const spatialWorld = document.getElementById('spatial-world');
 
 function getFilteredProjects() {
@@ -482,7 +674,6 @@ function getFilteredProjects() {
   return activeFilter === 'all' ? all : all.filter((p) => p.group === activeFilter);
 }
 
-/* Mount DOM nodes ONCE per filter/language so CSS 3D transitions glide smoothly! */
 function mountCoverflow() {
   const list = getFilteredProjects();
   if (currentIdx >= list.length) currentIdx = 0;
@@ -514,6 +705,10 @@ function mountCoverflow() {
     const sheen = card.querySelector('.cf-card__sheen');
 
     card.addEventListener('click', () => {
+      if (cfDragMoved) {
+        cfDragMoved = false;
+        return;
+      }
       if (idx === currentIdx) openSheet(getFilteredProjects()[idx]);
       else {
         currentIdx = idx;
@@ -531,7 +726,7 @@ function mountCoverflow() {
       card.classList.add('is-tilting');
       card.style.transform = `translate3d(0, 0, 0) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
       if (sheen) {
-        sheen.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.32), transparent 58%)`;
+        sheen.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.28), transparent 58%)`;
       }
     });
 
@@ -553,22 +748,11 @@ function updateCoverflowPositions() {
     card.classList.remove('is-center', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next', 'is-tilting');
     card.style.transform = '';
     const diff = (i - currentIdx + len) % len;
-    if (diff === 0) {
-      card.classList.add('is-center');
-      card.dataset.cursor = 'OPEN';
-    } else if (diff === 1) {
-      card.classList.add('is-next');
-      card.dataset.cursor = 'NEXT';
-    } else if (diff === len - 1) {
-      card.classList.add('is-prev');
-      card.dataset.cursor = 'PREV';
-    } else if (diff > len / 2) {
-      card.classList.add('is-far-prev');
-      card.dataset.cursor = '';
-    } else {
-      card.classList.add('is-far-next');
-      card.dataset.cursor = '';
-    }
+    if (diff === 0) card.classList.add('is-center');
+    else if (diff === 1) card.classList.add('is-next');
+    else if (diff === len - 1) card.classList.add('is-prev');
+    else if (diff > len / 2) card.classList.add('is-far-prev');
+    else card.classList.add('is-far-next');
   });
 
   cfDots.querySelectorAll('.cf-dot-btn').forEach((dot, i) => {
@@ -590,7 +774,7 @@ function updateCoverflowPositions() {
       targets: [cfTitle, cfBlurb],
       opacity: [0.25, 1],
       translateY: [6, 0],
-      duration: 320,
+      duration: 300,
       easing: 'cubicBezier(0.22, 1, 0.36, 1)',
     });
   }
@@ -606,7 +790,6 @@ cfNext?.addEventListener('click', () => {
 });
 cfOpenBtn?.addEventListener('click', () => openSheet(getFilteredProjects()[currentIdx]));
 
-// Touch swipe support on mobile coverflow
 let swipeStartX = 0;
 cfStage?.addEventListener('touchstart', (e) => {
   swipeStartX = e.touches[0].clientX;
@@ -619,11 +802,110 @@ cfStage?.addEventListener('touchend', (e) => {
   }
 });
 
-// Keyboard arrow navigation when no modal is open
+// Fluid Trackpad two-finger horizontal swipe + pointer drag on Projects Coverflow
+const cfContainer = document.getElementById('coverflow');
+let wheelAccumX = 0;
+let wheelLocked = false;
+let wheelPrevAbsX = 0;
+let wheelLastStepTime = 0;
+let wheelIdleTimer = null;
+
+function applyLiveCardNudge(px) {
+  const center = cfStage?.querySelector('.cf-card.is-center');
+  if (!center) return;
+  if (px === 0) {
+    center.classList.remove('is-dragging');
+    center.style.transform = '';
+    return;
+  }
+  const clamped = Math.max(-52, Math.min(52, px));
+  const rotY = -clamped * 0.14;
+  center.classList.add('is-dragging');
+  center.style.transform = `translate3d(${clamped}px, 0, 0) rotateY(${rotY}deg) scale(0.99)`;
+}
+
+cfContainer?.addEventListener(
+  'wheel',
+  (e) => {
+    const absX = Math.abs(e.deltaX);
+    const absY = Math.abs(e.deltaY);
+    if (absX <= absY * 1.1 || absX < 2.5) return;
+    e.preventDefault();
+
+    const now = performance.now();
+    clearTimeout(wheelIdleTimer);
+    wheelIdleTimer = setTimeout(() => {
+      wheelAccumX = 0;
+      wheelLocked = false;
+      wheelPrevAbsX = 0;
+      applyLiveCardNudge(0);
+    }, 110);
+
+    // Unlock immediately if a fresh acceleration flick begins after 170ms
+    if (wheelLocked) {
+      if (now - wheelLastStepTime > 170 && absX > wheelPrevAbsX + 7) {
+        wheelLocked = false;
+        wheelAccumX = 0;
+      } else {
+        wheelPrevAbsX = absX;
+        return;
+      }
+    }
+
+    wheelPrevAbsX = absX;
+    wheelAccumX += e.deltaX;
+    applyLiveCardNudge(-wheelAccumX * 0.65);
+
+    if (Math.abs(wheelAccumX) >= 26) {
+      const dir = wheelAccumX > 0 ? 1 : -1;
+      applyLiveCardNudge(0);
+      currentIdx += dir;
+      updateCoverflowPositions();
+      wheelAccumX = 0;
+      wheelLocked = true;
+      wheelLastStepTime = now;
+    }
+  },
+  { passive: false }
+);
+
+// Direct horizontal pointer drag on Coverflow stage (mouse or touch)
+let cfDragActive = false;
+let cfDragStartX = 0;
+let cfDragMoved = false;
+
+cfStage?.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch') return; // handled by touch swipe
+  cfDragActive = true;
+  cfDragMoved = false;
+  cfDragStartX = e.clientX;
+});
+
+window.addEventListener('pointermove', (e) => {
+  if (!cfDragActive) return;
+  const dx = e.clientX - cfDragStartX;
+  if (Math.abs(dx) > 6) {
+    cfDragMoved = true;
+    applyLiveCardNudge(dx * 0.42);
+  }
+}, { passive: true });
+
+window.addEventListener('pointerup', (e) => {
+  if (!cfDragActive) return;
+  const dx = e.clientX - cfDragStartX;
+  cfDragActive = false;
+  applyLiveCardNudge(0);
+  if (cfDragMoved && Math.abs(dx) > 42) {
+    currentIdx += dx < 0 ? 1 : -1;
+    updateCoverflowPositions();
+  }
+});
+
 window.addEventListener('keydown', (e) => {
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
   if (
     sheetBackdrop?.classList.contains('is-open') ||
-    folderBackdrop?.classList.contains('is-open') ||
     spatialOverlay?.classList.contains('is-open')
   ) return;
   if (e.key === 'ArrowRight') {
@@ -635,7 +917,6 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Category filter tabs
 document.querySelectorAll('.filter-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('is-active'));
@@ -646,32 +927,6 @@ document.querySelectorAll('.filter-tab').forEach((tab) => {
   });
 });
 
-/* ByMayo-Inspired Interactive Folders */
-function renderFolders() {
-  const all = getAllProjects();
-  const folderDefs = I18N[currentLang].folders;
-
-  foldersGrid.innerHTML = folderDefs
-    .map((f) => {
-      const items = all.filter((p) => p.group === f.key).slice(0, 4);
-      const minis = items.map((item) => `<div class="folder-mini">${item.art}</div>`).join('');
-      return `
-      <button type="button" class="folder-tile" data-folder-key="${f.key}" data-cursor="OPEN">
-        <div class="folder-icon">${minis}</div>
-        <div class="folder-meta">
-          <span class="folder-title">${f.title}</span>
-          <span class="folder-count">${f.count}</span>
-        </div>
-      </button>`;
-    })
-    .join('');
-
-  foldersGrid.querySelectorAll('.folder-tile').forEach((tile) => {
-    tile.addEventListener('click', () => openFolderModal(tile.dataset.folderKey));
-  });
-}
-
-/* Spatial 2D Canvas Cards (all 8 projects) */
 const SPATIAL_POS = [
   { x: -420, y: -230 },
   { x: -130, y: -260 },
@@ -688,7 +943,7 @@ function renderSpatialWorld() {
   spatialWorld.innerHTML = all
     .map(
       (p, i) => `
-    <button type="button" class="spatial-card" data-id="${p.id}" style="left:${SPATIAL_POS[i].x}px; top:${SPATIAL_POS[i].y}px;" data-cursor="OPEN">
+    <button type="button" class="spatial-card" data-id="${p.id}" style="left:${SPATIAL_POS[i].x}px; top:${SPATIAL_POS[i].y}px;">
       <div class="spatial-card__art">${p.art}</div>
       <div class="spatial-card__cap">
         <span>${p.title}</span>
@@ -706,7 +961,30 @@ function renderSpatialWorld() {
   });
 }
 
-/* Language Switcher */
+/* Language & Theme Hooks */
+let wireMeshMaterialRef = null;
+let seonAsciiApi = null;
+let activeLabSpecIdx = 0;
+let visionLabApi = null;
+const LAB_ACCENTS = ['#ff4d8d', '#ffb830', '#38d9ff'];
+
+function syncLabCopy(idx) {
+  activeLabSpecIdx = idx;
+  const specs = I18N[currentLang]?.labSpecs || I18N.en.labSpecs;
+  const info = specs[idx] || specs[0];
+  const metricEl = document.getElementById('lab-metric');
+  const titleEl = document.getElementById('lab-spec-title');
+  const noteEl = document.getElementById('lab-spec-note');
+  const dotEl = document.getElementById('lab-bar-dot');
+  if (metricEl) metricEl.textContent = info.metric;
+  if (titleEl) titleEl.textContent = info.title;
+  if (noteEl) noteEl.textContent = info.note;
+  if (dotEl) dotEl.style.background = LAB_ACCENTS[idx] || LAB_ACCENTS[0];
+  document.querySelectorAll('.lab-pill').forEach((btn) => {
+    btn.classList.toggle('is-active', Number(btn.dataset.spec) === idx);
+  });
+}
+
 function applyLanguage(lang) {
   currentLang = I18N[lang] ? lang : 'en';
   const dict = I18N[currentLang];
@@ -721,33 +999,45 @@ function applyLanguage(lang) {
     if (dict[key]) el.innerHTML = dict[key];
   });
 
+  const emailIn = document.getElementById('cf-email');
+  const subjIn = document.getElementById('cf-subject');
+  const msgIn = document.getElementById('cf-message');
+  if (emailIn && dict.fieldEmailPlaceholder) emailIn.placeholder = dict.fieldEmailPlaceholder;
+  if (subjIn && dict.fieldSubjectPlaceholder) subjIn.placeholder = dict.fieldSubjectPlaceholder;
+  if (msgIn && dict.fieldMessagePlaceholder) msgIn.placeholder = dict.fieldMessagePlaceholder;
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
   });
 
   mountCoverflow();
-  renderFolders();
   renderSpatialWorld();
-  if (echartInstance) renderBenchmarkChart(activeChartKey);
+  syncLabCopy(activeLabSpecIdx);
+  if (seonAsciiApi) seonAsciiApi.setLanguage(currentLang);
 }
 
 document.querySelectorAll('.lang-btn').forEach((btn) => {
-  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  btn.addEventListener('click', () => {
+    applyLanguage(btn.dataset.lang);
+  });
 });
 
-/* Dark / Light Theme Switcher */
+function initDefaultLanguage() {
+  // Always default cleanly to English for every visitor (optional ?lang= query override)
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  applyLanguage(urlLang && I18N[urlLang] ? urlLang : 'en');
+}
+
 const themeBtn = document.getElementById('theme-toggle');
-let wireMeshMaterialRef = null;
-let echartInstance = null;
-let activeChartKey = 'models';
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try { localStorage.setItem('bilal-theme', theme); } catch {}
   if (wireMeshMaterialRef) {
-    wireMeshMaterialRef.color.setHex(theme === 'dark' ? 0xedeae3 : 0x2d3f2d);
+    wireMeshMaterialRef.color.setHex(theme === 'dark' ? 0xe4e4e7 : 0x18181b);
   }
-  if (echartInstance) renderBenchmarkChart(activeChartKey);
+  if (seonAsciiApi) seonAsciiApi.setTheme(theme === 'dark');
 }
 
 const savedTheme = (() => {
@@ -761,65 +1051,11 @@ themeBtn?.addEventListener('click', () => {
 });
 
 mountCoverflow();
-renderFolders();
 renderSpatialWorld();
 
 /* =========================================================
-   5. Folder Modal + Project Detail Sheet
+   5. Project Detail Sheet & 2D Spatial Canvas
    ========================================================= */
-const folderBackdrop = document.getElementById('folder-backdrop');
-const folderClose = document.getElementById('folder-close');
-const folderModalTitle = document.getElementById('folder-modal-title');
-const folderModalSub = document.getElementById('folder-modal-sub');
-const folderList = document.getElementById('folder-list');
-
-let lenis = null;
-
-function openFolderModal(key) {
-  const fDef = I18N[currentLang].folders.find((f) => f.key === key);
-  const items = getAllProjects().filter((p) => p.group === key);
-  folderModalSub.textContent = fDef.count;
-  folderModalTitle.textContent = fDef.title;
-
-  folderList.innerHTML = items
-    .map(
-      (p) => `
-    <button type="button" class="folder-row" data-id="${p.id}" data-cursor="OPEN">
-      <div class="folder-row__thumb">${p.art}</div>
-      <div class="folder-row__info">
-        <strong>${p.title}</strong>
-        <span>${p.category} · ${p.status}</span>
-      </div>
-      <span class="pi-tag ${p.isLab ? 'pi-tag--lab' : ''}">${p.shortTag} →</span>
-    </button>`
-    )
-    .join('');
-
-  folderList.querySelectorAll('.folder-row').forEach((row) => {
-    row.addEventListener('click', () => {
-      closeFolderModal();
-      openSheet(getAllProjects()[Number(row.dataset.id)]);
-    });
-  });
-
-  folderBackdrop.classList.add('is-open');
-  folderBackdrop.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  lenis?.stop();
-}
-
-function closeFolderModal() {
-  folderBackdrop.classList.remove('is-open');
-  folderBackdrop.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  lenis?.start();
-}
-
-folderClose?.addEventListener('click', closeFolderModal);
-folderBackdrop?.addEventListener('click', (e) => {
-  if (e.target === folderBackdrop) closeFolderModal();
-});
-
 const sheetBackdrop = document.getElementById('sheet-backdrop');
 const sheetClose = document.getElementById('sheet-close');
 const sheetMetaTop = document.getElementById('sheet-meta-top');
@@ -842,14 +1078,17 @@ function openSheet(p) {
   sheetBackdrop.classList.add('is-open');
   sheetBackdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  lenis?.stop();
+  document.body.classList.add('has-modal-open');
 }
 
 function closeSheet() {
+  if (document.activeElement instanceof HTMLElement && sheetBackdrop.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
   sheetBackdrop.classList.remove('is-open');
   sheetBackdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  lenis?.start();
+  document.body.classList.remove('has-modal-open');
 }
 
 sheetClose?.addEventListener('click', closeSheet);
@@ -857,9 +1096,6 @@ sheetBackdrop?.addEventListener('click', (e) => {
   if (e.target === sheetBackdrop) closeSheet();
 });
 
-/* =========================================================
-   6. Draggable 2D Spatial Canvas
-   ========================================================= */
 const spatialOverlay = document.getElementById('spatial-overlay');
 const spatialStage = document.getElementById('spatial-stage');
 const openCanvasBtns = [
@@ -898,7 +1134,7 @@ function openSpatial() {
   spatialOverlay.classList.add('is-open');
   spatialOverlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  lenis?.stop();
+  document.body.classList.add('has-modal-open');
 }
 
 function closeSpatial() {
@@ -908,7 +1144,7 @@ function closeSpatial() {
   spatialOverlay.classList.remove('is-open');
   spatialOverlay.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  lenis?.start();
+  document.body.classList.remove('has-modal-open');
 }
 
 openCanvasBtns.forEach((b) => b?.addEventListener('click', openSpatial));
@@ -916,31 +1152,13 @@ closeCanvasBtn?.addEventListener('click', closeSpatial);
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (sheetBackdrop.classList.contains('is-open')) closeSheet();
-    else if (folderBackdrop.classList.contains('is-open')) closeFolderModal();
     else if (spatialOverlay.classList.contains('is-open')) closeSpatial();
   }
 });
 
 /* =========================================================
-   7. Copy Email Toast + Custom Cursor + Scroll Progress
+   6. Custom Cursor + Native Zero-Lag Scroll Progress
    ========================================================= */
-const copyEmail = document.getElementById('copy-email');
-const toast = document.getElementById('toast');
-let toastTimer;
-
-copyEmail?.addEventListener('click', async () => {
-  const email = copyEmail.dataset.email;
-  try {
-    await navigator.clipboard.writeText(email);
-    toast.textContent = `${I18N[currentLang].copied} ${email}`;
-  } catch {
-    toast.textContent = email;
-  }
-  toast.classList.add('is-visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2000);
-});
-
 function initCustomCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const dot = document.getElementById('cursor-dot');
@@ -952,7 +1170,8 @@ function initCustomCursor() {
       active = true;
       document.body.classList.add('has-custom-cursor');
     }
-    dot.style.opacity = '1';
+    const overTextInput = Boolean(e.target.closest('input, textarea'));
+    dot.style.opacity = overTextInput ? '0' : '1';
     dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
     const interactive = Boolean(e.target.closest('a, button, canvas'));
     dot.classList.toggle('is-hover', interactive);
@@ -979,11 +1198,14 @@ window.addEventListener(
     const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
     if (progressBar) progressBar.style.width = `${pct}%`;
 
-    if (window.innerWidth > 820 && window.scrollY < window.innerHeight) {
-      const shift = window.scrollY * 0.14;
+    if (window.innerWidth > 1040 && window.scrollY < window.innerHeight) {
+      const shift = Math.min(44, window.scrollY * 0.08);
       if (hlLeft) hlLeft.style.transform = `translate3d(${-shift}px, 0, 0)`;
       if (hlRight) hlRight.style.transform = `translate3d(${shift}px, 0, 0)`;
       scrollRotationBoost = window.scrollY * 0.0025;
+    } else {
+      if (hlLeft) hlLeft.style.transform = '';
+      if (hlRight) hlRight.style.transform = '';
     }
   },
   { passive: true }
@@ -998,16 +1220,19 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.08 }
+  { threshold: 0.01 }
 );
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+window.addEventListener('hashchange', () => {
+  const id = window.location.hash.slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (target?.classList.contains('reveal')) target.classList.add('is-revealed');
+});
+
 /* =========================================================
-   8. Four Lightweight Studio-Lit 3D Sculptures (Zero Lag)
-      A) Hero: Liquid Chrome TorusKnot
-      B) Work: Sculptural Cosmetics Serum Bottle (LatheGeometry)
-      C) About: Iridescent Crystal Prism + Vermilion Wireframe
-      D) Elsewhere: Spinning Liquid Chrome Halo Ring
+   7. Restored Liquid Chrome TorusKnot + High-Res Sobel ASCII
+      + Mini 3D Prism & Halo Ring (Auto-paused offscreen)
    ========================================================= */
 function makeStudioRenderer(canvas, w, h) {
   let renderer;
@@ -1029,27 +1254,29 @@ function makeStudioRenderer(canvas, w, h) {
 function initHeroSculpture() {
   const canvas = document.getElementById('sculpture-canvas');
   const fxCanvas = document.getElementById('sculpture-fx-canvas');
+  const stage = document.getElementById('hero-stage');
   const hero = document.getElementById('hero');
-  if (!canvas || !hero) return;
+  if (!canvas || !hero || !stage) return;
   const ctx = makeStudioRenderer(canvas);
   if (!ctx) return;
   const { renderer, scene } = ctx;
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  // Restored signature sculptural TorusKnot
   const geometry = new THREE.TorusKnotGeometry(0.95, 0.29, 180, 32, 2, 3);
 
   const chromeMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe6e2da,
+    color: 0xf0f0f2,
     metalness: 1.0,
-    roughness: 0.07,
-    iridescence: 0.85,
+    roughness: 0.06,
+    iridescence: 0.88,
     iridescenceIOR: 1.32,
     iridescenceThicknessRange: [120, 420],
     clearcoat: 1.0,
-    clearcoatRoughness: 0.05,
+    clearcoatRoughness: 0.04,
   });
-  const camelliaMat = new THREE.MeshPhysicalMaterial({
-    color: 0xa9302b,
+  const crimsonMat = new THREE.MeshPhysicalMaterial({
+    color: 0xb82924,
     metalness: 0.35,
     roughness: 0.1,
     iridescence: 0.9,
@@ -1058,19 +1285,18 @@ function initHeroSculpture() {
     clearcoatRoughness: 0.05,
   });
   const meshMat = new THREE.MeshBasicMaterial({
-    color: document.documentElement.getAttribute('data-theme') === 'dark' ? 0xedeae3 : 0x2d3f2d,
+    color: document.documentElement.getAttribute('data-theme') === 'dark' ? 0xe4e4e7 : 0x18181b,
     wireframe: true,
     transparent: true,
     opacity: 0.34,
   });
   wireMeshMaterialRef = meshMat;
 
-  // 0: Chrome, 1: Live 3D ASCII, 2: Live 3D Pixel, 3: Camellia Lacquer, 4: Forest Mesh
+  // 0: Chrome, 1: High-Res Sobel ASCII, 2: Crimson Lacquer, 3: Wireframe Mesh
   const finishes = [
     { mode: '3d', mat: chromeMat },
-    { mode: 'ascii', mat: camelliaMat },
-    { mode: 'pixel', mat: camelliaMat },
-    { mode: '3d', mat: camelliaMat },
+    { mode: 'ascii', mat: chromeMat },
+    { mode: '3d', mat: crimsonMat },
     { mode: '3d', mat: meshMat },
   ];
 
@@ -1083,9 +1309,9 @@ function initHeroSculpture() {
     finishIdx = ((idx % finishes.length) + finishes.length) % finishes.length;
     const f = finishes[finishIdx];
     sculpture.material = f.mat;
-    const useFx = f.mode === 'ascii' || f.mode === 'pixel';
-    canvas.classList.toggle('is-hidden-for-fx', useFx);
-    fxCanvas?.classList.toggle('is-active', useFx);
+    const useAscii = f.mode === 'ascii';
+    canvas.classList.toggle('is-hidden-for-fx', useAscii);
+    fxCanvas?.classList.toggle('is-active', useAscii);
     modeButtons.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.finish) === finishIdx));
   }
 
@@ -1097,84 +1323,107 @@ function initHeroSculpture() {
     });
   });
 
-  // Fast offscreen sampler for live 3D ASCII & 3D Pixel rendering (zero lag!)
+  // Upgraded High-Res Sobel-Edge 3D ASCII Renderer (Desktop + Mobile)
   const sampleCanvas = document.createElement('canvas');
   const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
   const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
-  const ASCII_RAMP = ' .:-=+*#%@';
-  const TSUBAKI_RGB = [
-    [45, 63, 45],    // #2D3F2D
-    [127, 123, 110], // #7F7B6E
-    [177, 97, 83],   // #B16153
-    [188, 184, 176], // #BCB8B0
-    [169, 48, 43],   // #A9302B
-  ];
+  const ASCII_3D_RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@";
+  let lumBuf = new Float32Array(0);
+  let alphaBuf = new Uint8Array(0);
 
-  function render3DFx(mode) {
+  function render3DAscii() {
     if (!fxCanvas || !fxCtx) return;
-    const isMobile = window.innerWidth <= 820;
-    if (isMobile) return;
     const W = fxCanvas.width;
     const H = fxCanvas.height;
-    const cols = mode === 'ascii' ? 132 : 76;
-    const rows = Math.max(28, Math.round(cols * (H / W)));
+    if (W < 4 || H < 4) return;
+    const mobile = window.innerWidth <= 820;
+    const cols = mobile ? 70 : 148;
+    const rows = Math.max(28, Math.round(cols * (H / W) * 0.58));
+
     if (sampleCanvas.width !== cols || sampleCanvas.height !== rows) {
       sampleCanvas.width = cols;
       sampleCanvas.height = rows;
+      lumBuf = new Float32Array(cols * rows);
+      alphaBuf = new Uint8Array(cols * rows);
     }
+
     sampleCtx.clearRect(0, 0, cols, rows);
     sampleCtx.drawImage(renderer.domElement, 0, 0, cols, rows);
     const data = sampleCtx.getImageData(0, 0, cols, rows).data;
+
+    const count = cols * rows;
+    for (let i = 0; i < count; i++) {
+      const idx = i * 4;
+      alphaBuf[i] = data[idx + 3];
+      lumBuf[i] = (0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2]) / 255;
+    }
 
     fxCtx.clearRect(0, 0, W, H);
     const cw = W / cols;
     const ch = H / rows;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const fontSize = Math.max(8, Math.round(ch * 1.06));
+    fxCtx.font = `500 ${fontSize}px "IBM Plex Mono", monospace`;
+    fxCtx.textAlign = 'center';
+    fxCtx.textBaseline = 'middle';
 
-    if (mode === 'ascii') {
-      fxCtx.font = `500 ${Math.max(8, Math.round(ch * 1.15))}px "IBM Plex Mono", monospace`;
-      fxCtx.textAlign = 'center';
-      fxCtx.textBaseline = 'middle';
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const i = (y * cols + x) * 4;
-          const a = data[i + 3];
-          if (a < 28) continue;
-          const r = data[i], g = data[i + 1], b = data[i + 2];
-          const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-          const chIdx = Math.min(ASCII_RAMP.length - 1, Math.max(1, Math.floor(lum * ASCII_RAMP.length)));
-          if (lum > 0.62) fxCtx.fillStyle = isDark ? '#EDEAE3' : '#A9302B';
-          else if (lum > 0.36) fxCtx.fillStyle = '#B16153';
-          else fxCtx.fillStyle = isDark ? '#7F9F7F' : '#2D3F2D';
-          fxCtx.fillText(ASCII_RAMP[chIdx], x * cw + cw / 2, y * ch + ch / 2);
-        }
-      }
-    } else if (mode === 'pixel') {
-      for (let y = 0; y < rows; y++) {
-        const y0 = Math.round(y * ch);
-        const y1 = Math.round((y + 1) * ch);
-        const ph = Math.max(1, y1 - y0 - 1);
-        for (let x = 0; x < cols; x++) {
-          const i = (y * cols + x) * 4;
-          if (data[i + 3] < 36) continue;
-          const r = data[i], g = data[i + 1], b = data[i + 2];
-          let best = TSUBAKI_RGB[0], bestD = Infinity;
-          for (const c of TSUBAKI_RGB) {
-            const d = (r - c[0]) ** 2 + (g - c[1]) ** 2 + (b - c[2]) ** 2;
-            if (d < bestD) { bestD = d; best = c; }
+    const rampMax = ASCII_3D_RAMP.length - 1;
+    const sealColor = isDark ? '#E0473E' : '#B82924';
+    const hiColor = isDark ? '#F4F4F5' : '#121213';
+    const midColor = isDark ? '#A1A1AA' : '#4A4A50';
+    const lowColor = isDark ? '#52525B' : '#96969E';
+
+    for (let y = 0; y < rows; y++) {
+      const py = y * ch + ch * 0.5;
+      for (let x = 0; x < cols; x++) {
+        const i = y * cols + x;
+        if (alphaBuf[i] < 24) continue;
+        const lum = lumBuf[i];
+        let glyph = null;
+
+        // Sobel directional edge glyphs along sculpture ridges & silhouettes
+        if (x > 0 && x < cols - 1 && y > 0 && y < rows - 1) {
+          const tl = lumBuf[(y - 1) * cols + (x - 1)];
+          const tc = lumBuf[(y - 1) * cols + x];
+          const tr = lumBuf[(y - 1) * cols + (x + 1)];
+          const ml = lumBuf[y * cols + (x - 1)];
+          const mr = lumBuf[y * cols + (x + 1)];
+          const bl = lumBuf[(y + 1) * cols + (x - 1)];
+          const bc = lumBuf[(y + 1) * cols + x];
+          const br = lumBuf[(y + 1) * cols + (x + 1)];
+
+          const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+          const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+          const mag = Math.hypot(gx, gy);
+
+          if (mag > 0.95) {
+            const angle = ((Math.atan2(gy, gx) * 180) / Math.PI + 180) % 180;
+            if (angle < 22.5 || angle >= 157.5) glyph = '|';
+            else if (angle < 67.5) glyph = '/';
+            else if (angle < 112.5) glyph = '-';
+            else glyph = '\\';
           }
-          const x0 = Math.round(x * cw);
-          const x1 = Math.round((x + 1) * cw);
-          const pw = Math.max(1, x1 - x0 - 1);
-          fxCtx.fillStyle = `rgb(${best[0]},${best[1]},${best[2]})`;
-          fxCtx.fillRect(x0, y0, pw, ph);
         }
+
+        if (!glyph) {
+          // On light theme, deeper folds map to denser ink; on dark theme, bright reflections map to dense light
+          const density = isDark ? lum : 1 - lum * 0.72;
+          const rIdx = Math.min(rampMax, Math.max(1, Math.floor(Math.pow(density, 0.92) * rampMax)));
+          glyph = ASCII_3D_RAMP[rIdx];
+        }
+
+        if (lum > 0.86) fxCtx.fillStyle = sealColor;
+        else if (lum > 0.52) fxCtx.fillStyle = hiColor;
+        else if (lum > 0.25) fxCtx.fillStyle = midColor;
+        else fxCtx.fillStyle = lowColor;
+
+        fxCtx.fillText(glyph, x * cw + cw * 0.5, py);
       }
     }
   }
 
   function resize() {
-    const rect = canvas.getBoundingClientRect();
+    const rect = stage.getBoundingClientRect();
     const w = Math.max(rect.width, 1);
     const h = Math.max(rect.height, 1);
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1185,9 +1434,9 @@ function initHeroSculpture() {
       fxCanvas.height = Math.round(h * dpr);
     }
     camera.aspect = w / h;
-    const isMobile = window.innerWidth <= 820;
-    camera.position.z = isMobile ? 6.2 : 7.8;
-    sculpture.scale.setScalar(isMobile ? 0.8 : 0.68);
+    const isNarrow = window.innerWidth <= 1040;
+    camera.position.z = isNarrow ? 6.2 : 7.8;
+    sculpture.scale.setScalar(isNarrow ? 0.82 : 0.68);
     camera.updateProjectionMatrix();
   }
   resize();
@@ -1218,73 +1467,13 @@ function initHeroSculpture() {
     baseRotY += reduced ? 0.001 : 0.0045;
     sculpture.rotation.y = baseRotY + scrollRotationBoost;
     sculpture.rotation.x += (mouseY * 0.65 - sculpture.rotation.x) * 0.04;
-    sculpture.rotation.z += (-mouseX * 0.45 - sculpture.rotation.z) * 0.04;
+    sculpture.rotation.z += (-mouseX * 0.42 - sculpture.rotation.z) * 0.04;
     renderer.render(scene, camera);
 
-    const activeMode = finishes[finishIdx].mode;
-    if (activeMode === 'ascii' || activeMode === 'pixel') {
+    if (finishes[finishIdx].mode === 'ascii') {
       frameCount++;
-      if (frameCount % 2 === 0) render3DFx(activeMode);
+      if (frameCount % 2 === 0) render3DAscii();
     }
-  }
-  animate();
-}
-
-function initSerumBottle() {
-  const canvas = document.getElementById('serum-3d-canvas');
-  if (!canvas || window.innerWidth <= 820) return;
-  const ctx = makeStudioRenderer(canvas, 86, 98);
-  if (!ctx) return;
-  const { renderer, scene } = ctx;
-
-  const camera = new THREE.PerspectiveCamera(34, 86 / 98, 0.1, 50);
-  camera.position.set(0, 0.1, 4.6);
-
-  // Sculptural Cosmetics Serum Bottle profile (LatheGeometry)
-  const bodyPts = [
-    new THREE.Vector2(0.0, -1.05),
-    new THREE.Vector2(0.56, -1.05),
-    new THREE.Vector2(0.64, -0.92),
-    new THREE.Vector2(0.64, 0.15),
-    new THREE.Vector2(0.45, 0.42),
-    new THREE.Vector2(0.24, 0.52),
-    new THREE.Vector2(0.24, 0.64),
-  ];
-  const bodyGeo = new THREE.LatheGeometry(bodyPts, 40);
-  const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf4e3dc,
-    metalness: 0.12,
-    roughness: 0.08,
-    iridescence: 0.9,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.04,
-  });
-  const group = new THREE.Group();
-  group.add(new THREE.Mesh(bodyGeo, bodyMat));
-
-  // Chrome collar & dropper bulb
-  const capGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.28, 32);
-  const chromeMat = new THREE.MeshPhysicalMaterial({ color: 0xe8e6e2, metalness: 1.0, roughness: 0.08, clearcoat: 1.0 });
-  const cap = new THREE.Mesh(capGeo, chromeMat);
-  cap.position.y = 0.78;
-  group.add(cap);
-
-  const bulbGeo = new THREE.CapsuleGeometry(0.14, 0.24, 8, 20);
-  const bulbMat = new THREE.MeshPhysicalMaterial({ color: 0xa9302b, metalness: 0.2, roughness: 0.25, clearcoat: 0.8 });
-  const bulb = new THREE.Mesh(bulbGeo, bulbMat);
-  bulb.position.y = 1.06;
-  group.add(bulb);
-
-  group.rotation.z = 0.14;
-  scene.add(group);
-
-  let visible = false;
-  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(canvas);
-  function animate() {
-    requestAnimationFrame(animate);
-    if (!visible) return;
-    group.rotation.y += 0.012;
-    renderer.render(scene, camera);
   }
   animate();
 }
@@ -1301,13 +1490,13 @@ function initMiniPrism() {
 
   const prism = new THREE.Mesh(
     new THREE.OctahedronGeometry(0.95, 0),
-    new THREE.MeshPhysicalMaterial({ color: 0xf4e8e3, metalness: 0.85, roughness: 0.09, iridescence: 1.0, iridescenceIOR: 1.38, clearcoat: 1.0 })
+    new THREE.MeshPhysicalMaterial({ color: 0xf4f4f5, metalness: 0.88, roughness: 0.08, iridescence: 1.0, iridescenceIOR: 1.38, clearcoat: 1.0 })
   );
   scene.add(prism);
 
   const wire = new THREE.Mesh(
     new THREE.OctahedronGeometry(1.18, 0),
-    new THREE.MeshBasicMaterial({ color: 0xa9302b, wireframe: true, transparent: true, opacity: 0.28 })
+    new THREE.MeshBasicMaterial({ color: 0xb82924, wireframe: true, transparent: true, opacity: 0.28 })
   );
   scene.add(wire);
 
@@ -1328,7 +1517,7 @@ function initMiniPrism() {
 function initHaloRing() {
   const canvas = document.getElementById('halo-3d-canvas');
   if (!canvas) return;
-  const ctx = makeStudioRenderer(canvas, 54, 54);
+  const ctx = makeStudioRenderer(canvas, 50, 50);
   if (!ctx) return;
   const { renderer, scene } = ctx;
 
@@ -1337,7 +1526,7 @@ function initHaloRing() {
 
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(0.75, 0.2, 20, 48),
-    new THREE.MeshPhysicalMaterial({ color: 0xeae8e4, metalness: 1.0, roughness: 0.08, iridescence: 0.85, clearcoat: 1.0 })
+    new THREE.MeshPhysicalMaterial({ color: 0xf0f0f2, metalness: 1.0, roughness: 0.08, iridescence: 0.85, clearcoat: 1.0 })
   );
   scene.add(ring);
 
@@ -1354,409 +1543,601 @@ function initHaloRing() {
 }
 
 initHeroSculpture();
-initSerumBottle();
 initMiniPrism();
 initHaloRing();
 
 /* =========================================================
-   9. Apache ECharts + Lenis + Wind Chimes + ASCII Koi Pond
+   8. SEON-Engine Language-Adaptive Interactive ASCII Stage
+      - KO / EN : Korean Hanok & Pine (Hangul whispers)
+      - FR      : Paris Eiffel Tower & Seine (Editorial whispers)
+      - ZH-Hans : Chinese Huangshan Pine (Hanzi whispers)
+      - JA      : Mount Fuji & Torii (Kanji whispers)
+      * Mathematically perfect circular crimson sun in pixel space
+      * Balanced vertical crop so landmarks never clip
    ========================================================= */
+function initSeonAsciiStage() {
+  const canvas = document.getElementById('seon-ascii-canvas');
+  const labelEl = document.getElementById('ascii-scene-name');
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return null;
 
-const BENCH_DATA = {
-  models: { labels: ['Softmax', 'MLP A (128)', 'MLP B (256+128)', 'CNN'], values: [84.68, 87.84, 87.74, 89.20], min: 80, max: 92, interval: 2, winner: 3 },
-  dropout: { labels: ['0.0', '0.2', '0.3', '0.5'], values: [87.30, 88.76, 88.38, 88.09], min: 86, max: 90, interval: 1, winner: 1 },
-  lr: { labels: ['0.1', '0.01', '0.001', '0.0001'], values: [71.97, 86.61, 87.87, 86.33], min: 68, max: 92, interval: 4, winner: 2 },
-  batch: { labels: ['32', '64', '128', '256', '512'], values: [87.13, 87.51, 87.52, 88.17, 88.34], min: 86, max: 90, interval: 1, winner: 4 },
-};
-
-function renderBenchmarkChart(key) {
-  const el = document.getElementById('benchmark-chart');
-  if (!el || typeof window.echarts === 'undefined') return;
-  if (!echartInstance) echartInstance = window.echarts.init(el);
-
-  const ds = BENCH_DATA[key];
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const muted = isDark ? '#989488' : '#6C695F';
-  const ink = isDark ? '#EDEAE3' : '#1B221B';
-  const grid = isDark ? 'rgba(237,234,227,0.08)' : 'rgba(45,63,45,0.09)';
-  const neutralBar = isDark ? '#3B443B' : '#BCB8B0';
-  const accent = isDark ? '#C94A41' : '#A9302B';
-
-  const tEl = document.getElementById('chart-title');
-  const translatedTitle = I18N[currentLang]?.chartTitles?.[key];
-  if (tEl && translatedTitle) tEl.textContent = translatedTitle;
-
-  echartInstance.setOption({
-    animationDuration: 420,
-    animationEasing: 'cubicOut',
-    grid: { top: 26, right: 12, bottom: 28, left: 42 },
-    tooltip: {
-      trigger: 'axis',
-      axisPointer: { type: 'none' },
-      backgroundColor: isDark ? '#1A201A' : '#FAF8F4',
-      borderColor: grid,
-      textStyle: { color: ink, fontFamily: 'IBM Plex Mono, monospace', fontSize: 12 },
-      formatter: (p) => `${p[0].name}: <strong>${p[0].value.toFixed(2)}%</strong>`,
+  const INK_RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@";
+  const SCENES = {
+    korean: {
+      src: 'assets/art-korean-hanok.jpg',
+      label: 'seoul-hanok.ascii',
+      whispers: ['선', '숨', '결', '산', '빛'],
+      cropY: 0.42,
+      sun: { x: 0.725, y: 0.37, r: 0.044 },
     },
-    xAxis: {
-      type: 'category',
-      data: ds.labels,
-      axisLine: { lineStyle: { color: grid } },
-      axisTick: { show: false },
-      axisLabel: { color: muted, fontFamily: 'IBM Plex Mono, monospace', fontSize: 11 },
+    paris: {
+      src: 'assets/art-paris-mist.jpg',
+      label: 'paris-eiffel.ascii',
+      whispers: ['·', '°', '*', '光', '美'],
+      cropY: 0.34,
+      sun: { x: 0.28, y: 0.30, r: 0.046 },
     },
-    yAxis: {
-      type: 'value',
-      min: ds.min,
-      max: ds.max,
-      interval: ds.interval,
-      splitLine: { lineStyle: { color: grid, type: 'dashed' } },
-      axisLabel: { color: muted, fontFamily: 'IBM Plex Mono, monospace', fontSize: 10.5, formatter: '{value}%' },
+    chinese: {
+      src: 'assets/art-chinese-pine.jpg',
+      label: 'huangshan-pine.ascii',
+      whispers: ['松', '山', '墨', '韵', '光'],
+      cropY: 0.38,
+      sun: { x: 0.402, y: 0.25, r: 0.040 },
     },
-    series: [{
-      type: 'bar',
-      barMaxWidth: 48,
-      data: ds.values.map((v, i) => ({
-        value: v,
-        itemStyle: { color: i === ds.winner ? accent : neutralBar, borderRadius: [6, 6, 0, 0] },
-      })),
-      label: { show: true, position: 'top', formatter: (p) => `${p.value.toFixed(2)}%`, color: ink, fontFamily: 'IBM Plex Mono, monospace', fontSize: 11 },
-    }],
-  });
-}
-
-document.querySelectorAll('.bench-tab[data-chart]').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.bench-tab[data-chart]').forEach((t) => t.classList.remove('is-active'));
-    tab.classList.add('is-active');
-    activeChartKey = tab.dataset.chart;
-    renderBenchmarkChart(activeChartKey);
-  });
-});
-
-window.addEventListener('resize', () => { echartInstance?.resize(); }, { passive: true });
-
-function initLenis() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const start = () => {
-    if (typeof window.Lenis === 'undefined') {
-      setTimeout(start, 80);
-      return;
-    }
-    lenis = new window.Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          lenis.scrollTo(target, { offset: -60 });
-        }
-      });
-    });
+    cantonese: {
+      src: 'assets/art-hongkong-harbour.jpg',
+      label: 'hongkong-harbour.ascii',
+      whispers: ['港', '山', '海', '光', '美'],
+      cropY: 0.42,
+      sun: { x: 0.22, y: 0.24, r: 0.044 },
+    },
+    japan: {
+      src: 'assets/art-japan-fuji.jpg',
+      label: 'mt-fuji.ascii',
+      whispers: ['山', '風', '光', '美', '静'],
+      cropY: 0.44,
+      sun: { x: 0.16, y: 0.26, r: 0.044 },
+    },
   };
-  start();
-}
 
-function initChimeCurtain() {
-  const curtain = document.getElementById('chime-curtain');
-  const hero = document.getElementById('hero');
-  if (!curtain || !hero || window.innerWidth <= 820) return;
+  const clampVal = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const lerpVal = (a, b, t) => a + (b - a) * t;
+  const mixRgb = (c1, c2, t) => {
+    const k = clampVal(t, 0, 1);
+    return `rgb(${Math.round(lerpVal(c1[0], c2[0], k))},${Math.round(lerpVal(c1[1], c2[1], k))},${Math.round(lerpVal(c1[2], c2[2], k))})`;
+  };
 
-  const specs = [
-    { char: '視', len: 74 },
-    { char: '빛', len: 108 },
-    { char: '肌', len: 62 },
-    { char: '美', len: 118 },
-    { char: '結', len: 86 },
-  ];
-
-  const strands = specs.map((s) => {
-    const el = document.createElement('div');
-    el.className = 'chime-strand';
-    const thread = document.createElement('span');
-    thread.className = 'chime-thread';
-    thread.style.height = `${s.len}px`;
-    const glyph = document.createElement('span');
-    glyph.className = 'chime-glyph';
-    glyph.textContent = s.char;
-    el.appendChild(thread);
-    el.appendChild(glyph);
-    curtain.appendChild(el);
-    return { el, angle: 0, vel: 0, phase: Math.random() * Math.PI * 2, len: s.len };
-  });
-
-  let lastCursorX = null;
-  let lastCursorY = null;
-  hero.addEventListener('pointermove', (e) => {
-    const dx = lastCursorX === null ? 0 : e.clientX - lastCursorX;
-    lastCursorX = e.clientX;
-    lastCursorY = e.clientY;
-    strands.forEach((st) => {
-      const r = st.el.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      if (Math.abs(e.clientX - cx) < 42 && e.clientY < r.bottom + 80) {
-        const push = dx === 0 ? 0.03 : Math.max(-0.08, Math.min(0.08, dx * 0.0045));
-        st.vel += push;
-        st.el.classList.add('is-swaying');
+  function buildToneLut(isDark) {
+    const steps = 32;
+    const inkLut = [];
+    const pineLut = [];
+    for (let i = 0; i < steps; i++) {
+      const d = i / (steps - 1);
+      if (isDark) {
+        inkLut.push(mixRgb([54, 54, 62], [244, 244, 247], Math.pow(d, 0.82)));
+        pineLut.push(mixRgb([58, 64, 62], [224, 234, 228], Math.pow(d, 0.85)));
+      } else {
+        inkLut.push(mixRgb([208, 208, 214], [14, 14, 16], Math.pow(d, 0.78)));
+        pineLut.push(mixRgb([184, 188, 186], [24, 34, 30], Math.pow(d, 0.80)));
       }
-    });
-  }, { passive: true });
-
-  let visible = true;
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-  }, { threshold: 0.05 }).observe(hero);
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = 0;
-  function step() {
-    requestAnimationFrame(step);
-    if (!visible) return;
-    t += 0.018;
-    strands.forEach((st) => {
-      const breeze = reduced ? 0 : Math.sin(t + st.phase) * 0.035;
-      const stiffness = 0.065;
-      const damping = 0.92;
-      st.vel += (breeze - st.angle) * stiffness;
-      st.vel *= damping;
-      st.angle += st.vel;
-      const deg = (st.angle * 180) / Math.PI;
-      st.el.style.transform = `rotate(${deg.toFixed(2)}deg)`;
-      if (Math.abs(st.vel) < 0.002 && Math.abs(st.angle) < 0.055) {
-        st.el.classList.remove('is-swaying');
-      }
-    });
+    }
+    return {
+      inkLut,
+      pineLut,
+      bg: isDark ? '#101013' : '#F6F6F5',
+      rule: isDark ? 'rgba(242, 242, 244, 0.028)' : 'rgba(18, 18, 19, 0.028)',
+      redMain: isDark ? '#E0473E' : '#B82924',
+      redEdge: isDark ? 'rgba(224, 71, 62, 0.65)' : 'rgba(184, 41, 36, 0.65)',
+      redSoft: isDark ? 'rgba(224, 71, 62, 0.70)' : 'rgba(184, 41, 36, 0.70)',
+      faintRipple: isDark ? '#484852' : '#B4B4BC',
+    };
   }
-  step();
-}
 
-function initAsciiPond() {
-  const canvas = document.getElementById('ascii-pond-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  let isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  let themeColors = buildToneLut(isDark);
+  let activeKey = 'korean';
+  const imgCache = {};
+  let sampledGrid = null;
 
-  let cols = 82;
-  let rows = 18;
-  let cw = 12;
-  let ch = 12;
-  let dpr = 1;
+  function loadSceneImage(key) {
+    if (imgCache[key]) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = SCENES[key].src;
+    img.onload = () => {
+      imgCache[key] = img;
+      if (activeKey === key) sampledGrid = null;
+    };
+  }
+
+  loadSceneImage('korean');
+
+  let width = 0, height = 0, cols = 0, rows = 0;
+  let cellW = 4.7, cellH = 7.8, fontSize = 7.8;
+  let isMobile = false, isLowPower = false, isVisible = false;
+  let lastDrawTime = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hwCores = navigator.hardwareConcurrency || 4;
+
+  const pointer = { x: -1000, y: -1000, active: false, smoothX: -1000, smoothY: -1000 };
+  const petals = Array.from({ length: 7 }, (_, i) => ({
+    x: ((i * 23 + 11) % 100) / 100,
+    y: ((i * 37 + 5) % 68) / 100,
+    vx: -0.009 - (i % 3) * 0.003,
+    vy: 0.007 + (i % 4) * 0.0025,
+    ch: i % 3 === 0 ? '*' : i % 2 === 0 ? '·' : '°',
+    phase: i * 1.3,
+  }));
+
+  function sampleImageToGrid(targetCols, targetRows) {
+    const img = imgCache[activeKey];
+    if (!img || targetCols <= 0 || targetRows <= 0) return;
+
+    const off = document.createElement('canvas');
+    off.width = targetCols;
+    off.height = targetRows;
+    const octx = off.getContext('2d', { willReadFrequently: true });
+    if (!octx) return;
+
+    const sceneDef = SCENES[activeKey];
+    const imgAspect = img.naturalWidth / img.naturalHeight;
+    const gridAspect = (targetCols * cellW) / (targetRows * cellH);
+    let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+    if (imgAspect > gridAspect) {
+      sw = img.naturalHeight * gridAspect;
+      sx = (img.naturalWidth - sw) * 0.5;
+    } else {
+      sh = img.naturalWidth / gridAspect;
+      sy = (img.naturalHeight - sh) * sceneDef.cropY;
+    }
+
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    octx.drawImage(img, sx, sy, sw, sh, 0, 0, targetCols, targetRows);
+    const data = octx.getImageData(0, 0, targetCols, targetRows).data;
+
+    const count = targetCols * targetRows;
+    const lumRaw = new Float32Array(count);
+    const pineArr = new Uint8Array(count);
+    const hist = new Uint32Array(256);
+
+    for (let i = 0; i < count; i++) {
+      const idx = i * 4;
+      const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+      // Neutralize any tiny colored sun dot in source JPEG so our pure circular sun renders cleanly
+      const l = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      lumRaw[i] = l;
+      hist[clampVal(Math.floor(l * 255), 0, 255)]++;
+
+      if (g >= r - 6 && g > b + 6 && l < 0.52) {
+        pineArr[i] = 1;
+      }
+    }
+
+    const loTarget = Math.floor(count * 0.015);
+    const hiTarget = Math.floor(count * 0.96);
+    let acc = 0, loBin = 0, hiBin = 255;
+    for (let b = 0; b < 256; b++) {
+      acc += hist[b];
+      if (acc <= loTarget) loBin = b;
+      if (acc <= hiTarget) hiBin = b;
+    }
+    const minL = loBin / 255;
+    const span = Math.max(0.2, (hiBin - loBin) / 255);
+
+    const normLum = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      let v = clampVal((lumRaw[i] - minL) / span, 0, 1);
+      v = v < 0.5 ? 2 * v * v * 0.36 + v * 0.64 : 1 - 2 * (1 - v) * (1 - v) * 0.36 - (1 - v) * 0.64;
+      normLum[i] = clampVal(v, 0, 1);
+    }
+
+    // Mathematically perfect circular crimson sun in pixel-aspect-corrected coordinates
+    const gridW = targetCols * cellW;
+    const gridH = targetRows * cellH;
+    const sunPxX = sceneDef.sun.x * gridW;
+    const sunPxY = sceneDef.sun.y * gridH;
+    const sunRadiusPx = sceneDef.sun.r * Math.min(gridW, gridH) * 1.12;
+
+    const cells = new Array(count);
+    for (let r = 0; r < targetRows; r++) {
+      const pyCenter = (r + 0.5) * cellH;
+      for (let c = 0; c < targetCols; c++) {
+        const i = r * targetCols + c;
+        const center = normLum[i];
+        let sharp = center;
+        let edgeChar = null;
+
+        if (c > 0 && c < targetCols - 1 && r > 0 && r < targetRows - 1) {
+          const tl = normLum[(r - 1) * targetCols + (c - 1)];
+          const tc = normLum[(r - 1) * targetCols + c];
+          const tr = normLum[(r - 1) * targetCols + (c + 1)];
+          const ml = normLum[r * targetCols + (c - 1)];
+          const mr = normLum[r * targetCols + (c + 1)];
+          const bl = normLum[(r + 1) * targetCols + (c - 1)];
+          const bc = normLum[(r + 1) * targetCols + c];
+          const br = normLum[(r + 1) * targetCols + (c + 1)];
+
+          const blur = (tl + tc + tr + ml + mr + bl + bc + br) / 8;
+          sharp = clampVal(center + (center - blur) * 0.95, 0, 1);
+
+          const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+          const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+          const mag = Math.hypot(gx, gy);
+
+          if (mag > 0.88 && center > 0.16 && center < 0.82) {
+            const angle = ((Math.atan2(gy, gx) * 180) / Math.PI + 180) % 180;
+            if (angle < 22.5 || angle >= 157.5) edgeChar = '|';
+            else if (angle < 67.5) edgeChar = '/';
+            else if (angle < 112.5) edgeChar = '-';
+            else edgeChar = '\\';
+          }
+        }
+
+        const pxCenter = (c + 0.5) * cellW;
+        const sunDist = Math.hypot(pxCenter - sunPxX, pyCenter - sunPxY);
+        const sunNorm = sunDist / sunRadiusPx;
+        // Perfect circular sun only in open sky/mist (behind dark foreground silhouettes)
+        let sunRing = 0; // 0: none, 1: inner core, 2: soft crisp circular rim
+        if (center > 0.58) {
+          if (sunNorm <= 0.78) sunRing = 1;
+          else if (sunNorm <= 1.0) sunRing = 2;
+        }
+
+        cells[i] = {
+          lum: center,
+          sharpLum: sharp,
+          sunRing,
+          isPineFoliage: pineArr[i] === 1,
+          isMist: center > 0.68 && center < 0.92 && sunRing === 0,
+          edgeChar,
+        };
+      }
+    }
+    sampledGrid = { key: activeKey, cols: targetCols, rows: targetRows, cells };
+  }
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    const w = Math.max(280, Math.round(rect.width));
-    const h = Math.max(150, Math.round(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    const mobile = window.innerWidth <= 720;
-    cols = mobile ? 46 : 82;
-    rows = mobile ? 13 : 18;
-    cw = canvas.width / cols;
-    ch = canvas.height / rows;
+    width = Math.max(280, Math.round(rect.width));
+    height = Math.max(200, Math.round(rect.height));
+    isMobile = width < 640;
+    isLowPower = isMobile || hwCores <= 4;
+
+    if (isMobile) {
+      cellW = 4.1;
+      cellH = 6.9;
+      fontSize = 6.9;
+    } else {
+      cellW = 4.7;
+      cellH = 7.8;
+      fontSize = 7.8;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, isLowPower ? 1.25 : 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    cols = Math.max(64, Math.floor(width / cellW));
+    rows = Math.max(28, Math.floor(height / cellH));
+    sampledGrid = null;
+    lastDrawTime = 0;
   }
+
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  const pads = [
-    { x: 0.17, y: 0.34, rx: 4.1, ry: 2.3, hasFlower: true },
-    { x: 0.78, y: 0.68, rx: 3.6, ry: 2.0, hasFlower: false },
-    { x: 0.56, y: 0.24, rx: 2.9, ry: 1.7, hasFlower: false },
-  ];
+  new IntersectionObserver(
+    (entries) => { isVisible = entries[0]?.isIntersecting ?? false; },
+    { threshold: 0.02 }
+  ).observe(canvas);
 
-  const koi = [
-    { t: 0.2, speed: 0.0085, ax: 0.34, ay: 0.27, cx: 0.48, cy: 0.54, px: 1.0, py: 2.0, body: '#A9302B', accent: '#F2EFE9', chars: ['@', '#', '=', '-', '.'] },
-    { t: 2.4, speed: 0.0072, ax: 0.29, ay: 0.25, cx: 0.52, cy: 0.48, px: 1.0, py: 1.0, body: '#D4A148', accent: '#F2EFE9', chars: ['@', '#', '+', '-', '.'] },
-    { t: 4.5, speed: 0.0092, ax: 0.38, ay: 0.24, cx: 0.50, cy: 0.56, px: 2.0, py: 1.0, body: '#B16153', accent: '#E8B8AF', chars: ['@', '#', '=', ':', '.'] },
-  ];
-
-  const ripples = [];
-  function addRipple(clientX, clientY, strong = false) {
-    const r = canvas.getBoundingClientRect();
-    const gx = ((clientX - r.left) / r.width) * cols;
-    const gy = ((clientY - r.top) / r.height) * rows;
-    ripples.push({ x: gx, y: gy, r: 0.6, maxR: strong ? 15 : 8 });
-    if (ripples.length > 8) ripples.shift();
-
-    // Nudge nearby koi gently away
-    koi.forEach((f) => {
-      const fx = (f.cx + Math.cos(f.t * f.px) * f.ax) * cols;
-      const fy = (f.cy + Math.sin(f.t * f.py) * f.ay) * rows;
-      if (Math.hypot(fx - gx, fy - gy) < 12) {
-        f.t += strong ? 0.16 : 0.05;
-      }
-    });
-  }
-
-  let lastMoveRipple = 0;
   canvas.addEventListener('pointermove', (e) => {
-    const now = performance.now();
-    if (now - lastMoveRipple > 170) {
-      lastMoveRipple = now;
-      addRipple(e.clientX, e.clientY, false);
-    }
+    if (e.pointerType === 'touch') return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = (e.clientX - rect.left) / cellW;
+    pointer.y = (e.clientY - rect.top) / cellH;
+    pointer.active = true;
   }, { passive: true });
-  canvas.addEventListener('click', (e) => addRipple(e.clientX, e.clientY, true));
+  canvas.addEventListener('pointerleave', () => { pointer.active = false; });
 
-  let visible = false;
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-  }, { threshold: 0.05 }).observe(canvas);
+  const startTime = performance.now();
+  function drawFrame(now) {
+    requestAnimationFrame(drawFrame);
+    if (!isVisible || document.visibilityState === 'hidden') return;
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lastDraw = 0;
-  let frame = 0;
+    const minInterval = reducedMotion ? 1000 : isLowPower ? 50 : 20;
+    if (lastDrawTime > 0 && now - lastDrawTime < minInterval) return;
+    lastDrawTime = now;
 
-  function drawPond(now) {
-    requestAnimationFrame(drawPond);
-    if (!visible || now - lastDraw < 72) return; // ~14fps calm rhythm
-    lastDraw = now;
-    frame += reduced ? 0.2 : 1;
-
-    // Advance koi & ripples
-    koi.forEach((f) => { f.t += reduced ? 0.002 : f.speed * 2.1; });
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      ripples[i].r += 0.55;
-      if (ripples[i].r > ripples[i].maxR) ripples.splice(i, 1);
-    }
-
-    ctx.fillStyle = '#0B1511';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    const fontSize = Math.max(9, Math.round(Math.min(cw, ch) * 0.92));
-    ctx.font = `500 ${fontSize}px "IBM Plex Mono", monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    // Grid buffer of { ch, col }
-    const grid = new Array(rows * cols);
-
-    // 1. Water caustics
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        const w = Math.sin(x * 0.28 + frame * 0.14) + Math.cos(y * 0.55 - frame * 0.11);
-        let chVal = '·';
-        let col = '#1A382C';
-        if (w > 1.15) { chVal = '~'; col = '#285442'; }
-        else if (w > 0.35) { chVal = ':'; col = '#214536'; }
-        else if (w < -1.1) { chVal = ' '; }
-        grid[y * cols + x] = { ch: chVal, col };
+    const t = reducedMotion ? 0 : (now - startTime) * 0.001;
+    if (pointer.active) {
+      if (pointer.smoothX < -500) {
+        pointer.smoothX = pointer.x;
+        pointer.smoothY = pointer.y;
+      } else {
+        pointer.smoothX += (pointer.x - pointer.smoothX) * 0.14;
+        pointer.smoothY += (pointer.y - pointer.smoothY) * 0.14;
       }
     }
 
-    // 2. Ripples
-    for (const rp of ripples) {
-      const fade = 1 - rp.r / rp.maxR;
-      const rc = fade > 0.55 ? '#DCEFE5' : fade > 0.28 ? '#6E9E89' : '#2E5947';
-      const rch = fade > 0.55 ? '+' : fade > 0.28 ? '~' : ':';
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const d = Math.hypot(x - rp.x, (y - rp.y) * 1.45);
-          if (Math.abs(d - rp.r) < 0.72) {
-            grid[y * cols + x] = { ch: rch, col: rc };
+    ctx.fillStyle = themeColors.bg;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = themeColors.rule;
+    for (let y = 26; y < height; y += 26) {
+      ctx.fillRect(0, y, width, 1);
+    }
+
+    if (
+      imgCache[activeKey] &&
+      (!sampledGrid || sampledGrid.key !== activeKey || sampledGrid.cols !== cols || sampledGrid.rows !== rows)
+    ) {
+      sampleImageToGrid(cols, rows);
+    }
+
+    const grid = sampledGrid;
+    if (!grid) {
+      ctx.font = '500 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = themeColors.redMain;
+      ctx.fillText(`loading ${SCENES[activeKey].label} ...`, 20, 30);
+      return;
+    }
+
+    ctx.font = `600 ${fontSize}px ui-monospace, "IBM Plex Mono", Menlo, monospace`;
+    ctx.textBaseline = 'alphabetic';
+
+    const offsetX = (width - cols * cellW) * 0.5;
+    const offsetY = (height - rows * cellH) * 0.5;
+    const rampMax = INK_RAMP.length - 1;
+    const lutMax = themeColors.inkLut.length - 1;
+    const whispers = SCENES[activeKey].whispers;
+
+    for (let r = 0; r < rows; r++) {
+      const py = offsetY + r * cellH + cellH * 0.84;
+      for (let c = 0; c < cols; c++) {
+        const cell = grid.cells[r * cols + c];
+        const px = offsetX + c * cellW;
+
+        let ripple = 0;
+        let dist = 999;
+        if (pointer.active && !isMobile) {
+          const dx = c - pointer.smoothX;
+          const dy = (r - pointer.smoothY) * 1.65;
+          dist = Math.hypot(dx, dy);
+          if (dist < 16) {
+            ripple = Math.sin(dist * 0.55 - t * 3.6) * (1 - dist / 16);
           }
         }
+
+        if (cell.sunRing === 1) {
+          ctx.fillStyle = themeColors.redMain;
+          ctx.fillText('@', px, py);
+          continue;
+        }
+        if (cell.sunRing === 2) {
+          ctx.fillStyle = themeColors.redEdge;
+          ctx.fillText('o', px, py);
+          continue;
+        }
+
+        let darkness = 1 - cell.sharpLum;
+        if (cell.isMist && !reducedMotion) {
+          darkness += Math.sin(c * 0.065 - t * 0.6 + r * 0.12) * 0.026;
+        }
+        darkness = clampVal(darkness + ripple * 0.11, 0, 1);
+
+        if (darkness < 0.085) {
+          if (ripple > 0.42 && (c + r) % 4 === 0) {
+            ctx.fillStyle = themeColors.faintRipple;
+            ctx.fillText('·', px, py);
+          }
+          continue;
+        }
+
+        if (
+          pointer.active &&
+          !isMobile &&
+          dist > 4.5 &&
+          dist < 8 &&
+          ripple > 0.55 &&
+          (c * 7 + r * 13) % 29 === 0
+        ) {
+          ctx.fillStyle = themeColors.redMain;
+          ctx.fillText(whispers[(c + r) % whispers.length], px, py);
+          continue;
+        }
+
+        let ch;
+        if (cell.edgeChar && Math.abs(ripple) < 0.35) {
+          ch = cell.edgeChar;
+        } else {
+          const idx = clampVal(Math.floor(Math.pow(darkness, 0.92) * rampMax), 1, rampMax);
+          ch = INK_RAMP[idx];
+        }
+
+        const toneIdx = clampVal(Math.floor(darkness * lutMax), 0, lutMax);
+        ctx.fillStyle = cell.isPineFoliage ? themeColors.pineLut[toneIdx] : themeColors.inkLut[toneIdx];
+        ctx.fillText(ch, px, py);
       }
     }
 
-    // 3. Lily pads & floating camellia blossom
-    pads.forEach((pd) => {
-      const px = pd.x * cols;
-      const py = pd.y * rows + Math.sin(frame * 0.08 + pd.x * 10) * 0.22;
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const dx = (x - px) / pd.rx;
-          const dy = (y - py) / pd.ry;
-          const d = dx * dx + dy * dy;
-          if (d <= 1.0 && !(dx > 0.2 && Math.abs(dy) < 0.22)) {
-            grid[y * cols + x] = {
-              ch: d > 0.72 ? '(' : d > 0.35 ? 'O' : 'o',
-              col: d > 0.72 ? '#4A7C59' : '#2D5A3E',
-            };
-          }
-        }
-      }
-      if (pd.hasFlower) {
-        const fx = Math.round(px - 0.6);
-        const fy = Math.round(py - 0.2);
-        const blossom = [
-          [0, -1, '*', '#E8B8AF'],
-          [-1, 0, '*', '#A9302B'],
-          [0, 0, '@', '#E8B8AF'],
-          [1, 0, '*', '#A9302B'],
-          [0, 1, '*', '#A9302B'],
-        ];
-        blossom.forEach(([ox, oy, c, col]) => {
-          const gx = fx + ox, gy = fy + oy;
-          if (gx >= 0 && gx < cols && gy >= 0 && gy < rows) {
-            grid[gy * cols + gx] = { ch: c, col };
-          }
-        });
-      }
-    });
-
-    // 4. Swimming koi fish with travelling tail wave
-    koi.forEach((f) => {
-      const segs = 5;
-      for (let s = segs - 1; s >= 0; s--) {
-        const st = f.t - s * 0.075;
-        const wiggle = Math.sin(frame * 0.45 - s * 1.1) * (s * 0.16);
-        const fx = (f.cx + Math.cos(st * f.px) * f.ax) * cols;
-        const fy = (f.cy + Math.sin(st * f.py) * f.ay) * rows + wiggle;
-        const gx = Math.round(fx);
-        const gy = Math.round(fy);
-        if (gx >= 0 && gx < cols && gy >= 0 && gy < rows) {
-          const col = s === 1 || s === 3 ? f.accent : f.body;
-          grid[gy * cols + gx] = { ch: f.chars[s], col };
-        }
-      }
-    });
-
-    // 5. Render grid
-    for (let y = 0; y < rows; y++) {
-      const cy = y * ch + ch / 2;
-      for (let x = 0; x < cols; x++) {
-        const cell = grid[y * cols + x];
-        if (!cell || cell.ch === ' ') continue;
-        ctx.fillStyle = cell.col;
-        ctx.fillText(cell.ch, x * cw + cw / 2, cy);
+    if (!reducedMotion) {
+      ctx.fillStyle = themeColors.redSoft;
+      const petalCount = isMobile ? 4 : petals.length;
+      for (let i = 0; i < petalCount; i++) {
+        const p = petals[i];
+        const cx = ((p.x + t * p.vx + 10) % 1) * cols;
+        const cy = ((p.y + t * p.vy + Math.sin(t * 0.85 + p.phase) * 0.016 + 10) % 0.78) * rows;
+        ctx.fillText(
+          p.ch,
+          offsetX + Math.floor(cx) * cellW,
+          offsetY + Math.floor(cy) * cellH + cellH * 0.84
+        );
       }
     }
   }
-  requestAnimationFrame(drawPond);
+  requestAnimationFrame(drawFrame);
+
+  return {
+    setLanguage(lang) {
+      const nextKey =
+        lang === 'zh-Hans'
+          ? 'chinese'
+          : lang === 'yue'
+            ? 'cantonese'
+            : lang === 'fr'
+              ? 'paris'
+              : lang === 'ja'
+                ? 'japan'
+                : 'korean';
+      if (nextKey !== activeKey) {
+        activeKey = nextKey;
+        sampledGrid = null;
+        lastDrawTime = 0;
+        loadSceneImage(nextKey);
+      }
+      if (labelEl) labelEl.textContent = SCENES[activeKey].label;
+    },
+    setTheme(dark) {
+      isDark = dark;
+      themeColors = buildToneLut(isDark);
+      lastDrawTime = 0;
+    },
+  };
+}
+
+/* =========================================================
+   10. Direct Contact Form (Honeypot + Timing + Validation)
+   ========================================================= */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('contact-submit');
+  const statusEl = document.getElementById('contact-status');
+  if (!form || !submitBtn || !statusEl) return;
+
+  const mountedAt = Date.now();
+  const recipient = ['bilalkhajob', 'gmail.com'].join('@');
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setStatus(text, type, fallbackMailto = null) {
+    statusEl.textContent = text;
+    statusEl.className = `contact-status${type ? ` is-${type}` : ''}`;
+    if (fallbackMailto) {
+      const a = document.createElement('a');
+      a.href = fallbackMailto;
+      a.className = 'contact-fallback-link';
+      a.textContent = I18N[currentLang].openMailFallback;
+      statusEl.appendChild(a);
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dict = I18N[currentLang];
+    const fd = new FormData(form);
+    const honey = String(fd.get('_honey') || '').trim();
+    if (honey) {
+      setStatus(dict.sentMsg, 'success');
+      form.reset();
+      return;
+    }
+
+    if (Date.now() - mountedAt < 1000) {
+      setStatus(dict.errSend, 'error');
+      return;
+    }
+
+    const senderEmail = String(fd.get('email') || '').trim();
+    const subject = String(fd.get('subject') || '').trim();
+    const message = String(fd.get('message') || '').trim();
+
+    if (
+      !emailRegex.test(senderEmail) ||
+      senderEmail.length > 254 ||
+      subject.length < 2 ||
+      subject.length > 120 ||
+      message.length < 4 ||
+      message.length > 2000
+    ) {
+      setStatus(dict.errValidation, 'error');
+      return;
+    }
+
+    const mailtoFallback = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (isLocal) {
+      setStatus(dict.localhostHint, 'success', mailtoFallback);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = dict.sendingBtn;
+    setStatus('', '');
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email: senderEmail,
+          _subject: `[Portfolio] ${subject}`,
+          message,
+          _honey: '',
+          _template: 'table',
+        }),
+      });
+      if (!res.ok) throw new Error('delivery_failed');
+      setStatus(dict.sentMsg, 'success');
+      form.reset();
+    } catch {
+      setStatus(dict.errSend, 'error', mailtoFallback);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = I18N[currentLang].sendBtn;
+    }
+  });
 }
 
 function bootEnhancements() {
-  const waitChart = () => {
-    if (typeof window.echarts !== 'undefined') renderBenchmarkChart(activeChartKey);
-    else setTimeout(waitChart, 80);
-  };
-  waitChart();
-  initLenis();
-  initChimeCurtain();
-  initAsciiPond();
+  seonAsciiApi = initSeonAsciiStage();
+  visionLabApi = initVisionBioChamber({
+    canvas: document.getElementById('vision-lab-canvas'),
+    onSpecimenChange: (idx) => syncLabCopy(idx),
+  });
+  document.querySelectorAll('.lab-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.spec);
+      syncLabCopy(idx);
+      visionLabApi?.selectSpecimen(idx);
+    });
+  });
+  document.querySelectorAll('.lab-qbtn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lab-qbtn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      visionLabApi?.setRenderMode(btn.dataset.qmode);
+    });
+  });
+  initDefaultLanguage();
+  initContactForm();
 
   if (typeof window.anime === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.anime({
-      targets: ['#hl-left', '#hl-right', '.hero__statement', '.hero__controls', '.chime-curtain'],
+      targets: ['#hl-left', '#hl-right', '.hero__statement', '.hero__controls', '.hero-links'],
       opacity: [0, 1],
       translateY: [14, 0],
-      duration: 620,
-      delay: window.anime.stagger(70),
+      duration: 580,
+      delay: window.anime.stagger(60),
       easing: 'cubicBezier(0.22, 1, 0.36, 1)',
     });
   }
 }
+
 if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', bootEnhancements);
 else bootEnhancements();

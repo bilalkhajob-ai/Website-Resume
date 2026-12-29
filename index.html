@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bilal Khafifi Azzaoui — Vision, Software &amp; Cosmetics</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%23F2EFE9' stroke='%23A9302B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23A9302B'%3EB%3C/text%3E%3C/svg%3E" />
+  <title>Bilal Khafifi Azzaoui | Vision, Software &amp; Cosmetics</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%23FCFCFB' stroke='%23B82924' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23B82924'%3EB%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Bilal Khafifi Azzaoui. M1 Vision &amp; Intelligent Machines in Paris. C++, Python, AI, Computer Vision, and Cosmetics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261219" />
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261229c" />
+  <script type="module" src="https://ascii.rest/ascii.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
   <script type="importmap">
     {
       "imports": {
@@ -34,7 +33,7 @@
 
   <!-- Minimal Top Header -->
   <header class="header">
-    <a href="#hero" class="monogram" aria-label="Home" data-cursor="TOP">
+    <a href="#hero" class="monogram" aria-label="Home">
       <span class="seal" aria-hidden="true">비</span>
       <span class="monogram__name">Bilal</span>
     </a>
@@ -50,15 +49,17 @@
         <button type="button" class="lang-btn" data-lang="ko">한</button>
         <button type="button" class="lang-btn" data-lang="ja">日</button>
         <button type="button" class="lang-btn" data-lang="zh-Hans">中</button>
+        <button type="button" class="lang-btn" data-lang="yue">粵</button>
       </div>
 
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" data-cursor="THEME">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode">
         <span id="theme-icon">◐</span>
       </button>
 
       <nav class="nav" aria-label="Primary">
-        <button type="button" class="nav__canvas-btn" id="open-canvas-btn" data-i18n="navCanvas" data-cursor="2D">Canvas</button>
+        <button type="button" class="nav__canvas-btn" id="open-canvas-btn" data-i18n="navCanvas">Canvas</button>
         <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#lab" data-i18n="navLab">Lab</a>
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#elsewhere" data-i18n="navContact">Contact</a>
       </nav>
@@ -70,20 +71,45 @@
   <main>
     <!-- 1. FULL-VIEWPORT GALLERY HERO -->
     <section id="hero" class="hero">
-      <canvas id="sculpture-canvas" aria-label="Interactive 3D sculpture"></canvas>
-      <canvas id="sculpture-fx-canvas" aria-hidden="true"></canvas>
-
-      <!-- Hairline Telemetry HUD (@yourpavannn inspired) -->
+      <!-- Hairline Telemetry HUD -->
       <div class="hero-hud" id="hero-hud" aria-hidden="true">X 0.500 · Y 0.500</div>
 
-      <!-- Interactive Character Wind-Chime Strands (@marina_uiux Chimes inspired) -->
-      <div class="chime-curtain" id="chime-curtain" aria-hidden="true"></div>
+      <!-- Quick Profile Links (GitHub, LinkedIn, CV) -->
+      <div class="hero-links" aria-label="Quick profile links">
+        <a href="https://github.com/bilalkhajob-ai" target="_blank" rel="noopener" class="hero-link" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/bilal-khafifi-azzaoui-80a462335/" target="_blank" rel="noopener" class="hero-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="assets/CV_Bilal_Khafifi_Azzaoui.pdf" target="_blank" rel="noopener" class="hero-link" aria-label="Resume PDF">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+          <span data-i18n="cvShort">CV</span>
+        </a>
+      </div>
 
       <div class="hero__top-spacer"></div>
 
       <div class="hero__headline" aria-hidden="true">
         <span class="hl-sans" id="hl-left" data-i18n="heroLeft">Vision &amp; AI</span>
         <span class="hl-serif" id="hl-right" data-i18n="heroRight">Cosmetics</span>
+      </div>
+
+      <!-- Dedicated 3D + High-Res ASCII Stage (consistent across Desktop & Mobile) -->
+      <div class="hero__stage" id="hero-stage">
+        <canvas id="sculpture-canvas" aria-label="Interactive 3D sculpture"></canvas>
+        <canvas id="sculpture-fx-canvas" aria-hidden="true"></canvas>
       </div>
 
       <div class="hero__bottom">
@@ -99,18 +125,16 @@
             <span class="smode-sep" aria-hidden="true">/</span>
             <button type="button" class="smode-btn" data-finish="1">ASCII</button>
             <span class="smode-sep" aria-hidden="true">/</span>
-            <button type="button" class="smode-btn" data-finish="2">Pixel</button>
+            <button type="button" class="smode-btn" data-finish="2">Crimson</button>
             <span class="smode-sep" aria-hidden="true">/</span>
-            <button type="button" class="smode-btn" data-finish="3">Camellia</button>
-            <span class="smode-sep" aria-hidden="true">/</span>
-            <button type="button" class="smode-btn" data-finish="4">Mesh</button>
+            <button type="button" class="smode-btn" data-finish="3">Mesh</button>
           </div>
           <a href="#work" class="scroll-cue">01 / 08 ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. WORK: 3D Fanned Coverflow Stage (huyml.co × bartocieczek.com) + iOS Folders (bymayo.co.uk) -->
+    <!-- 2. WORK: Streamlined 3D Fanned Coverflow + 2D Canvas + ECharts -->
     <section id="work" class="work reveal">
       <div class="work__header">
         <div class="work__title-wrap">
@@ -118,10 +142,9 @@
           <h2 class="work__heading" data-i18n-html="workHeading">Projects &amp; <em>Cosmetics Lab</em></h2>
         </div>
 
-        <!-- Mini 3D Sculptural Cosmetics Serum Flacon -->
-        <div class="serum-3d-wrap" aria-hidden="true">
-          <canvas id="serum-3d-canvas"></canvas>
-          <span class="mono-label serum-3d-label">SERUM · 3D</span>
+        <!-- bas3line/ascii optical wave-interference piece -->
+        <div class="ascii-accent" aria-hidden="true">
+          <ascii-art piece="wave-interference" mono></ascii-art>
         </div>
       </div>
 
@@ -134,17 +157,17 @@
           <button type="button" class="filter-tab" data-filter="data" data-i18n="filterData">Data Science (4)</button>
         </div>
 
-        <button type="button" class="text-action" id="open-canvas-btn-2" data-i18n="openCanvas" data-cursor="2D">Open 2D Canvas ↗</button>
+        <button type="button" class="text-action" id="open-canvas-btn-2" data-i18n="openCanvas">Open 2D Canvas ↗</button>
       </div>
 
       <!-- 3D Perspective Fanned Stage -->
       <div class="coverflow" id="coverflow">
         <div class="coverflow__stage-wrap">
-          <button type="button" class="cf-side-arrow cf-side-arrow--left" id="cf-prev" aria-label="Previous project" data-cursor="PREV">‹</button>
+          <button type="button" class="cf-side-arrow cf-side-arrow--left" id="cf-prev" aria-label="Previous project">‹</button>
           <div class="coverflow__stage" id="coverflow-stage">
             <!-- Persistent 3D cards animated smoothly via class updates -->
           </div>
-          <button type="button" class="cf-side-arrow cf-side-arrow--right" id="cf-next" aria-label="Next project" data-cursor="NEXT">›</button>
+          <button type="button" class="cf-side-arrow cf-side-arrow--right" id="cf-next" aria-label="Next project">›</button>
         </div>
 
         <div class="cf-dots" id="cf-dots" aria-label="Project slide indicators"></div>
@@ -162,55 +185,55 @@
             <p class="cf-blurb" id="cf-blurb"></p>
             <div class="cf-meta-row">
               <div class="cf-swatches" id="cf-swatches"></div>
-              <button type="button" class="text-action" id="cf-open-btn" data-i18n="openNotes" data-cursor="OPEN">Open notes ↗</button>
+              <button type="button" class="text-action" id="cf-open-btn" data-i18n="openNotes">Open notes ↗</button>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- ByMayo-Inspired Interactive Collections / Folders -->
-      <div class="collections">
-        <div class="collections__head">
-          <span class="mono-label" data-i18n="collectionsLabel">Collections · click a folder to browse</span>
+    <!-- 2.5. INTERACTIVE PIXEL 3D VISION x COSMETICS BIO-CHAMBER -->
+    <section id="lab" class="lab reveal">
+      <div class="lab__header">
+        <div>
+          <span class="mono-label" data-i18n="labKicker">INTERACTIVE 3D SPECIMEN · THREE.JS PIXEL SHADER</span>
+          <h2 class="lab__heading" data-i18n-html="labHeading">Cosmetics &amp; <em>Vision Lab</em></h2>
         </div>
-        <div class="folders-grid" id="folders-grid">
-          <!-- 3 glossy iOS-style folders rendered by script.js -->
+
+        <div class="lab-pills" role="tablist" aria-label="Select bio-cosmetic specimen">
+          <button type="button" class="lab-pill is-active" data-spec="0">
+            <span class="lab-pill__dot" style="background:#ff4d8d"></span>
+            <span data-i18n="labPill0">01 Camellia CV</span>
+          </button>
+          <button type="button" class="lab-pill" data-spec="1">
+            <span class="lab-pill__dot" style="background:#ffb830"></span>
+            <span data-i18n="labPill1">02 CIE Lab ITA°</span>
+          </button>
+          <button type="button" class="lab-pill" data-spec="2">
+            <span class="lab-pill__dot" style="background:#38d9ff"></span>
+            <span data-i18n="labPill2">03 INCI OCR</span>
+          </button>
         </div>
       </div>
 
-      <!-- Compact Real Apache ECharts Lab Specimen (Fashion-MNIST Verified Metrics) -->
-      <div class="bench-block">
-        <div class="bench-block__head">
-          <div>
-            <span class="mono-label code-tag"><span class="code-dot"></span>fashion-mnist.py · <span data-i18n="benchLabel">Live data</span></span>
-            <h3 class="bench-block__title" id="chart-title">Test accuracy by architecture</h3>
-          </div>
-          <div class="bench-tabs" role="tablist" aria-label="Benchmark chart view">
-            <button type="button" class="bench-tab is-active" data-chart="models" data-i18n="tabModels">Models</button>
-            <button type="button" class="bench-tab" data-chart="dropout" data-i18n="tabDropout">Dropout</button>
-            <button type="button" class="bench-tab" data-chart="lr" data-i18n="tabLr">Learning rate</button>
-            <button type="button" class="bench-tab" data-chart="batch" data-i18n="tabBatch">Batch size</button>
+      <div class="lab-frame">
+        <div class="lab-frame__bar">
+          <span class="mono-label code-tag"><span class="code-dot" id="lab-bar-dot"></span>vision-chamber.three.js</span>
+          <div class="lab-frame__bar-right">
+            <span class="mono-label lab-frame__metric" id="lab-metric">CAM-01 · SEGMENTATION 98.4%</span>
+            <div class="lab-quality" role="group" aria-label="Render quality mode">
+              <button type="button" class="lab-qbtn is-active" data-qmode="hd">HD</button>
+              <span class="lab-qsep" aria-hidden="true">/</span>
+              <button type="button" class="lab-qbtn" data-qmode="pixel">Pixel</button>
+            </div>
           </div>
         </div>
-        <div class="bench-block__body">
-          <div id="benchmark-chart" class="bench-canvas" role="img" aria-label="Apache ECharts Fashion-MNIST accuracy benchmark"></div>
-          <div class="bench-facts">
-            <div class="bench-fact">
-              <span class="mono-label" data-i18n="statBestLabel">Best accuracy</span>
-              <strong>89.20%</strong>
-              <span class="bench-fact__sub" data-i18n="statBestDelta">+4.52 pts vs Softmax</span>
-            </div>
-            <div class="bench-fact">
-              <span class="mono-label" data-i18n="statParamsLabel">CNN params</span>
-              <strong>225,034</strong>
-              <span class="bench-fact__sub" data-i18n="statParamsDelta">10,112 fewer than MLP B</span>
-            </div>
-            <div class="bench-fact">
-              <span class="mono-label" data-i18n="statDatasetLabel">Test split</span>
-              <strong>10,000</strong>
-              <span class="bench-fact__sub">28×28 grayscale · Keras</span>
-            </div>
-          </div>
+        <div class="lab-stage">
+          <canvas id="vision-lab-canvas" aria-label="Interactive 3D pixel art cosmetics and computer vision bio chamber with holographic telemetry"></canvas>
+        </div>
+        <div class="lab-frame__foot">
+          <strong class="lab-spec-title" id="lab-spec-title">Camellia Botanical Segmentation</strong>
+          <p class="lab-spec-note" id="lab-spec-note">Real time pixel contour tracking of botanical extract emulsions and cellular light scattering inside an optical glass chamber.</p>
         </div>
       </div>
     </section>
@@ -231,34 +254,53 @@
 
         <div class="about__right">
           <p class="about__intro" data-i18n="aboutIntro">
-            After a Bachelor in Data Science and two internships inside French cosmetics companies,
+            After a Bachelor of Science (B.Sc.) in Data Science and two internships inside French cosmetics companies,
             I joined the M1 Vision &amp; Intelligent Machines (VMI) program at Université Paris Cité.
-            I care about clean object-oriented architecture, readable code, and building computer vision
-            tools that respect the nuance of real skin and cosmetic formulation.
+            I build clean object oriented software in C++ and Python, design my own apps, and work on
+            computer vision applied to skin and cosmetics.
           </p>
 
           <div class="ledger">
             <div class="ledger__row">
-              <span class="ledger__year">2026</span>
+              <span class="ledger__year" data-i18n="dateSeon">2026 · Present</span>
               <div class="ledger__info">
-                <h3>Fleurance Nature</h3>
-                <p data-i18n="expFleurance">Data &amp; Power BI Intern · Organic cosmetics. Migrated commercial reporting from Excel to Power BI on top of Sage X3 ERP, audited star-schema reliability and built DAX KPIs.</p>
+                <div class="ledger__head">
+                  <h3 data-i18n="titleSeon">SEON (선) · Founder</h3>
+                  <a href="https://seon.qo-weibuisness.workers.dev" target="_blank" rel="noopener" class="ledger__link" data-i18n="seonLink">Visit SEON ↗</a>
+                </div>
+                <p data-i18n="expSeon">Founder and developer of SEON, a minimalist Korean inspired focus app built natively for iPhone and Mac in Swift and SwiftUI (60 tick chronograph, 16 week habits, reminders, Live Activities, and 10,000 hour pace).</p>
               </div>
             </div>
 
             <div class="ledger__row">
-              <span class="ledger__year">2025</span>
+              <span class="ledger__year" data-i18n="dateVmi">Sep 2026 to Jun 2027</span>
               <div class="ledger__info">
-                <h3>Groupe Rocher</h3>
-                <p data-i18n="expRocher">Market Intelligence Intern · Global cosmetics. Analyzed cosmetic market data and produced competitive trend syntheses for marketing teams.</p>
+                <h3 data-i18n="titleVmi">Université Paris Cité · M1 VMI</h3>
+                <p data-i18n="expVmi">Master 1 Computer Science, Vision &amp; Intelligent Machines track. Computer Vision, Pattern Recognition, Signal &amp; Image Processing, OOP in C++ &amp; Python. Preparing an M2 exchange and a 2028 internship in South Korea.</p>
               </div>
             </div>
 
             <div class="ledger__row">
-              <span class="ledger__year">2026–28</span>
+              <span class="ledger__year" data-i18n="dateFleurance">Jun to Sep 2026</span>
               <div class="ledger__info">
-                <h3>Université Paris Cité · M1 VMI</h3>
-                <p data-i18n="expVmi">Computer Vision, Pattern Recognition, Signal &amp; Image Processing, OOP in C++ &amp; Python. Preparing M2 exchange and a 2028 internship in South Korea.</p>
+                <h3 data-i18n="titleFleurance">Fleurance Nature · Internship (Paris)</h3>
+                <p data-i18n="expFleurance">Data &amp; Power BI Consultant Intern in organic cosmetics. Migrated commercial reporting from Excel to Power BI on top of Sage X3 ERP, audited star schema reliability and built DAX KPIs.</p>
+              </div>
+            </div>
+
+            <div class="ledger__row">
+              <span class="ledger__year" data-i18n="dateRocher">Apr to Jul 2025</span>
+              <div class="ledger__info">
+                <h3 data-i18n="titleRocher">Groupe Rocher · Internship (Paris Area)</h3>
+                <p data-i18n="expRocher">Market Intelligence Intern in cosmetics. Analyzed cosmetic market data, structured KPIs, and produced competitive trend syntheses for local marketing teams.</p>
+              </div>
+            </div>
+
+            <div class="ledger__row">
+              <span class="ledger__year" data-i18n="dateBut">Sep 2023 to Jun 2026</span>
+              <div class="ledger__info">
+                <h3 data-i18n="titleBut">Université Paris Cité (IUT) · B.Sc. in Data Science</h3>
+                <p data-i18n="expBut">Three year Bachelor of Science in Data Science (Statistical Exploration &amp; Modeling track, IUT de Paris, Rives de Seine). Python, R, SQL, NoSQL, probability, data quality management, and BI dashboards.</p>
               </div>
             </div>
           </div>
@@ -270,29 +312,79 @@
         </div>
       </div>
 
-      <!-- Interactive Living Colored ASCII Koi Pond (@lucentride.studio living-pond.js inspired) -->
-      <div class="pond-specimen">
-        <div class="pond-specimen__bar">
-          <span class="mono-label code-tag"><span class="code-dot"></span>camellia-pond.js</span>
-          <span class="mono-label pond-hint" data-i18n="pondHint">Move or click to ripple</span>
+      <!-- SEON-Engine Language-Adaptive Interactive ASCII Art Canvas -->
+      <div class="ascii-scene">
+        <div class="ascii-scene__bar">
+          <span class="mono-label code-tag"><span class="code-dot"></span><span id="ascii-scene-name">seoul-hanok.ascii</span></span>
         </div>
-        <canvas id="ascii-pond-canvas" aria-label="Interactive generative ASCII koi pond"></canvas>
+        <canvas id="seon-ascii-canvas" aria-label="Interactive language-adaptive ASCII landscape"></canvas>
       </div>
     </section>
 
-    <!-- 4. ELSEWHERE + MINI 3D HALO RING -->
+    <!-- 4. CONTACT FORM + SOCIAL / CV LOGOS + MINI 3D HALO RING -->
     <section id="elsewhere" class="elsewhere reveal">
-      <div class="elsewhere__inner">
-        <div class="elsewhere__brand">
-          <canvas id="halo-3d-canvas" aria-hidden="true"></canvas>
-          <span class="mono-label" data-i18n="elsewhereLabel">ELSEWHERE</span>
+      <div class="contact__grid">
+        <div class="contact__left">
+          <div class="elsewhere__brand">
+            <canvas id="halo-3d-canvas" aria-hidden="true"></canvas>
+            <span class="mono-label" data-i18n="elsewhereLabel">CONTACT</span>
+          </div>
+          <h2 class="contact__title" data-i18n-html="contactTitle">Let's <em>talk.</em></h2>
+          <p class="contact__sub" data-i18n="contactSub">
+            Write a subject and message below to reach my inbox directly, without copying an email address.
+          </p>
+
+          <div class="social-links" aria-label="Social and Resume links">
+            <a href="https://github.com/bilalkhajob-ai" target="_blank" rel="noopener" class="social-pill" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/bilal-khafifi-azzaoui-80a462335/" target="_blank" rel="noopener" class="social-pill" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="assets/CV_Bilal_Khafifi_Azzaoui.pdf" target="_blank" rel="noopener" class="social-pill" aria-label="Resume PDF">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+              <span data-i18n="resumeLink">Resume (PDF)</span>
+            </a>
+          </div>
         </div>
-        <div class="elsewhere__links">
-          <a href="https://github.com/bilalkhajob-ai" target="_blank" rel="noopener" data-cursor="↗">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/bilal-khafifi-azzaoui-80a462335/" target="_blank" rel="noopener" data-cursor="↗">LinkedIn ↗</a>
-          <button type="button" id="copy-email" data-email="bilalkhajob@gmail.com" data-cursor="COPY">bilalkhajob@gmail.com</button>
-          <a href="assets/CV_Bilal_Khafifi_Azzaoui.pdf" target="_blank" rel="noopener" data-i18n="resumeLink" data-cursor="PDF">Resume (PDF) ↗</a>
-        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <!-- Anti-bot honeypot -->
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
+
+          <div class="contact-field">
+            <label for="cf-email" data-i18n="fieldEmail">Your email</label>
+            <input type="email" id="cf-email" name="email" maxlength="254" required autocomplete="email" placeholder="you@domain.com" />
+          </div>
+
+          <div class="contact-field">
+            <label for="cf-subject" data-i18n="fieldSubject">Subject</label>
+            <input type="text" id="cf-subject" name="subject" maxlength="120" required placeholder="Internship / Collaboration" />
+          </div>
+
+          <div class="contact-field">
+            <label for="cf-message" data-i18n="fieldMessage">Message</label>
+            <textarea id="cf-message" name="message" rows="4" maxlength="2000" required placeholder="Hello Bilal..."></textarea>
+          </div>
+
+          <div class="contact-actions">
+            <button type="submit" class="contact-submit" id="contact-submit" data-i18n="sendBtn">Send message →</button>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
 
       <footer class="footer">
@@ -308,20 +400,8 @@
       <span class="mono-label" data-i18n="dragHint">DRAG TO EXPLORE · CLICK ANY PIECE</span>
       <button type="button" class="spatial-close" id="close-canvas-btn" aria-label="Close 2D canvas">✕</button>
     </div>
-    <div class="spatial-stage" id="spatial-stage" data-cursor="DRAG">
+    <div class="spatial-stage" id="spatial-stage">
       <div class="spatial-world" id="spatial-world"></div>
-    </div>
-  </div>
-
-  <!-- BYMAYO-STYLE FOLDER MODAL -->
-  <div class="sheet-backdrop" id="folder-backdrop" aria-hidden="true">
-    <div class="sheet sheet--folder" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
-      <div class="sheet__top">
-        <span class="mono-label" id="folder-modal-sub">COLLECTION</span>
-        <button type="button" class="sheet__close" id="folder-close" aria-label="Close folder">✕</button>
-      </div>
-      <h3 class="sheet__title" id="folder-modal-title"></h3>
-      <div class="folder-list" id="folder-list"></div>
     </div>
   </div>
 
@@ -342,6 +422,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="script.js?v=20261219"></script>
+  <script type="module" src="script.js?v=20261229c"></script>
 </body>
 </html>

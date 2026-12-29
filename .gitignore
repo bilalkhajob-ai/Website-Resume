@@ -1,0 +1,24 @@
+# OS & editor
+.DS_Store
+.vscode/
+
+# Secrets & env
+.env*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Local agent tooling (kept local only)
+.beads/
+.serena/
+.agents/
+.claude/
+.codex/
+.cursor/
+.dolt/
+*.db
+.beads-credential-key
+*.gate.lock*
+AGENTS.md
+CLAUDE.md
