@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { initLivingPond } from './living-pond.js?v=20261229h';
+import { initLivingPond } from './living-pond.js?v=20261229j';
 
 /* =========================================================
    1. 6-Language i18n Dictionary (EN · FR · KO · JA · ZH · YUE)
@@ -26,8 +26,8 @@ const I18N = {
     openCanvas: 'Open 2D Canvas ↗',
     openNotes: 'Open notes ↗',
     cvShort: 'CV',
-    labKicker: 'CREATIVE CODING · PROCEDURAL SIMULATION',
-    labHeading: 'Living <em>Pond</em>',
+    labKicker: 'GENERATIVE SHADER · INK & CAMELLIA',
+    labHeading: 'Camellia <em>Pond</em>',
     bgLabel: 'BACKGROUND',
     aboutTitle: 'Software craft meets <em>beauty tech.</em>',
     aboutIntro:
@@ -106,8 +106,8 @@ const I18N = {
     openCanvas: 'Ouvrir le Canvas 2D ↗',
     openNotes: 'Voir la fiche ↗',
     cvShort: 'CV',
-    labKicker: 'CODE GÉNÉRATIF · SIMULATION PROCÉDURALE',
-    labHeading: 'Bassin <em>Vivant</em>',
+    labKicker: 'SHADER GÉNÉRATIF · ENCRE & CAMÉLIA',
+    labHeading: 'Bassin <em>Camélia</em>',
     bgLabel: 'PARCOURS',
     aboutTitle: 'Code, vision &amp; <em>beauty tech.</em>',
     aboutIntro:
@@ -186,8 +186,8 @@ const I18N = {
     openCanvas: '2D 캔버스 열기 ↗',
     openNotes: '자세히 보기 ↗',
     cvShort: '이력서',
-    labKicker: '크리에이티브 코딩 · 프로시저럴 시뮬레이션',
-    labHeading: '리빙 <em>폰드</em>',
+    labKicker: '제너러티브 셰이더 · 먹과 동백',
+    labHeading: '동백 <em>연못</em>',
     bgLabel: '경력 및 학력',
     aboutTitle: '소프트웨어와 <em>뷰티테크</em>의 만남.',
     aboutIntro:
@@ -262,8 +262,8 @@ const I18N = {
     openCanvas: '2Dキャンバスを開く ↗',
     openNotes: '詳細を見る ↗',
     cvShort: '履歴書',
-    labKicker: 'クリエイティブコーディング · プロシージャル生成',
-    labHeading: 'リビング <em>ポンド</em>',
+    labKicker: 'ジェネラティブシェーダー · 墨と椿',
+    labHeading: '椿の<em>池</em>',
     bgLabel: '経歴',
     aboutTitle: 'ソフトウェアと<em>ビューティーテック</em>の融合。',
     aboutIntro:
@@ -338,8 +338,8 @@ const I18N = {
     openCanvas: '打开 2D 画布 ↗',
     openNotes: '查看详情 ↗',
     cvShort: '简历',
-    labKicker: '创意编程 · 程序化水波模拟',
-    labHeading: '数字<em>锦鲤池</em>',
+    labKicker: '生成着色器 · 水墨山茶',
+    labHeading: '山茶<em>墨池</em>',
     bgLabel: '经历背景',
     aboutTitle: '软件工程与<em>美妆科技</em>的交汇。',
     aboutIntro:
@@ -414,8 +414,8 @@ const I18N = {
     openCanvas: '打開 2D 畫布 ↗',
     openNotes: '睇詳情 ↗',
     cvShort: '履歷',
-    labKicker: '創意編程 · 程式化水波模擬',
-    labHeading: '數碼<em>錦鯉池</em>',
+    labKicker: '生成著色器 · 水墨山茶',
+    labHeading: '山茶<em>墨池</em>',
     bgLabel: '經歷背景',
     aboutTitle: '軟件工程同<em>美妝科技</em>嘅結合。',
     aboutIntro:
@@ -962,6 +962,8 @@ function initDefaultLanguage() {
 
 const themeBtn = document.getElementById('theme-toggle');
 
+let livingPondApi = null;
+
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try { localStorage.setItem('bilal-theme', theme); } catch {}
@@ -969,6 +971,7 @@ function applyTheme(theme) {
     wireMeshMaterialRef.color.setHex(theme === 'dark' ? 0xe4e4e7 : 0x18181b);
   }
   if (seonAsciiApi) seonAsciiApi.setTheme(theme === 'dark');
+  if (livingPondApi) livingPondApi.setTheme(theme === 'dark');
 }
 
 const savedTheme = (() => {
@@ -2037,7 +2040,7 @@ function initContactForm() {
 
 function bootEnhancements() {
   seonAsciiApi = initSeonAsciiStage();
-  initLivingPond({
+  livingPondApi = initLivingPond({
     canvas: document.getElementById('living-pond-canvas'),
     codeEl: document.getElementById('living-pond-code'),
   });
