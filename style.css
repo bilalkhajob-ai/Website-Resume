@@ -1293,19 +1293,31 @@ button {
 }
 
 .pond-code {
-  padding: 8px 14px 10px;
+  padding: 6px 14px 8px;
   font-family: var(--mono);
   font-size: 10.5px;
-  line-height: 1.55;
+  line-height: 20px;
   color: #b7d8d4;
-  overflow-x: auto;
   white-space: nowrap;
+}
+
+.pond-code__viewport {
+  height: 60px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.pond-code__track {
+  will-change: transform;
 }
 
 .pond-code__line {
   display: flex;
   gap: 12px;
-  padding: 1px 6px;
+  height: 20px;
+  align-items: center;
+  padding: 0 6px;
   border-radius: 4px;
 }
 
@@ -2093,7 +2105,11 @@ button {
 
   .pond-code {
     font-size: 9.5px;
-    padding: 6px 10px 8px;
+    padding: 5px 10px 7px;
+  }
+
+  .pond-code__viewport {
+    height: 54px;
   }
 
   .bench-block {
