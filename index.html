@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261229c" />
+  <link rel="stylesheet" href="style.css?v=20261229d" />
   <script type="module" src="https://ascii.rest/ascii.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
   <script type="importmap">
@@ -192,48 +192,25 @@
       </div>
     </section>
 
-    <!-- 2.5. INTERACTIVE PIXEL 3D VISION x COSMETICS BIO-CHAMBER -->
+    <!-- 2.5. COMPACT WIDE LANDSCAPE GENERATIVE LIVING POND (living-pond.js) -->
     <section id="lab" class="lab reveal">
       <div class="lab__header">
         <div>
-          <span class="mono-label" data-i18n="labKicker">INTERACTIVE 3D SPECIMEN · THREE.JS PIXEL SHADER</span>
-          <h2 class="lab__heading" data-i18n-html="labHeading">Cosmetics &amp; <em>Vision Lab</em></h2>
-        </div>
-
-        <div class="lab-pills" role="tablist" aria-label="Select bio-cosmetic specimen">
-          <button type="button" class="lab-pill is-active" data-spec="0">
-            <span class="lab-pill__dot" style="background:#ff4d8d"></span>
-            <span data-i18n="labPill0">01 Camellia CV</span>
-          </button>
-          <button type="button" class="lab-pill" data-spec="1">
-            <span class="lab-pill__dot" style="background:#ffb830"></span>
-            <span data-i18n="labPill1">02 CIE Lab ITA°</span>
-          </button>
-          <button type="button" class="lab-pill" data-spec="2">
-            <span class="lab-pill__dot" style="background:#38d9ff"></span>
-            <span data-i18n="labPill2">03 INCI OCR</span>
-          </button>
+          <span class="mono-label" data-i18n="labKicker">CREATIVE CODING · PROCEDURAL SIMULATION</span>
+          <h2 class="lab__heading" data-i18n-html="labHeading">Living <em>Pond</em></h2>
         </div>
       </div>
 
-      <div class="lab-frame">
-        <div class="lab-frame__bar">
-          <span class="mono-label code-tag"><span class="code-dot" id="lab-bar-dot"></span>vision-chamber.three.js</span>
-          <div class="lab-frame__bar-right">
-            <span class="mono-label lab-frame__metric" id="lab-metric">CAM-01 · SEGMENTATION 98.4%</span>
-            <div class="lab-quality" role="group" aria-label="Render quality mode">
-              <button type="button" class="lab-qbtn is-active" data-qmode="hd">HD</button>
-              <span class="lab-qsep" aria-hidden="true">/</span>
-              <button type="button" class="lab-qbtn" data-qmode="pixel">Pixel</button>
-            </div>
+      <div class="pond-frame">
+        <div class="pond-stage">
+          <canvas id="living-pond-canvas" aria-label="Interactive generative ASCII tapestry koi pond"></canvas>
+        </div>
+        <div class="pond-editor">
+          <div class="pond-editor__bar">
+            <span class="pond-tab"><span class="pond-tab__dot"></span>living-pond.js</span>
+            <span class="pond-editor__brand">bilal khafifi azzaoui</span>
           </div>
-        </div>
-        <div class="lab-stage">
-          <canvas id="vision-lab-canvas" aria-label="Interactive 3D pixel art cosmetics and computer vision bio chamber with holographic telemetry"></canvas>
-        </div>
-        <div class="lab-frame__foot">
-          <strong class="lab-spec-title" id="lab-spec-title">Camellia Botanical Segmentation</strong>
-          <p class="lab-spec-note" id="lab-spec-note">Real time pixel contour tracking of botanical extract emulsions and cellular light scattering inside an optical glass chamber.</p>
+          <div class="pond-code" id="living-pond-code" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -422,6 +399,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="script.js?v=20261229c"></script>
+  <script type="module" src="script.js?v=20261229e"></script>
 </body>
 </html>

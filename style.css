@@ -1198,10 +1198,10 @@ button {
 }
 
 /* =========================================================
-   INTERACTIVE PIXEL 3D COSMETICS x VISION BIO-CHAMBER
+   COMPACT WIDE LANDSCAPE GENERATIVE LIVING POND
    ========================================================= */
 .lab {
-  padding: 76px 64px 84px;
+  padding: 58px 64px 66px;
   border-bottom: 1px solid var(--hairline);
   scroll-margin-top: 64px;
 }
@@ -1211,14 +1211,14 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 20px;
-  max-width: 1020px;
-  margin: 0 auto 24px;
+  gap: 16px;
+  max-width: 980px;
+  margin: 0 auto 20px;
 }
 
 .lab__heading {
-  margin: 8px 0 0;
-  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  margin: 6px 0 0;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -1230,160 +1230,105 @@ button {
   font-size: 1.12em;
 }
 
-.lab-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.lab-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink);
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.lab-pill:hover {
-  border-color: var(--ink);
-  transform: translateY(-1px);
-}
-
-.lab-pill.is-active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
-}
-
-.lab-pill__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.lab-frame {
-  max-width: 1020px;
+.pond-frame {
+  max-width: 980px;
   margin: 0 auto;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--hairline);
-  background: #050b10;
-  box-shadow: 0 30px 70px -42px rgba(0, 0, 0, 0.55);
+  background: #0a1f22;
+  box-shadow: 0 26px 60px -40px rgba(0, 0, 0, 0.5);
 }
 
-.lab-frame__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 11px 18px;
-  background: #071118;
-  border-bottom: 1px solid rgba(94, 242, 255, 0.12);
-}
-
-.lab-frame__bar .mono-label {
-  color: rgba(214, 240, 248, 0.72);
-}
-
-.lab-frame__metric {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: #5ef2ff !important;
-}
-
-.lab-stage {
+.pond-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10.2;
-  background: #050b10;
+  aspect-ratio: 2.38 / 1;
+  background: #0b2427;
   overflow: hidden;
 }
 
-.lab-frame__bar-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.lab-quality {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-left: 12px;
-  border-left: 1px solid rgba(94, 242, 255, 0.18);
-}
-
-.lab-qbtn {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: rgba(204, 226, 236, 0.52);
-  padding: 2px 0;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.lab-qbtn:hover {
-  color: #eef8fc;
-}
-
-.lab-qbtn.is-active {
-  color: #5ef2ff;
-  border-bottom-color: #5ef2ff;
-}
-
-.lab-qsep {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: rgba(94, 242, 255, 0.28);
-}
-
-#vision-lab-canvas {
+#living-pond-canvas {
   width: 100%;
   height: 100%;
   display: block;
-  cursor: pointer;
+  cursor: crosshair;
 }
 
-#vision-lab-canvas.is-pixel-mode {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+.pond-editor {
+  background: #081a1d;
+  border-top: 1px solid rgba(114, 210, 198, 0.14);
 }
 
-.lab-frame__foot {
+.pond-editor__bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 15px 18px;
-  background: #071118;
-  border-top: 1px solid rgba(94, 242, 255, 0.12);
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(114, 210, 198, 0.08);
+  font-family: var(--mono);
+  font-size: 10.5px;
 }
 
-.lab-spec-title {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: #eef8fc;
+.pond-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #dbece9;
   letter-spacing: 0.02em;
 }
 
-.lab-spec-note {
-  margin: 0;
-  font-size: 12.5px;
-  color: rgba(204, 226, 236, 0.72);
-  max-width: 62ch;
+.pond-tab__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5b85c;
+  display: inline-block;
 }
+
+.pond-editor__brand {
+  color: rgba(164, 206, 202, 0.48);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.pond-code {
+  padding: 8px 14px 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #b7d8d4;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.pond-code__line {
+  display: flex;
+  gap: 12px;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.pond-code__line.is-active {
+  background: rgba(94, 218, 204, 0.08);
+}
+
+.pond-code__line code {
+  font-family: inherit;
+}
+
+.c-ln {
+  color: rgba(140, 186, 184, 0.38);
+  min-width: 24px;
+  text-align: right;
+  user-select: none;
+}
+
+.c-com { color: rgba(188, 218, 212, 0.56); }
+.c-kw  { color: #5fd6c9; }
+.c-fn  { color: #9de8dc; }
+.c-num { color: #e8b85a; }
+.c-str { color: #e9a36b; }
 
 /* =========================================================
    ABOUT + MINI 3D PRISM
@@ -2142,12 +2087,13 @@ button {
     height: 230px;
   }
 
-  .lab-stage {
-    aspect-ratio: 1 / 1.05;
+  .pond-stage {
+    aspect-ratio: 1.72 / 1;
   }
 
-  .lab-frame__foot {
-    padding: 13px 14px;
+  .pond-code {
+    font-size: 9.5px;
+    padding: 6px 10px 8px;
   }
 
   .bench-block {

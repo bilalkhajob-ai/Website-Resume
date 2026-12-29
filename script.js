@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { initVisionBioChamber } from './vision-lab.js?v=20261229c';
+import { initLivingPond } from './living-pond.js?v=20261229e';
 
 /* =========================================================
    1. 6-Language i18n Dictionary (EN · FR · KO · JA · ZH · YUE)
@@ -26,16 +26,8 @@ const I18N = {
     openCanvas: 'Open 2D Canvas ↗',
     openNotes: 'Open notes ↗',
     cvShort: 'CV',
-    labKicker: 'INTERACTIVE 3D SPECIMEN · THREE.JS BLOOM STUDIO',
-    labHeading: 'Cosmetics &amp; <em>Vision Lab</em>',
-    labPill0: '01 Camellia CV',
-    labPill1: '02 CIE Lab ITA°',
-    labPill2: '03 INCI OCR',
-    labSpecs: [
-      { metric: 'CAM-01 · SEGMENTATION 98.4%', title: 'Camellia Botanical Segmentation', note: 'Real time pixel contour tracking of botanical extract emulsions and cellular light scattering inside an optical glass chamber.' },
-      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab Skin Colorimetry', note: 'Lighting invariant skin tone calibration sphere measuring L*a*b* coordinates and ITA° angles across diverse complexions.' },
-      { metric: 'INC-03 · OCR CONF 99.1%', title: 'K-Beauty INCI Molecular Vision', note: 'Packaging OCR and active ingredient parser decoding niacinamide, centella, and peptide complexes in real time.' },
-    ],
+    labKicker: 'CREATIVE CODING · PROCEDURAL SIMULATION',
+    labHeading: 'Living <em>Pond</em>',
     bgLabel: 'BACKGROUND',
     aboutTitle: 'Software craft meets <em>beauty tech.</em>',
     aboutIntro:
@@ -114,16 +106,8 @@ const I18N = {
     openCanvas: 'Ouvrir le Canvas 2D ↗',
     openNotes: 'Voir la fiche ↗',
     cvShort: 'CV',
-    labKicker: 'SPÉCIMEN 3D INTERACTIF · STUDIO THREE.JS BLOOM',
-    labHeading: 'Labo <em>Cosmétique &amp; Vision</em>',
-    labPill0: '01 Camélia CV',
-    labPill1: '02 CIE Lab ITA°',
-    labPill2: '03 OCR INCI',
-    labSpecs: [
-      { metric: 'CAM-01 · SEGMENTATION 98,4%', title: 'Segmentation Botanique Camélia', note: 'Suivi en temps réel des contours d’émulsions botaniques et de la diffusion lumineuse dans une chambre optique en verre.' },
-      { metric: 'ITA-02 · ΔE2000 < 0,9 · D65', title: 'Colorimétrie Cutanée CIE Lab', note: 'Calibration colorimétrique invariante à l’éclairage mesurant les coordonnées L*a*b* et l’angle ITA° pour chaque carnation.' },
-      { metric: 'INC-03 · CONF OCR 99,1%', title: 'Vision Moléculaire INCI K-Beauty', note: 'Extraction OCR sur packaging et décodage en direct des actifs niacinamide, centella et peptides.' },
-    ],
+    labKicker: 'CODE GÉNÉRATIF · SIMULATION PROCÉDURALE',
+    labHeading: 'Bassin <em>Vivant</em>',
     bgLabel: 'PARCOURS',
     aboutTitle: 'Code, vision &amp; <em>beauty tech.</em>',
     aboutIntro:
@@ -202,16 +186,8 @@ const I18N = {
     openCanvas: '2D 캔버스 열기 ↗',
     openNotes: '자세히 보기 ↗',
     cvShort: '이력서',
-    labKicker: '인터랙티브 3D 표본 · THREE.JS 블룸 스튜디오',
-    labHeading: '코스메틱 &amp; <em>비전 랩</em>',
-    labPill0: '01 동백 CV',
-    labPill1: '02 CIE Lab ITA°',
-    labPill2: '03 INCI OCR',
-    labSpecs: [
-      { metric: 'CAM-01 · 세그멘테이션 98.4%', title: '동백 보태니컬 세그멘테이션', note: '광학 유리 챔버 내부에서 식물성 에멀전과 빛 산란 윤곽을 실시간 픽셀 비전으로 추적합니다.' },
-      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 피부 색채 측정', note: '조명 변화에 강인한 캘리브레이션으로 다양한 피부 톤의 L*a*b* 좌표와 ITA° 각도를 정밀 분석합니다.' },
-      { metric: 'INC-03 · OCR 신뢰도 99.1%', title: 'K-뷰티 INCI 분자 비전', note: '패키지 OCR과 성분 파서로 나이아신아마이드, 센텔라, 펩타이드 복합체를 실시간 분석합니다.' },
-    ],
+    labKicker: '크리에이티브 코딩 · 프로시저럴 시뮬레이션',
+    labHeading: '리빙 <em>폰드</em>',
     bgLabel: '경력 및 학력',
     aboutTitle: '소프트웨어와 <em>뷰티테크</em>의 만남.',
     aboutIntro:
@@ -286,16 +262,8 @@ const I18N = {
     openCanvas: '2Dキャンバスを開く ↗',
     openNotes: '詳細を見る ↗',
     cvShort: '履歴書',
-    labKicker: 'インタラクティブ 3D 標本 · THREE.JS ブルームスタジオ',
-    labHeading: 'コスメ &amp; <em>ビジョンラボ</em>',
-    labPill0: '01 椿 CV',
-    labPill1: '02 CIE Lab ITA°',
-    labPill2: '03 INCI OCR',
-    labSpecs: [
-      { metric: 'CAM-01 · 分割精度 98.4%', title: 'ボタニカル椿セグメンテーション', note: '光学ガラスチャンバー内で植物性エマルジョンと光散乱の輪郭をリアルタイムに追跡します。' },
-      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 肌色彩計測', note: '照明変動に強いキャリブレーションで多様な肌トーンのL*a*b*値とITA°角度を解析します。' },
-      { metric: 'INC-03 · OCR 精度 99.1%', title: 'K-Beauty INCI 分子ビジョン', note: 'パッケージOCRと成分解析によりナイアシンアミドやツボクサ、ペプチド複合体を即座に識別します。' },
-    ],
+    labKicker: 'クリエイティブコーディング · プロシージャル生成',
+    labHeading: 'リビング <em>ポンド</em>',
     bgLabel: '経歴',
     aboutTitle: 'ソフトウェアと<em>ビューティーテック</em>の融合。',
     aboutIntro:
@@ -370,16 +338,8 @@ const I18N = {
     openCanvas: '打开 2D 画布 ↗',
     openNotes: '查看详情 ↗',
     cvShort: '简历',
-    labKicker: '交互式 3D 样本 · THREE.JS 光学实验室',
-    labHeading: '美妆与<em>计算机视觉实验室</em>',
-    labPill0: '01 山茶 CV',
-    labPill1: '02 CIE Lab ITA°',
-    labPill2: '03 INCI OCR',
-    labSpecs: [
-      { metric: 'CAM-01 · 分割精度 98.4%', title: '山茶植萃视觉分割', note: '在光学玻璃培养舱内实时追踪植萃精华乳液轮廓与微粒光散射特征。' },
-      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 肤色色度分析', note: '抗光照干扰的肤色校准球体，精准测量多元肤色的 L*a*b* 坐标与 ITA° 角度。' },
-      { metric: 'INC-03 · OCR 置信度 99.1%', title: 'K-Beauty INCI 成分分子视觉', note: '结合包装 OCR 与配方解析，实时识别烟酰胺、积雪草与胜肽活性成分。' },
-    ],
+    labKicker: '创意编程 · 程序化水波模拟',
+    labHeading: '数字<em>锦鲤池</em>',
     bgLabel: '经历背景',
     aboutTitle: '软件工程与<em>美妆科技</em>的交汇。',
     aboutIntro:
@@ -454,16 +414,8 @@ const I18N = {
     openCanvas: '打開 2D 畫布 ↗',
     openNotes: '睇詳情 ↗',
     cvShort: '履歷',
-    labKicker: '互動 3D 樣本 · THREE.JS 光學實驗室',
-    labHeading: '美妝同<em>電腦視覺實驗室</em>',
-    labPill0: '01 山茶 CV',
-    labPill1: '02 CIE Lab ITA°',
-    labPill2: '03 INCI OCR',
-    labSpecs: [
-      { metric: 'CAM-01 · 分割精度 98.4%', title: '山茶植萃視覺分割', note: '喺光學玻璃艙入面即時追蹤植萃精華乳液輪廓同微粒光散射特徵。' },
-      { metric: 'ITA-02 · ΔE2000 < 0.9 · D65', title: 'CIE Lab 膚色色度分析', note: '抗光線變化嘅膚色校準球體，準確量度唔同膚色嘅 L*a*b* 座標同 ITA° 角度。' },
-      { metric: 'INC-03 · OCR 準確度 99.1%', title: 'K-Beauty INCI 成分視覺', note: '配合包裝 OCR 同配方解析，即時識別煙酰胺、積雪草同胜肽活性成分。' },
-    ],
+    labKicker: '創意編程 · 程式化水波模擬',
+    labHeading: '數碼<em>錦鯉池</em>',
     bgLabel: '經歷背景',
     aboutTitle: '軟件工程同<em>美妝科技</em>嘅結合。',
     aboutIntro:
@@ -964,26 +916,6 @@ function renderSpatialWorld() {
 /* Language & Theme Hooks */
 let wireMeshMaterialRef = null;
 let seonAsciiApi = null;
-let activeLabSpecIdx = 0;
-let visionLabApi = null;
-const LAB_ACCENTS = ['#ff4d8d', '#ffb830', '#38d9ff'];
-
-function syncLabCopy(idx) {
-  activeLabSpecIdx = idx;
-  const specs = I18N[currentLang]?.labSpecs || I18N.en.labSpecs;
-  const info = specs[idx] || specs[0];
-  const metricEl = document.getElementById('lab-metric');
-  const titleEl = document.getElementById('lab-spec-title');
-  const noteEl = document.getElementById('lab-spec-note');
-  const dotEl = document.getElementById('lab-bar-dot');
-  if (metricEl) metricEl.textContent = info.metric;
-  if (titleEl) titleEl.textContent = info.title;
-  if (noteEl) noteEl.textContent = info.note;
-  if (dotEl) dotEl.style.background = LAB_ACCENTS[idx] || LAB_ACCENTS[0];
-  document.querySelectorAll('.lab-pill').forEach((btn) => {
-    btn.classList.toggle('is-active', Number(btn.dataset.spec) === idx);
-  });
-}
 
 function applyLanguage(lang) {
   currentLang = I18N[lang] ? lang : 'en';
@@ -1012,7 +944,6 @@ function applyLanguage(lang) {
 
   mountCoverflow();
   renderSpatialWorld();
-  syncLabCopy(activeLabSpecIdx);
   if (seonAsciiApi) seonAsciiApi.setLanguage(currentLang);
 }
 
@@ -2106,23 +2037,9 @@ function initContactForm() {
 
 function bootEnhancements() {
   seonAsciiApi = initSeonAsciiStage();
-  visionLabApi = initVisionBioChamber({
-    canvas: document.getElementById('vision-lab-canvas'),
-    onSpecimenChange: (idx) => syncLabCopy(idx),
-  });
-  document.querySelectorAll('.lab-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.spec);
-      syncLabCopy(idx);
-      visionLabApi?.selectSpecimen(idx);
-    });
-  });
-  document.querySelectorAll('.lab-qbtn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.lab-qbtn').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      visionLabApi?.setRenderMode(btn.dataset.qmode);
-    });
+  initLivingPond({
+    canvas: document.getElementById('living-pond-canvas'),
+    codeEl: document.getElementById('living-pond-code'),
   });
   initDefaultLanguage();
   initContactForm();
