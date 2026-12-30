@@ -1415,6 +1415,71 @@ function initHeroSculpture() {
   animate();
 }
 
+function initSerumBottle() {
+  const canvas = document.getElementById('serum-3d-canvas');
+  if (!canvas) return;
+  const ctx = makeStudioRenderer(canvas, 86, 98);
+  if (!ctx) return;
+  const { renderer, scene } = ctx;
+
+  const camera = new THREE.PerspectiveCamera(34, 86 / 98, 0.1, 50);
+  camera.position.set(0, 0.1, 4.6);
+
+  // Sculptural Cosmetics Serum Bottle profile (LatheGeometry)
+  const bodyPts = [
+    new THREE.Vector2(0.0, -1.05),
+    new THREE.Vector2(0.56, -1.05),
+    new THREE.Vector2(0.64, -0.92),
+    new THREE.Vector2(0.64, 0.15),
+    new THREE.Vector2(0.45, 0.42),
+    new THREE.Vector2(0.24, 0.52),
+    new THREE.Vector2(0.24, 0.64),
+  ];
+  const bodyGeo = new THREE.LatheGeometry(bodyPts, 40);
+  const bodyMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf4e3dc,
+    metalness: 0.12,
+    roughness: 0.08,
+    iridescence: 0.9,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.04,
+  });
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+  // Chrome collar & crimson dropper bulb (matches --seal)
+  const capGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.28, 32);
+  const chromeMat = new THREE.MeshPhysicalMaterial({ color: 0xe8e6e2, metalness: 1.0, roughness: 0.08, clearcoat: 1.0 });
+  const cap = new THREE.Mesh(capGeo, chromeMat);
+  cap.position.y = 0.78;
+  group.add(cap);
+
+  const bulbGeo = new THREE.CapsuleGeometry(0.14, 0.24, 8, 20);
+  const bulbMat = new THREE.MeshPhysicalMaterial({ color: 0xb82924, metalness: 0.2, roughness: 0.25, clearcoat: 0.8 });
+  const bulb = new THREE.Mesh(bulbGeo, bulbMat);
+  bulb.position.y = 1.06;
+  group.add(bulb);
+
+  group.rotation.z = 0.14;
+  scene.add(group);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  let t = 0;
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(canvas);
+  renderer.render(scene, camera);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!visible || document.visibilityState === 'hidden') return;
+    t += reducedMotion ? 0.004 : 0.025;
+    group.rotation.y += reducedMotion ? 0.002 : 0.012;
+    group.position.y = Math.sin(t) * 0.045;
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
 function initMiniPrism() {
   const canvas = document.getElementById('mini-prism-canvas');
   if (!canvas || window.innerWidth <= 820) return;
@@ -1480,6 +1545,7 @@ function initHaloRing() {
 }
 
 initHeroSculpture();
+initSerumBottle();
 initMiniPrism();
 initHaloRing();
 

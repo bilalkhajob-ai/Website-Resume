@@ -603,22 +603,23 @@ button {
   font-size: 1.14em;
 }
 
-/* bas3line/ascii optical piece in Work header */
-.ascii-accent {
-  max-width: 240px;
-  max-height: 76px;
-  overflow: hidden;
+/* Mini 3D Sculptural Cosmetics Serum Flacon in Work header */
+.serum-3d-wrap {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  opacity: 0.72;
-  pointer-events: none;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-.ascii-accent ascii-art {
-  font-size: 4.5px;
-  line-height: 1.05;
-  color: var(--muted);
+#serum-3d-canvas {
+  width: 86px;
+  height: 98px;
+  display: block;
+}
+
+.serum-3d-label {
+  font-size: 9.5px;
+  opacity: 0.72;
 }
 
 .work__controls {
@@ -2077,8 +2078,16 @@ button {
 
   .nav__canvas-btn,
   #open-canvas-btn-2,
-  .mini-3d-wrap,
-  .ascii-accent {
+  .mini-3d-wrap {
+    display: none;
+  }
+
+  #serum-3d-canvas {
+    width: 62px;
+    height: 72px;
+  }
+
+  .serum-3d-label {
     display: none;
   }
 
