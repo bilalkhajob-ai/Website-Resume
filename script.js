@@ -507,7 +507,7 @@ const PROJECT_BASE = [
     category: 'OOP · C++',
     isLab: false,
     shortTag: 'C++',
-    details: ['STACK: C++, Make, Pattern Recognition', 'REPO: github.com/bilalkhajob-ai/projet-rf-sharvit'],
+    details: ['RESULT: 98.6% K-Means++ purity · 97.7% 18-class vote (5 MPEG-7 descriptors)', 'STACK: C++, OOP, Makefile · github.com/bilalkhajob-ai/projet-rf-sharvit'],
     url: 'https://github.com/bilalkhajob-ai/projet-rf-sharvit',
     swatches: ['#18181B', '#71717A', '#B82924'],
     art: `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="440" fill="#131316"/><g stroke="#F2F2F4" stroke-opacity="0.07" stroke-width="1"><line x1="0" y1="110" x2="420" y2="110"/><line x1="0" y1="220" x2="420" y2="220"/><line x1="0" y1="330" x2="420" y2="330"/><line x1="105" y1="0" x2="105" y2="440"/><line x1="210" y1="0" x2="210" y2="440"/><line x1="315" y1="0" x2="315" y2="440"/></g><path d="M0 245 L188 212 L252 0" fill="none" stroke="#E0473E" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4"/><path d="M188 212 L340 440" fill="none" stroke="#E0473E" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4"/><circle cx="196" cy="202" r="76" fill="#B82924" fill-opacity="0.11" stroke="#E0473E" stroke-width="1.2" stroke-dasharray="3 4"/><g fill="#A1A1AA"><circle cx="90" cy="128" r="4.5"/><circle cx="132" cy="148" r="4.5"/><circle cx="115" cy="182" r="4.5"/><circle cx="152" cy="166" r="4.5"/><circle cx="72" cy="168" r="4.5"/></g><g fill="#F4F4F5"><circle cx="288" cy="118" r="4.5"/><circle cx="322" cy="154" r="4.5"/><circle cx="268" cy="162" r="4.5"/><circle cx="305" cy="196" r="4.5"/></g><g fill="#E0473E"><circle cx="144" cy="286" r="4.5"/><circle cx="192" cy="312" r="4.5"/><circle cx="118" cy="322" r="4.5"/><circle cx="222" cy="272" r="4.5"/></g><rect x="190" y="196" width="12" height="12" fill="#E0473E" stroke="#F4F4F5" stroke-width="1.2"/><text x="64" y="102" fill="#A1A1AA" font-family="IBM Plex Mono, monospace" font-size="10">ω1 · cluster A</text><text x="274" y="96" fill="#F4F4F5" fill-opacity="0.78" font-family="IBM Plex Mono, monospace" font-size="10">ω2 · cluster B</text><text x="108" y="354" fill="#E0473E" font-family="IBM Plex Mono, monospace" font-size="10">ω3 · k=5 vote</text><text x="28" y="408" fill="#F4F4F5" fill-opacity="0.58" font-family="IBM Plex Mono, monospace" font-size="11">k-NN / K-MEANS · C++ OOP</text></svg>`,
@@ -918,10 +918,31 @@ function renderSpatialWorld() {
 let wireMeshMaterialRef = null;
 let seonAsciiApi = null;
 
+const CV_BY_LANG = {
+  fr: {
+    href: 'assets/CV_Bilal_Khafifi_Azzaoui_FR.pdf?v=20261230d',
+    label: 'CV France (PDF)',
+  },
+  ko: {
+    href: 'assets/CV_Bilal_Khafifi_Azzaoui_KR.pdf?v=20261230d',
+    label: '이력서 Korea (PDF)',
+  },
+  default: {
+    href: 'assets/CV_Bilal_Khafifi_Azzaoui_EN.pdf?v=20261230d',
+    label: 'International Resume (PDF)',
+  },
+};
+
 function applyLanguage(lang) {
   currentLang = I18N[lang] ? lang : 'en';
   const dict = I18N[currentLang];
   document.documentElement.lang = currentLang;
+
+  const cvMeta = CV_BY_LANG[currentLang] || CV_BY_LANG.default;
+  document.querySelectorAll('.js-cv-link').forEach((link) => {
+    link.setAttribute('href', cvMeta.href);
+    link.setAttribute('title', cvMeta.label);
+  });
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
