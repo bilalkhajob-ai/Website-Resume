@@ -2119,7 +2119,7 @@ function bootEnhancements() {
 
   if (typeof window.anime === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.anime({
-      targets: ['#hl-left', '#hl-right', '.hero__statement', '.hero__controls', '.hero-links'],
+      targets: ['#hl-left', '#hl-right', '.hero__statement', '.hero-links', '.hero__controls'],
       opacity: [0, 1],
       translateY: [14, 0],
       duration: 580,

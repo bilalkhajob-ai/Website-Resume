@@ -386,15 +386,13 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* Quick Profile Links (Top-right of Hero — instant access to GitHub, LinkedIn, CV) */
+/* Quick Profile Links (Directly below Hero statement — GitHub, LinkedIn, CV) */
 .hero-links {
-  position: absolute;
-  top: 82px;
-  right: 64px;
-  z-index: 5;
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  pointer-events: auto;
 }
 
 .hero-link {
@@ -512,6 +510,14 @@ button {
   gap: 32px;
   padding-right: 78px;
   pointer-events: none;
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: auto;
 }
 
 .hero__statement {
@@ -2009,12 +2015,6 @@ button {
 
   .hero-hud {
     display: none;
-  }
-
-  .hero-links {
-    position: static;
-    order: 4;
-    flex-wrap: wrap;
   }
 
   .work,
